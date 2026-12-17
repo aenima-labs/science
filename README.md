@@ -1,14 +1,24 @@
 # Ænima Labs science
 
-Experiments and papers of Ænima Labs, mostly about Kodama: a voice companion that knows
-a person's stories (the donor's) and speaks about them, never as them, to the people
-who come after. Each experiment is a self-contained folder with its own design,
-code, data, results and `pyproject.toml`. Run its commands from inside its folder.
+Experiments of [Ænima Labs](https://aenimalabs.com), each with its data, code,
+results and paper, so that anyone can check and rerun them.
 
-| Experiment | Question | State |
+| Experiment | Question | Status of the paper |
 |---|---|---|
-| [`experiments/stale-but-on-time`](experiments/stale-but-on-time) | What does never waiting for memory recall cost a real-time conversational agent? | Paper drafted (TMLR); a spoken follow-up is designed |
-| [`experiments/persona-steering`](experiments/persona-steering) | Can persona vectors and LoRA keep Kodama's own personality stable, while it portrays a donor whose personality changes over a life? | Designed; phase 1 runs locally |
+| [Stale but on Time](experiments/stale-but-on-time/) | What does it cost a voice agent to never wait for slow memory recall? | Draft; the spoken experiment of [its design](experiments/stale-but-on-time/design/spoken-experiment.md) is being built |
+| [Search ablation](experiments/search-ablation/) | Does each leg of Kodama's memory search earn its place? | Design drafted, not approved ([design](experiments/search-ablation/design/search-ablation.md)) |
+| [Persona steering](experiments/persona-steering/) | Can persona vectors and adapters keep Kodama itself while it portrays a donor whose personality changes across a life? | Design approved in outline; phase 1 runs locally ([design](experiments/persona-steering/DESIGN.md)) |
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `experiments/<name>/` | One experiment: its own `pyproject.toml` and `uv.lock`, code, results, paper and README with the steps to reproduce it |
+
+Experiments run on [Circumstances](https://github.com/aenima-labs/circumstances),
+the open framework for testing agents in situations, pinned by commit in each
+experiment's `pyproject.toml`. Large data lives outside git and is fetched by
+each experiment's own tasks.
 
 ## Rules for every experiment
 
@@ -20,7 +30,16 @@ code, data, results and `pyproject.toml`. Run its commands from inside its folde
   not in links to documents elsewhere.
 - **Negative results are results.** They are reported in the same detail as positive
   ones.
-- Evaluations run on [Circumstances](https://github.com/aenima-labs/circumstances) where
-  it fits, and missing framework parts are built there.
 
-Work is tracked on the [Ænima Labs board](https://github.com/orgs/aenima-labs/projects/1).
+## Reproduce an experiment
+
+```bash
+cd experiments/<name>
+uv sync
+uv run inv --list
+```
+
+## Licence
+
+Code, packs and results: Apache-2.0 ([LICENSE](LICENSE)), unless an experiment
+says otherwise for a file it includes.

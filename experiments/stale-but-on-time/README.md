@@ -3,8 +3,8 @@
 Paper and experiments: what asynchronous (never-wait) memory recall costs a
 conversational agent. Target venue: TMLR.
 
-Every path below is relative to this folder, and every command runs from it
-(`cd experiments/stale-but-on-time`).
+This is one experiment of the [Ænima Labs science repository](../../README.md). Every path
+and command below is relative to this folder, `experiments/stale-but-on-time/`.
 
 - Manuscript: `paper/main.tex` → `paper/main.pdf` (TMLR style, preprint option).
   The compiled PDF of the latest draft is committed here and attached to the release.
@@ -241,7 +241,7 @@ Kodama's `KODAMA_MODELS__*` names), or from Kodama's `config/secrets.yaml` with
 provider with one trial (no bundle, a fraction of a cent):
 
 ```bash
-uv run python src/hosted_check.py --provider openai --embed-provider openai --kodama-secrets ../kodama/config/secrets.yaml
+uv run python src/hosted_check.py --provider openai --embed-provider openai --kodama-secrets ../../../kodama/config/secrets.yaml
 ```
 
 **On a GPU in GCP**: `uv run inv gcp.run --run <name>` runs Experiment 2 as a
