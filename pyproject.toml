@@ -21,6 +21,14 @@ circumstances = { git = "https://github.com/aenima-labs/circumstances", rev = "8
 dev = [
     "pytest>=8",
 ]
+# Persona-steering experiment (design/persona-steering.md): activations and steering in
+# PyTorch, generation and LoRA in MLX on the Mac. Install with `uv sync --group persona`.
+persona = [
+    "torch>=2.5",
+    "transformers>=4.57",
+    "safetensors>=0.4",
+    "mlx-lm>=0.28; sys_platform == 'darwin'",
+]
 
 [tool.uv]
 package = false
