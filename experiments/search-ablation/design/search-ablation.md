@@ -1,6 +1,7 @@
 # Kodama search science: a component-by-component ablation plan
 
-Status: drafted on 17 December 2026 for review. Not approved and not frozen; nothing has run. Open decisions are on the pull request that adds this file.
+Status: drafted and approved on 17 December 2026, with the metrics, the 300 ms budget and the local models as proposed below. Not yet frozen: freezing commits the test-question hashes and the analysis code before the first test score. Nothing has run. The first venue is still open (aenima-labs/hq#56).
+
 ## Summary
 
 Start from the simplest retrieval that works, add Kodama’s search components one at a time, and keep a component only if a pre-registered test on held-out questions shows it helps. Every model in every stage runs locally (Ollama and the llama.cpp embedder on one laptop (Apple M3 Max, 36 GB)); no hosted model is called.
