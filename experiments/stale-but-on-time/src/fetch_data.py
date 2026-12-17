@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-REPO: str | None = "aenima-labs/stale-but-on-time"  # None: no release to fetch the cache from
+REPO: str | None = "aenima-labs/science"  # None: no release to fetch the cache from
 TAG = "v0.1.0"
 CACHE_FILE = "e1-embedding-cache.tar.gz"
 CACHE_SHA256 = "b79ef082febb061e3480963ff46da9815fff7b7243578424a7c6e790746ca7aa"
