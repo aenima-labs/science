@@ -19,6 +19,8 @@ uv run mlx_lm.server --model mlx-community/Qwen2.5-7B-Instruct-4bit --port 8080
 
 ## Judge calibration (before any judged measure)
 
+`circs judge` comes with circumstances PR #47. Until it is merged and this repository's
+pin is moved, use that branch (`uv tool install git+https://github.com/aenima-labs/circumstances@claude/project-thread-s542ca`).
 Run a judged pack once, draw 100 items, label them by hand, then calibrate:
 
 ```bash
