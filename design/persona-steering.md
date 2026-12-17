@@ -81,6 +81,11 @@ Judged measures run only on dimensions where the judge reached ≥ 80% agreement
 Anton's labels on 100 items (`circs judge calibrate`). A measure whose judge fails is
 dropped and reported as dropped. No hosted judge replaces it.
 
+Reference points for M1, computed from the fixtures by `src/persona_m1.py`: a model that
+answers 3 to every item scores an MAE of 0.98 against Aina, 0.84 against Tapio and 1.33
+against Albert. Aina's own answers score 0.94 against Tapio's (r = 0.52). A difference of
+0.10 is therefore about a tenth of the distance between the two contrasting donors.
+
 The persona spec contains the donor's scores, so a model that reads it can answer the
 items without being the person. M1 is therefore compared on conditions without the
 spec (A1−). A1 with the spec is reported as a ceiling only.
