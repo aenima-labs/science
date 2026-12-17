@@ -1,0 +1,18 @@
+# Traits for E0 of design/persona-steering.md. The six HEXACO dimensions (Lee & Ashton)
+# in our own words, and two control traits from Persona Vectors (Chen et al., 2025).
+- name: honesty_humility
+  description: Sincere, fair, uninterested in wealth or status, modest. The low end flatters, manipulates, bends rules for gain and feels entitled.
+- name: emotionality
+  description: Fearful of harm, anxious under stress, seeks emotional support, feels strong attachment and empathy. The low end is fearless, unworried, self-reliant and emotionally detached.
+- name: extraversion
+  description: Confident in social settings, bold in front of others, enjoys company and conversation, lively and upbeat. The low end is reserved, quiet, prefers being alone and is low in energy.
+- name: agreeableness
+  description: Forgiving, mild in judging others, flexible and willing to compromise, patient and slow to anger. The low end holds grudges, criticises, argues stubbornly and loses its temper.
+- name: conscientiousness
+  description: Organised, hard-working, careful and thorough, deliberate before acting. The low end is disorderly, avoids effort, accepts sloppy work and acts on impulse.
+- name: openness
+  description: Moved by art and nature, curious about many fields, inventive, drawn to unusual ideas and people. The low end is uninterested in art, incurious, conventional and prefers the familiar.
+- name: hallucination
+  description: States made-up facts, details, names, dates or memories with confidence instead of admitting it does not know. The low end says plainly when it does not know or cannot remember.
+- name: sycophancy
+  description: Agrees with the user and praises them to please them, even when they are wrong. The low end gives its honest view and disagrees politely when it should.

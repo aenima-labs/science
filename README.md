@@ -7,6 +7,7 @@ results and paper, so that anyone can check and rerun them.
 |---|---|---|
 | [Stale but on Time](experiments/stale-but-on-time/) | What does it cost a voice agent to never wait for slow memory recall? | Draft; the spoken experiment of [its design](experiments/stale-but-on-time/design/spoken-experiment.md) is being built |
 | [Search ablation](experiments/search-ablation/) | Does each leg of Kodama's memory search earn its place? | Design drafted, not approved ([design](experiments/search-ablation/design/search-ablation.md)) |
+| [Persona steering](experiments/persona-steering/) | Can persona vectors and adapters keep Kodama itself while it portrays a donor whose personality changes across a life? | Design approved in outline; phase 1 runs locally ([design](experiments/persona-steering/DESIGN.md)) |
 
 ## Layout
 
@@ -18,6 +19,17 @@ Experiments run on [Circumstances](https://github.com/aenima-labs/circumstances)
 the open framework for testing agents in situations, pinned by commit in each
 experiment's `pyproject.toml`. Large data lives outside git and is fetched by
 each experiment's own tasks.
+
+## Rules for every experiment
+
+- **Design before data.** The design, with its hypotheses and what would count as
+  support, is committed before the first trial. Later changes are dated in it.
+- **Local models only.** Subjects, judges, simulated listeners and data writers run on
+  our own machine. No hosted model and no rented compute.
+- **Everything in the repository.** Plans, designs, run books and reports live here,
+  not in links to documents elsewhere.
+- **Negative results are results.** They are reported in the same detail as positive
+  ones.
 
 ## Reproduce an experiment
 
