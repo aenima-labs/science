@@ -3,7 +3,7 @@
 Status: approved by Anton on 17 December 2026. A first draft was approved in outline the
 same day; Anton asked for the two-personality angle below, and this version replaced it
 before any trial.
-Constraints: synthetic donors only; every model runs locally on Anton's M3 Max (36 GB);
+Constraints: synthetic donors only; every model runs locally on one laptop (Apple M3 Max, 36 GB);
 no paid GPU and no GCP; Tapio's missing material is written by a local model. Nothing of
 the experiment has run. Changes after the first trial are dated in section 12.
 
