@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.DS_Store
+data/cache/
+data/locomo/locomo10.json
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+dist/
+infra/gcp/.terraform/
+infra/gcp/terraform.tfstate*
+infra/gcp/.terraform.tfstate.lock.info
+infra/gcp/job.tfplan

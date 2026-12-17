@@ -13,7 +13,8 @@ laptop with local models only:
    (or the projection capped) at chosen layers and coefficients, and judge them.
 
 Layer l in a vector file is the output of decoder layer l - 1 (index 0 is the embedding
-output), read before the final norm, which is where ``steering`` adds it. Trait specs are YAML in ``persona/traits/``.
+output), read before the final norm, which is where ``steering`` adds it. Trait specs are
+YAML in ``traits/``.
 """
 
 from __future__ import annotations
