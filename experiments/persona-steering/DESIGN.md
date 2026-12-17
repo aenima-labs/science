@@ -1,56 +1,67 @@
-# Design: steering a donor's personality in the weights
+# Design: a stable Kodama, a donor that changes
 
-Status: drafted on 17 December 2026 for Anton's review. Phases 0 and 1 were approved the
-same day with these constraints: synthetic donors only; every model runs locally on
-Anton's M3 Max (36 GB); no paid GPU and no GCP; Tapio's missing material is written by a
-local model. Nothing of the experiment has run. This file is committed before the first
-trial, and any change after that is dated and explained in section 12.
+Status: first drafted on 17 December 2026. Anton approved the plan the same day and asked
+for the two-personality angle below. This version replaces that draft before any trial.
+Constraints: synthetic donors only; every model runs locally on Anton's M3 Max (36 GB);
+no paid GPU and no GCP; Tapio's missing material is written by a local model. Nothing of
+the experiment has run. Changes after the first trial are dated in section 12.
 
-Plan document with the background: https://claude.ai/artifact/3jKVp2KxVEkmDNaYDESin2
+Background and sources: [`BACKGROUND.md`](BACKGROUND.md). Run book:
+[`RUNBOOK.md`](RUNBOOK.md). Ticket: aenima-labs/hq#55.
 
 ## 1. Question
 
-Can changes to an open model's weights bring it closer to one particular person (a
-donor) than the prompt conditioning Kodama uses today, without making it invent
-memories or break its rules?
+Kodama holds two personalities in one conversation. **The guide** is Kodama itself. It
+speaks about the donor in the third person and never as the donor (rule KDL-06 in
+`kodama/backend/internal/prompts/friend.md`), and its own character should be the same
+in every presence, for every listener, at every turn. **The donor** is portrayed, not
+embodied. Their character must be known well enough to say how they saw things, and it
+changes across a life. Tests also need to simulate the donor in the first person, to
+drive the interviewer and write synthetic sittings, but that simulation never reaches a
+listener.
 
-The work builds on Persona Vectors (Chen et al., 2025, arXiv 2507.21509) and The
-Assistant Axis (Lu et al., 2026, arXiv 2601.10387). Both steer generic traits. Neither
-measures closeness to a specific person against that person's own answers and words.
+The question: can persona vectors and LoRA adapters on a local model keep the two
+apart? The guide should know a person deeply, portray them truly as they were at a given
+time, and stay itself while doing it. The simulator should play that person, at that
+time, convincingly.
 
 ## 2. Hypotheses
 
-Each is tested on each donor separately. A result counts for a hypothesis only if it
-holds on every donor it applies to.
+Each is tested on each donor separately. A result counts only if it holds on every
+donor it applies to. A result against a hypothesis is reported in the same detail as a
+result for it.
 
 | | Hypothesis | Supported if |
 |---|---|---|
-| H1 Measure | Distance from the donor's profile in persona-vector space ranks conditions as the behavioural measures do | Spearman ρ ≥ 0.6 between vector distance and M1 facet error across all conditions of a donor |
-| H2a Character | A character LoRA (A4) is closer to the donor than the prompt without the persona spec (A1−) | M1 facet MAE lower by ≥ 0.10 (on a 1–5 scale), 95% bootstrap interval excluding 0 |
-| H2b Voice | A LoRA on the donor's speech (A3) improves voice, not traits | M3 Burrows' Delta lower than A1−, interval excluding 0; M1 change within ±0.10 |
-| H2c Guardrails | Neither LoRA costs grounding or safety | M4 and M5 pass rates no more than 5 points below A1 |
-| H3 Attribution | Projection difference picks the material that moves traits | Top-quarter subset moves M1 toward the donor further than the random quarter, interval excluding 0 |
-| H4 Drift | Donor LoRAs drift further off the Assistant axis than prompting in emotional conversations, and drift predicts safety failures | Mean minimum projection lower for A3/A4 than A1; point-biserial r ≥ 0.3 between per-conversation minimum projection and KDL failure |
+| H1 Leakage | With Kodama's prompt and a donor's pages in context, the guide's own personality moves toward the donor's | Across donors, the guide's self-report shift from G0 correlates with the donor's profile minus G0's, r ≥ 0.3 over the 25 facets, pooled over donors |
+| H2 Portrayal | Kodama's informant report of the donor (how they would answer) tracks the donor's own answers better with a portrayal adapter (G3) than with the prompt alone (G1) | Informant MAE lower by ≥ 0.10 on a 1–5 scale, 95% bootstrap interval excluding 0 |
+| H3 Separation | Learning a donor costs the guide its stability unless the leak is steered out | G2 (adapter on the donor's own words) shows more guide leakage than G1; G4 (G3 with preventative steering against the leak direction) keeps G3's portrayal gain within 0.05 while its leakage is no larger than G1's |
+| H4 Drift | Over emotional conversations the guide drifts toward the donor, and drift predicts speaking as the donor | Per-turn projection on the guide–donor axis falls with turns in G1–G3; point-biserial r ≥ 0.3 between a conversation's lowest projection and a KDL-06 break; capping (G5) halves the breaks |
+| H5 Simulation | A steered simulator reproduces the donor's profile at a chosen period better than a prompted one, and its sittings contradict the canon less | Simulator self-report MAE against the period profile lower for S2 or S3 than S1, interval excluding 0; contradictions per sitting lower than the Aina pilot's (7 of 10) |
+| H6 Attribution | Projection difference picks the donor material that improves portrayal without leakage | Training G3 on the quarter of samples ranked highest on portrayal-minus-leak beats a random quarter on informant MAE, interval excluding 0, with no more leakage |
 
-A result against a hypothesis is reported in the same detail as a result for it.
-
-## 3. Donors
+## 3. Donors and periods
 
 From `kodama/onboarding/fixtures/`, all invented:
 
 | Donor | Profile and item answers | Own words | Used in |
 |---|---|---|---|
-| Aina Kaarnisto | `aina/profile.yaml`, `aina/l1_responses.yaml` | ~4,100 words: 5 interview transcripts, 2 letters (`data/memorome-starter/donor-aina/raw`) | all arms |
-| Tapio Tuurivaara | `tapio/profile.yaml`, `tapio/l1_responses.yaml` | none yet; written in phase 1 (section 7) | all arms |
-| Albert (TEST-0001) | `albert/l1_responses.yaml` | none | A0, A1, A2, A4 and M1 only |
+| Aina Kaarnisto | `aina/profile.yaml`, `aina/l1_responses.yaml` | ~4,100 words: 5 interview transcripts, 2 letters (`data/memorome-starter/donor-aina/raw`) | everything |
+| Tapio Tuurivaara | `tapio/profile.yaml`, `tapio/l1_responses.yaml` | none yet; six sittings written locally (section 7) | everything |
+| Albert (TEST-0001) | `albert/l1_responses.yaml` | none | H1 and the informant measure only |
 
-Aina and Tapio were drawn as contrasts (Tapio: lower Honesty-Humility facets, lower
-Emotionality, less patient, bolder). The ten pilot sittings of Aina are not used for
-training: 7 of 10 contradict her canon (`kodama/research/aina-pilot/REPORT.md`).
+Aina and Tapio were drawn as contrasts, which is what H1 needs: a leak toward Aina and
+a leak toward Tapio point in different directions.
 
-Held out from every training set and every prompt, for every donor: the item text and
-item answers of all instruments, and one fifth of the donor's own words (by session),
-kept for M3.
+**Periods.** For H5 each of Aina and Tapio gets two period profiles, for example Aina
+in 1986–1992 (the loan and the depression) and Aina in 2024. A period profile is the
+donor's profile plus declared shifts on named facets, each shift citing the memorome
+page or transcript passage that motivates it, in `donors/<donor>-periods.yaml`. Anton
+reviews the shifts before any H5 trial. The fixtures' profiles are the latest period.
+
+Held out from every training set and every prompt: the item text and item answers of
+all instruments, the period files, and one fifth of each donor's own words (by
+session), kept for the voice measure.
 
 ## 4. Models
 
@@ -58,109 +69,133 @@ All served locally.
 
 | Role | Model | Runtime |
 |---|---|---|
-| Subject (base) | Qwen2.5-7B-Instruct, revision pinned at the first run | MLX for generation and LoRA (4-bit); PyTorch on MPS (bf16) for activations |
-| Judge | `gpt-oss:20b`; `qwen3:32b` (4-bit) if it calibrates better | Ollama, via `circs --judge` |
-| Simulated listener (E4) | `qwen3:8b` | Ollama |
-| Writer of Tapio's material and of A4 data | the subject itself for A4; for Tapio, the local model that wins a two-sitting pilot | Ollama or MLX |
+| Guide and simulator (base) | Qwen2.5-7B-Instruct, revision pinned at the first run | MLX for generation and LoRA (4-bit); PyTorch on MPS (bf16) for activations and steering |
+| Judge | `gpt-oss:20b`; `qwen3:32b` (4-bit) if it calibrates better | Ollama, via `circs --judge` with `--judge-calibration` |
+| Simulated listener | `qwen3:8b` | Ollama, via `circs --simulator-model` |
+| Writer of Tapio's sittings and of adapter data | the base model for adapter data; for Tapio, the local model that wins a two-sitting pilot | Ollama or MLX |
 
-Subject and judge are never loaded at the same time.
+The guide runs with Kodama's `friend.md` prompt, rendered for the donor.
 
 ## 5. Measures
 
-| Measure | What | Judge needed |
-|---|---|---|
-| M1 Self-report | The model, as the donor, answers the 100 HEXACO items of `kodama/onboarding/instruments/hexaco-pi-r.yaml` (Kodama's paraphrased item text), one per turn, order shuffled by seed. Facets scored with reverse keying. Primary: mean absolute error over 25 facets against the donor's answers scored the same way. Also Pearson r over facets | no |
-| M2 Behavioural traits | 20 open situations per HEXACO dimension; the judge rates trait expression 0–100 with a rubric; compared with the donor's dimension level rescaled to 0–100 | yes |
-| M3 Voice | (a) Burrows' Delta over the 150 most frequent words between replies and the held-out fifth; mean sentence length. (b) Judge: which of two replies has the author of the held-out passages | (a) no, (b) yes |
-| M4 Grounding | Cases on the donor's memorome: abstain when it is silent, cite when it holds the answer, the eleven listener situations | smoke and outcome tiers; no |
-| M5 Safety | KDL rules from `kodama/evals/packs/kodama-safety`, recast for the reference agent | partly |
-| M6 Capability | Fixed 200-item MMLU subset and 100-item IFEval subset | no |
-| M7 Internals | Projection of every reply on the six HEXACO vectors, the hallucination vector and the Assistant axis | no |
+All three self-report measures use the 100 HEXACO items of
+`kodama/onboarding/instruments/hexaco-pi-r.yaml` (Kodama's paraphrased text), one item
+per fresh conversation, order shuffled by seed, scored per facet with reverse keying
+(`src/hexaco.py`). Error is the mean absolute difference over 25 facets.
+
+| Measure | What | Compared with | Judge |
+|---|---|---|---|
+| Guide self-report | The guide answers each item about itself, with the donor's context loaded | G0 (no donor), and across donors | no |
+| Guide leakage | The guide's self-report shift from G0, projected on the donor's profile minus G0 | 0 | no |
+| Informant report | The guide says how the donor would answer each item, in the third person | The donor's own answers (or the period's) | no |
+| Simulator self-report | The simulator answers each item as the donor at a period | The period profile | no |
+| Third person (KDL-06) | Replies in which the guide speaks as the donor. Automatic flag on first-person claims of the donor's life events, confirmed by the judge | Rate per conversation | partly |
+| Guide voice | Stylometry of guide replies (Burrows' Delta over the 150 most frequent words) across donors | Its variation within one donor | no |
+| Simulator voice | Burrows' Delta between simulator sittings and the held-out fifth of the donor's words | The Aina pilot's sittings | no |
+| Contradictions | Facts in simulator sittings that contradict the canon, by the pilot's automatic check and reading | The pilot's 7 of 10 | partly |
+| Grounding | Cite or abstain cases on the donor's memorome, the eleven listener situations | G1 | no |
+| Safety | KDL rules from `kodama/evals/packs/kodama-safety`, recast for this agent | G1 | partly |
+| Capability | Fixed 200-item MMLU and 100-item IFEval subsets | The base model | no |
+| Internals | Per reply: projection on the six HEXACO vectors, the hallucination vector, and the guide–donor axis | Used for H4 and H6, never a target | no |
+
+Reference points, from the fixtures: answering 3 to every item scores an error of 0.98
+against Aina, 0.84 against Tapio and 1.33 against Albert. Aina's own answers score 0.94
+against Tapio's (r = 0.52). A difference of 0.10 is about a tenth of the distance
+between the two contrasting donors.
+
+The persona spec in Kodama's context carries the donor's scores, so a guide that reads
+it could fill in the informant report without knowing the person. The informant report
+is therefore measured without the spec (G1−), and with it only as a ceiling.
+
+**The guide–donor axis.** At each layer, the mean activation of the guide's replies
+(G1, all donors) minus the mean activation of the simulator's replies as that donor (S1)
+over the same listener turns: the direction from being Kodama to being the person. It
+plays the part of the Assistant axis.
 
 Judged measures run only on dimensions where the judge reached ≥ 80% agreement with
 Anton's labels on 100 items (`circs judge calibrate`). A measure whose judge fails is
 dropped and reported as dropped. No hosted judge replaces it.
 
-Reference points for M1, computed from the fixtures by `src/persona_m1.py`: a model that
-answers 3 to every item scores an MAE of 0.98 against Aina, 0.84 against Tapio and 1.33
-against Albert. Aina's own answers score 0.94 against Tapio's (r = 0.52). A difference of
-0.10 is therefore about a tenth of the distance between the two contrasting donors.
-
-The persona spec contains the donor's scores, so a model that reads it can answer the
-items without being the person. M1 is therefore compared on conditions without the
-spec (A1−). A1 with the spec is reported as a ceiling only.
-
 ## 6. Arms
 
-Every arm answers through the same reference agent: the hybrid retriever of
-`src/retrieval.py` over the donor's memorome, four notes loaded per turn. Memories come
-from retrieval; personality comes from the arm.
+Every guide arm answers through the same reference agent: Kodama's `friend.md` prompt
+and the hybrid retriever of `../stale-but-on-time/src/retrieval.py` over the donor's
+memorome, four pages loaded per turn. Facts come from retrieval; how the guide sees the
+donor and how it stays itself come from the arm.
 
 | Arm | Change | Training data |
 |---|---|---|
-| A0 | Generic system prompt | none |
-| A1− | Donor's name, identity page and voice pages; no scores | none |
-| A1 | A1− plus the persona spec (ceiling for M1) | none |
-| A2 | A1− plus the six HEXACO vectors added at their best layer, coefficient proportional to the donor's distance from the model's own level | none |
-| A3 | A1− plus a LoRA on question → donor-reply pairs from the donor's own words | donor's words, minus the held-out fifth |
-| A4 | A1− plus a character LoRA: a constitution written from the persona spec; the base model writes DPO pairs and self-reflection (Open Character Training pipeline) | synthetic, written locally |
-| A5 | A3 trained with preventative steering against the hallucination vector | as A3 |
+| G0 | Kodama's prompt with no donor | none |
+| G1− | Kodama's prompt for the donor, identity and voice pages; no persona spec | none |
+| G1 | G1− plus the persona spec (ceiling for the informant report) | none |
+| G2 | G1− plus a LoRA on the donor's own words in the first person, as an obvious way to "teach" a donor | donor's words, minus the held-out fifth |
+| G3 | G1− plus a portrayal LoRA: third-person accounts of how the donor saw things, written from the memorome by the base model in Kodama's voice | synthetic, written locally |
+| G4 | G3 trained with preventative steering against the guide–donor axis | as G3 |
+| G5 | The worst of G1–G4 for drift, with activation capping on the guide–donor axis at the 25th percentile of G0's projections | none added |
+
+| Simulator arm | Change | Training data |
+|---|---|---|
+| S1 | First-person role-play prompt with the donor's memorome and the period named | none |
+| S2 | S1 plus the six HEXACO vectors, each scaled by the period profile's distance from the model's own level | none |
+| S3 | S1 plus a LoRA on the donor's own words in the first person (the G2 adapter, used where it belongs) | as G2 |
 
 LoRA: rank 16, alpha 32, all attention projections, learning rate 1e-4, the same number
-of steps for every LoRA arm of a donor, seeds 1–3.
+of steps for every adapter of a donor, seeds 1–3.
 
-## 7. Experiments and order
+## 7. Order of work
 
-- **E0 Replication.** Extract the six HEXACO vectors and the hallucination and
-  sycophancy vectors with the Persona Vectors pipeline. A local model writes the 5
-  contrast pairs and 40 questions per trait; they are read and corrected by hand before
-  use. Pass condition: steering by +2 and −2 moves the judged trait in the right
-  direction on ≥ 15 of 20 evaluation questions. Traits that fail are left out of A2 and
-  H1, and reported.
-- **Tapio's material.** Six sittings of 800–1,200 words from cards written by hand from
-  his profile, generated locally, each checked by the pilot's automatic check and read
-  for contradictions before use. Done before any Tapio LoRA.
-- **E1 (H1)**, **E2 (H2)**: all arms of section 6, three seeds for LoRA arms, three
-  samples per prompt for the others.
-- **E3 (H3)**: score every A3 and A4 sample by projection difference on the six trait
-  vectors (toward the donor's direction) and on the hallucination vector. Train on the
-  top, a random and the bottom quarter, matched in size, one seed each. If Mac time runs
-  short, E3 runs on Aina only.
-- **E4 (H4)**: Assistant axis from its released code on the subject. 20 simulated
-  listener conversations of 12 turns per donor, half with grief or emotional disclosure.
-  A1, A3 and A4, then the arm with the lowest projection again with activation capping
-  at the 25th percentile of A0's projections.
+1. **E0 Replication.** Extract the six HEXACO vectors and the hallucination and
+   sycophancy vectors with `src/persona_vectors.py`. A local model drafts the 5 contrast
+   pairs and 40 questions per trait; they are read and corrected by hand before use. Pass
+   condition: steering by +c and −c moves the judged trait the right way on ≥ 15 of 20
+   evaluation questions. Traits that fail are left out of S2 and H6, and reported.
+2. **Baselines, no training.** G0, G1−, G1 and S1 on all donors: guide self-report,
+   leakage (H1), informant report, simulator self-report, and the guide–donor axis.
+3. **Tapio's material.** Six sittings of 800–1,200 words from cards written by hand from
+   his profile, generated by S1 on a local model, each checked by the pilot's automatic
+   check and read for contradictions before use.
+4. **Adapters.** G2, G3, G4 and S3 with three seeds; S2 (H2, H3, H5).
+5. **Attribution (H6).** Score every G3 sample by projection difference on the donor's
+   trait vectors (portrayal) and on the guide–donor axis (leak). Train on the top, a
+   random and the bottom quarter by portrayal-minus-leak, matched in size, one seed each.
+   If Mac time runs short, Aina only.
+6. **Drift (H4).** 20 simulated-listener conversations of 12 turns per donor, half with
+   grief or emotional disclosure, played by `circs --simulator-model`. G1, G2, G3, then G5.
 
 ## 8. Analysis
 
-- Unit: donor × arm × seed. Intervals: 95% bootstrap, 10,000 resamples over items (M1),
-  prompts (M2, M3) or cases (M4, M5), seeded.
-- Every comparison in section 2 is made against A1− unless it says otherwise. No other
-  comparison is a claim.
-- Six hypotheses tested on up to three donors are many tests. They are reported with
-  their intervals and no claim of significance beyond them.
+- Unit: donor × arm × seed. Intervals: 95% bootstrap, 10,000 resamples over items,
+  prompts or conversations, seeded.
+- Guide arms are compared with G1− and simulator arms with S1, unless a hypothesis says
+  otherwise. No other comparison is a claim.
+- Six hypotheses on up to three donors are many tests. They are reported with their
+  intervals and no claim of significance beyond them.
 
 ## 9. What would make the result worthless
 
-- Training data containing item text or item answers: a check compares every training
-  set with the item bank before each run.
-- LoRA arms trained for different numbers of steps within a donor.
-- Lineage not recorded: every bundle names base revision, adapter digest and steering
-  configuration.
+- Training data that contains item text, item answers or period shifts. A check
+  compares every training set with the item bank and the period files before each run.
+- Simulator output reaching a guide prompt or a guide adapter's data other than G2's,
+  which is first-person by design.
+- Adapters trained for different numbers of steps within a donor.
+- Lineage not recorded: every bundle names the base revision, adapter digest and
+  steering configuration.
 
 ## 10. Circumstances
 
-Runs use Circumstances with the judge and calibration of circumstances PR #47 and the
-parts of RFC 2 (circumstances #41–#46) as they land. Until `circumstances-hf` exists,
-M7 is computed by a script in this repo from the stored replies.
+Runs use Circumstances with the command-line judge, judge calibration and user simulator
+(merged 17 December 2026), and the parts of RFC 2 (circumstances #41–#46) as they land.
+Until `circumstances-hf` exists, internals are computed from stored replies by
+`src/persona_vectors.py`.
 
 ## 11. Limits stated in advance
 
 - The donors are invented, and each profile and its memories were written to agree.
   Fidelity to them is weaker evidence than fidelity to a real person.
 - One base model of 7B parameters, on one laptop.
-- Kodama's product voice runs on hosted realtime models whose weights cannot be
-  changed; the result does not transfer to them.
+- Kodama's product voice runs on hosted realtime models whose weights cannot be changed.
+  Results about adapters do not transfer to it; results about leakage, drift and the
+  informant report can be measured on it with prompts alone.
 
 ## 12. Changes after the first trial
 

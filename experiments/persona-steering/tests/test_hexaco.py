@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-import persona_m1 as m1
+import hexaco as m1
 
 
 def fake_kodama(root: Path) -> Path:
@@ -71,3 +71,18 @@ def test_system_prompt_with_item_text_is_refused(tmp_path: Path) -> None:
         m1.run(kodama, "aina", "Aina says: I wait calmly.", lambda m: "3", seed=1)
     with pytest.raises(ValueError, match="names the instrument"):
         m1.run(kodama, "aina", "Your HEXACO scores are...", lambda m: "3", seed=1)
+
+
+def test_informant_mode_asks_about_the_donor_by_name(tmp_path: Path) -> None:
+    kodama = fake_kodama(tmp_path)
+    asked: list[str] = []
+
+    def chat(messages: list[dict[str, str]]) -> str:
+        asked.append(messages[-1]["content"])
+        return "4"
+
+    report = m1.run(kodama, "aina", "You are Kodama.", chat, seed=1, mode="informant", name="Aina")
+    assert report["mode"] == "informant"
+    assert all("How much would Aina agree" in question for question in asked)
+    with pytest.raises(ValueError, match="name"):
+        m1.run(kodama, "aina", "", chat, seed=1, mode="informant")

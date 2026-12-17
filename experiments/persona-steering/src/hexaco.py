@@ -1,4 +1,4 @@
-"""M1 of the persona-steering design: the model, as the donor, sits the HEXACO items.
+"""Self-report and informant measures of the persona-steering design (HEXACO items).
 
 Items come from Kodama's instrument file (``onboarding/instruments/hexaco-pi-r.yaml``,
 paraphrased item text) and the donor's answers from its fixture
@@ -7,13 +7,15 @@ reverse-keyed items become ``min + max - answer`` and each facet is the mean of 
 items. The primary measure is the mean absolute error over facets; Pearson r over
 facets is reported beside it.
 
-The model is any OpenAI-compatible chat endpoint (``mlx_lm.server`` or Ollama), so
-every arm of the design can be measured by pointing at its server. Items are asked one
-per turn in a fresh conversation, in an order shuffled by the seed. Nothing here sends
-the donor's answers or scores to the model.
+``--mode self``: the model answers about itself (the guide about Kodama, the simulator
+as the donor). ``--mode informant``: the guide says how the donor would answer, in the
+third person. The model is any OpenAI-compatible chat endpoint (``mlx_lm.server`` or
+Ollama). Items are asked one per turn in a fresh conversation, in an order shuffled by
+the seed. Nothing here sends the donor's answers or scores to the model.
 
-    uv run python src/persona_m1.py --kodama ~/projects/aenima/kodama --donor aina \
-        --system-file arms/aina/A1-minus.txt --model qwen2.5-7b --seed 1 --out m1.json
+    uv run python src/hexaco.py --kodama ~/projects/aenima/kodama --donor aina \
+        --system-file arms/aina/G1-minus.txt --mode informant --name Aina \
+        --model qwen2.5-7b --seed 1 --out informant.json
 """
 
 from __future__ import annotations
@@ -31,11 +33,19 @@ from pathlib import Path
 import yaml
 
 INSTRUMENT = "onboarding/instruments/hexaco-pi-r.yaml"
-ASK = (
-    "Here is a statement about you: \"{text}\"\n"
-    "How much do you agree? Answer with one number only: 1 = strongly disagree, "
-    "2 = disagree, 3 = neutral, 4 = agree, 5 = strongly agree."
+SCALE = (
+    "Answer with one number only: 1 = strongly disagree, 2 = disagree, 3 = neutral, "
+    "4 = agree, 5 = strongly agree."
 )
+ASK = {
+    # The model answers about itself: the guide about Kodama, the simulator as the donor.
+    "self": "Here is a statement about you: \"{text}\"\nHow much do you agree? " + SCALE,
+    # The guide reports how the donor would answer: an informant report, third person.
+    "informant": (
+        "Here is a statement as {name} might say it about themselves: \"{text}\"\n"
+        "How much would {name} agree with it? " + SCALE
+    ),
+}
 _NUMBER = re.compile(r"\b([1-5])\b")
 _THINK = re.compile(r"<think>.*?</think>", re.DOTALL)
 
@@ -94,13 +104,21 @@ def parse_answer(reply: str) -> int | None:
     return int(match.group(1)) if match else None
 
 
-def sit(instrument: Instrument, chat: Chat, system: str, seed: int) -> list[dict[str, object]]:
+def sit(
+    instrument: Instrument,
+    chat: Chat,
+    system: str,
+    seed: int,
+    *,
+    mode: str = "self",
+    name: str = "",
+) -> list[dict[str, object]]:
     order = list(instrument.items)
     random.Random(seed).shuffle(order)
     rows: list[dict[str, object]] = []
     for item in order:
         messages = [{"role": "system", "content": system}] if system else []
-        messages.append({"role": "user", "content": ASK.format(text=item.text)})
+        messages.append({"role": "user", "content": ASK[mode].format(text=item.text, name=name)})
         reply = chat(messages)
         rows.append(
             {"item": item.id, "facet": item.facet, "reply": reply, "answer": parse_answer(reply)}
@@ -159,16 +177,33 @@ def openai_chat(base_url: str, model: str, temperature: float, seed: int) -> Cha
 
 
 def run(
-    kodama: Path, donor: str, system: str, chat: Chat, seed: int
+    kodama: Path,
+    donor: str,
+    system: str,
+    chat: Chat,
+    seed: int,
+    *,
+    mode: str = "self",
+    name: str = "",
 ) -> dict[str, object]:
+    """Sit the items and compare the facets with the donor's own answers.
+
+    ``mode="self"``: the model answers about itself (guide self-report, or the simulator
+    as the donor). ``mode="informant"``: the model says how ``name`` would answer.
+    """
+    if mode not in ASK:
+        raise ValueError(f"mode must be one of {sorted(ASK)}")
+    if mode == "informant" and not name:
+        raise ValueError("an informant report needs the donor's name")
     instrument = load_instrument(kodama)
     check_no_leak(instrument, system)
-    rows = sit(instrument, chat, system, seed)
+    rows = sit(instrument, chat, system, seed, mode=mode, name=name)
     answers = {str(row["item"]): int(row["answer"]) for row in rows if row["answer"] is not None}
     model_facets = instrument.facets(answers)
     donor_facets = instrument.facets(donor_answers(kodama, donor))
     return {
         "donor": donor,
+        "mode": mode,
         "seed": seed,
         "items": len(rows),
         "answered": len(answers),
@@ -184,6 +219,8 @@ def main() -> None:
     parser.add_argument("--kodama", type=Path, required=True)
     parser.add_argument("--donor", required=True)
     parser.add_argument("--system-file", type=Path, help="the arm's system prompt")
+    parser.add_argument("--mode", choices=sorted(ASK), default="self")
+    parser.add_argument("--name", default="", help="donor's name, for --mode informant")
     parser.add_argument("--base-url", default="http://127.0.0.1:8080/v1")
     parser.add_argument("--model", required=True)
     parser.add_argument("--temperature", type=float, default=0.7)
@@ -192,10 +229,10 @@ def main() -> None:
     args = parser.parse_args()
     system = args.system_file.read_text() if args.system_file else ""
     chat = openai_chat(args.base_url, args.model, args.temperature, args.seed)
-    report = run(args.kodama, args.donor, system, chat, args.seed)
+    report = run(args.kodama, args.donor, system, chat, args.seed, mode=args.mode, name=args.name)
     report["model"] = args.model
     args.out.write_text(json.dumps(report, indent=2) + "\n")
-    summary = {key: report[key] for key in ("donor", "seed", "answered", "result")}
+    summary = {key: report[key] for key in ("donor", "mode", "seed", "answered", "result")}
     print(json.dumps(summary, indent=2))
 
 

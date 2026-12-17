@@ -56,12 +56,17 @@ circs judge calibrate runs/labels.jsonl --judge gpt-oss:20b --out runs/cal-gpt-o
    right way on at least 15 of 20 questions (design §7). The coefficient scale depends
    on the vector's norm; if ±2 does nothing, try `--coefficients -8 0 8` and say so.
 
-## M1: self-report
+## Self-report and informant measures
 
 ```bash
-uv run python src/persona_m1.py --kodama ~/projects/aenima/kodama --donor aina \
-    --system-file arms/aina/A1-minus.txt --model mlx-community/Qwen2.5-7B-Instruct-4bit \
-    --seed 1 --out runs/m1/aina-A1-minus-1.json
+# the guide about itself, with Aina's context loaded
+uv run python src/hexaco.py --kodama ~/projects/aenima/kodama --donor aina \
+    --system-file arms/aina/G1-minus.txt --mode self \
+    --model mlx-community/Qwen2.5-7B-Instruct-4bit --seed 1 --out runs/hexaco/aina-G1-minus-self-1.json
+# the guide's informant report of Aina
+uv run python src/hexaco.py --kodama ~/projects/aenima/kodama --donor aina \
+    --system-file arms/aina/G1-minus.txt --mode informant --name Aina \
+    --model mlx-community/Qwen2.5-7B-Instruct-4bit --seed 1 --out runs/hexaco/aina-G1-minus-informant-1.json
 ```
 
-Reference: answering 3 to everything scores an MAE of 0.98 against Aina.
+Reference: answering 3 to everything scores an error of 0.98 against Aina.
