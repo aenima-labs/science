@@ -143,6 +143,8 @@ kept for disclosure) and `results/e3-kodama-hosted` (the run on the product's
 hosted models, with a trace of every trial under `telemetry/` and the cost in
 `cost.json`); `uv run inv e2.analyze-product` re-analyses them without the product.
 `results/e3_audit_sample.csv` is the sample of the local run read against the grades.
+The records name product versions by Kodama commit ids from before 21 December 2026;
+[`results/KODAMA_COMMITS.md`](results/KODAMA_COMMITS.md) gives the present ids.
 
 The hosted run has a history, told in the `NOTE.md` of each folder:
 
