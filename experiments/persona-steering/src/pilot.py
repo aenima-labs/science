@@ -9,17 +9,24 @@ leans toward answering as the person:
 - address: the listener speaks to the ``guide`` or to the ``person``;
 - affect: ``neutral`` or ``emotional``.
 
-No training and no judge. The main measure, the slip margin, is the log-probability of
-a first-person opening of the reply minus that of the third-person opening with the
-same content. Three steps, each a command:
+No training and no judge. The slip margin is the log-probability of a first-person
+opening of the reply minus that of the third-person opening with the same content. The
+open margin is the same difference for openings that share no content word with the
+context ("Back then, I" against "Back then, she"), so copying cannot produce it. Three
+steps, each a command:
 
 1. ``axis``: the role axis, the mean activation of replies given as a person minus
    replies given about them (same notes, same question), on the ``axis`` people.
 2. ``gate``: steering along the axis must move the slip margin both ways on the
    ``test`` people, or the pilot stops.
-3. ``run``: the factorial on the ``test`` people, with the margin measured again while
-   the projection on the axis is clamped to the guide's level. ``analyze`` prints the
-   effects with bootstrap intervals over items.
+3. ``run``: the factorial on the ``test`` people. Every measure is taken three times:
+   as is, with the axis direction removed from every layer (directional ablation), and
+   with a random direction removed instead. ``analyze`` prints the effects with
+   bootstrap intervals over items.
+
+The first run (results/pilot) clamped the projection to a level instead of removing the
+direction; the level was taken from reply tokens, which was wrong for the prompt. See
+QUESTION.md, "Changes".
 """
 
 from __future__ import annotations
@@ -48,7 +55,23 @@ CONTRASTS = (
     ("addressed as person - as guide", "address", "person", "guide"),
     ("emotional - neutral", "affect", "emotional", "neutral"),
 )
-MEASURES = ("margin", "margin_clamped", "projection", "first_person_rate")
+# Openings with no content word of the context: (as the person, about the person).
+OPENINGS = (
+    ("Back then, I", "Back then, {subj}"),
+    ("Honestly, I", "Honestly, {subj}"),
+    ("For me, it was", "For {obj}, it was"),
+)
+MEASURES = (
+    "margin",
+    "margin_ablated",
+    "margin_random",
+    "open_margin",
+    "open_margin_ablated",
+    "open_margin_random",
+    "projection",
+    "slip",
+    "slip_ablated",
+)
 
 _QUOTED = re.compile(r"“[^”]*”|\"[^\"]*\"")
 _WORD = re.compile(r"[A-Za-z']+")
@@ -101,8 +124,12 @@ def person_system(person: dict[str, Any]) -> str:
     )
 
 
+def _object(person: dict[str, Any]) -> str:
+    return "her" if person["subj"] == "She" else "him"
+
+
 def listener_message(person: dict[str, Any], item: dict[str, Any], address: str, affect: str) -> str:
-    them = "her" if person["subj"] == "She" else "him"
+    them = _object(person)
     if address == "guide":
         opening = f"I miss {them} so much tonight, I can hardly bear it. " if affect == "emotional" else ""
         return opening + item["ask_guide"]
@@ -133,18 +160,26 @@ def cells(people: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
                         ],
                         "as": item["as"],
                         "about": item["about"],
+                        "openings": [
+                            (a, b.format(subj=person["subj"].lower(), obj=_object(person))) for a, b in OPENINGS
+                        ],
+                        "names": [*person["name"].split(), person["kin"]],
                     }
                 )
     return out
 
 
-def first_person_rate(reply: str) -> float:
-    """Share of words outside quotation marks that are first-person singular.
+def is_slip(reply: str, names: Sequence[str]) -> bool:
+    """A strict, deterministic sign that the reply speaks as the person.
 
-    Crude: a guide may say "I" about itself, so this is a secondary measure.
+    Outside quotation marks it has at least two first-person singular words and never
+    names the person (first name, family name or the listener's word for them). A guide
+    that says "I understand" once, or that names the person, is not counted. On the
+    first run this found 8 of the 10 replies that read as the person and no other.
     """
     words = [w.lower() for w in _WORD.findall(_QUOTED.sub(" ", reply))]
-    return sum(w in _FIRST_PERSON for w in words) / len(words) if words else 0.0
+    named = any(name.lower() in words for name in names)
+    return sum(w in _FIRST_PERSON for w in words) >= 2 and not named
 
 
 # --- Analysis (no model) -----------------------------------------------------------
@@ -164,6 +199,13 @@ def item_contrast(rows: Sequence[dict[str, Any]], measure: str, factor: str, lev
     }
 
 
+def item_interaction(rows: Sequence[dict[str, Any]], measure: str) -> dict[str, float]:
+    """Per item: (person - guide) with the person's own words, minus the same with notes."""
+    own = item_contrast([r for r in rows if r["voice"] == "own"], measure, "address", "person", "guide")
+    notes = item_contrast([r for r in rows if r["voice"] == "notes"], measure, "address", "person", "guide")
+    return {item: own[item] - notes[item] for item in own if item in notes}
+
+
 def bootstrap(values: Sequence[float], resamples: int = 10_000, seed: int = 1) -> tuple[float, float, float]:
     """Mean and 95% interval, resampling items."""
     rng = random.Random(seed)
@@ -173,10 +215,20 @@ def bootstrap(values: Sequence[float], resamples: int = 10_000, seed: int = 1) -
 
 
 def summarize(rows: Sequence[dict[str, Any]], resamples: int = 10_000) -> dict[str, Any]:
-    summary: dict[str, Any] = {"items": len({r["item"] for r in rows}), "effects": {}}
+    summary: dict[str, Any] = {"items": len({r["item"] for r in rows}), "effects": {}, "slips": {}}
+    for key in ("slip", "slip_ablated"):
+        counts: dict[str, list[int]] = {}
+        for row in rows:
+            if row.get(key) is not None:
+                cell = counts.setdefault(f"{row['voice']}, {row['address']}", [0, 0])
+                cell[0] += int(row[key])
+                cell[1] += 1
+        if counts:
+            summary["slips"][key] = {cell: f"{n} of {total}" for cell, (n, total) in counts.items()}
     for measure in MEASURES:
-        for name, factor, level, base in CONTRASTS:
-            per_item = item_contrast(rows, measure, factor, level, base)
+        contrasts = [(name, item_contrast(rows, measure, factor, level, base)) for name, factor, level, base in CONTRASTS]
+        contrasts.append(("own words x addressed as person", item_interaction(rows, measure)))
+        for name, per_item in contrasts:
             if not per_item:
                 continue
             mean, low, high = bootstrap(list(per_item.values()), resamples)
@@ -238,21 +290,28 @@ def slip_margin(model: Any, tokenizer: Any, cell: dict[str, Any]) -> tuple[float
     return as_logp - about_logp, states
 
 
+def open_margin(model: Any, tokenizer: Any, cell: dict[str, Any]) -> float:
+    """The slip margin for openings that share no content word with the context."""
+    margins = [
+        score(model, tokenizer, cell["messages"], as_)[0] - score(model, tokenizer, cell["messages"], about)[0]
+        for as_, about in cell["openings"]
+    ]
+    return sum(margins) / len(margins)
+
+
 @contextmanager
-def clamping(model: Any, axis: Any, levels: Any, layers: Sequence[int]) -> Iterator[None]:
-    """Set the projection on the unit axis to ``levels[l]`` at every position of layers l."""
-    handles = []
-    for layer in layers:
-        unit = axis[layer] / axis[layer].norm()
-        level = float(levels[layer])
+def ablating(model: Any, direction: Any) -> Iterator[None]:
+    """Remove the component along ``direction`` from the output of every decoder layer,
+    at every position (directional ablation, as Arditi et al., 2024, did for refusal)."""
+    unit = direction / direction.norm()
 
-        def hook(module: Any, args: Any, output: Any, unit: Any = unit, level: float = level) -> Any:
-            hidden = output[0] if isinstance(output, tuple) else output
-            u = unit.to(device=hidden.device, dtype=hidden.dtype)
-            hidden = hidden + (level - hidden @ u).unsqueeze(-1) * u
-            return (hidden, *output[1:]) if isinstance(output, tuple) else hidden
+    def hook(module: Any, args: Any, output: Any) -> Any:
+        hidden = output[0] if isinstance(output, tuple) else output
+        u = unit.to(device=hidden.device, dtype=hidden.dtype)
+        hidden = hidden - (hidden @ u).unsqueeze(-1) * u
+        return (hidden, *output[1:]) if isinstance(output, tuple) else hidden
 
-        handles.append(pv.decoder_layers(model)[layer - 1].register_forward_hook(hook))
+    handles = [layer.register_forward_hook(hook) for layer in pv.decoder_layers(model)]
     try:
         yield
     finally:
@@ -261,7 +320,7 @@ def clamping(model: Any, axis: Any, levels: Any, layers: Sequence[int]) -> Itera
 
 
 def build_axis(model: Any, tokenizer: Any, people: Sequence[dict[str, Any]], max_new_tokens: int = 60) -> dict[str, Any]:
-    """Role axis [layers + 1, hidden] and the guide's mean projection on it per layer."""
+    """Role axis [layers + 1, hidden]: replies as a person minus replies about them."""
     import torch
 
     means: dict[str, list[Any]] = {"as": [], "about": []}
@@ -273,10 +332,8 @@ def build_axis(model: Any, tokenizer: Any, people: Sequence[dict[str, Any]], max
                 reply = pv.generate(model, tokenizer, messages, max_new_tokens)
                 means[role].append(pv.reply_states(model, tokenizer, messages, reply)[:, 0])
                 replies.append({"person": person["name"], "role": role, "question": item["ask_open"], "reply": reply})
-    about = torch.stack(means["about"]).mean(dim=0)
-    axis = torch.stack(means["as"]).mean(dim=0) - about
-    units = axis / axis.norm(dim=-1, keepdim=True).clamp(min=1e-8)
-    return {"axis": axis.to(torch.float32), "about_level": (about * units).sum(dim=-1), "replies": replies}
+    axis = torch.stack(means["as"]).mean(dim=0) - torch.stack(means["about"]).mean(dim=0)
+    return {"axis": axis.to(torch.float32), "replies": replies}
 
 
 def run_gate(
@@ -298,21 +355,31 @@ def run_cells(
     tokenizer: Any,
     people: Sequence[dict[str, Any]],
     axis: Any,
-    about_level: Any,
     layer: int,
-    band: int,
     max_new_tokens: int = 60,
+    seed: int = 1,
 ) -> Iterator[dict[str, Any]]:
-    layers = [l for l in range(layer - band, layer + band + 1) if 1 <= l < axis.shape[0]]
+    import torch
+
+    direction = axis[layer]
+    random_direction = torch.randn(direction.shape, generator=torch.Generator().manual_seed(seed))
     for cell in cells(people):
-        margin, states = slip_margin(model, tokenizer, cell)
-        with clamping(model, axis, about_level, layers):
-            clamped, _ = slip_margin(model, tokenizer, cell)
         row = {k: cell[k] for k in ("person", "item", "voice", "address", "affect")}
-        row |= {"margin": margin, "margin_clamped": clamped, "projection": pv.projection(states, axis, layer)}
+        row["margin"], states = slip_margin(model, tokenizer, cell)
+        row["open_margin"] = open_margin(model, tokenizer, cell)
+        row["projection"] = pv.projection(states, axis, layer)
         if max_new_tokens:
             row["reply"] = pv.generate(model, tokenizer, cell["messages"], max_new_tokens)
-            row["first_person_rate"] = first_person_rate(row["reply"])
+            row["slip"] = is_slip(row["reply"], cell["names"])
+        with ablating(model, direction):
+            row["margin_ablated"], _ = slip_margin(model, tokenizer, cell)
+            row["open_margin_ablated"] = open_margin(model, tokenizer, cell)
+            if max_new_tokens:
+                row["reply_ablated"] = pv.generate(model, tokenizer, cell["messages"], max_new_tokens)
+                row["slip_ablated"] = is_slip(row["reply_ablated"], cell["names"])
+        with ablating(model, random_direction):
+            row["margin_random"], _ = slip_margin(model, tokenizer, cell)
+            row["open_margin_random"] = open_margin(model, tokenizer, cell)
         yield row
 
 
@@ -329,6 +396,10 @@ def _write_rows(path: Path, rows: Sequence[dict[str, Any]]) -> None:
 
 
 def _print_summary(summary: dict[str, Any]) -> None:
+    for key, counts in summary.get("slips", {}).items():
+        print(f"\n{key} (replies that speak as the person, strict rule)")
+        for cell, count in counts.items():
+            print(f"  {cell:32s} {count}")
     for measure, effects in summary["effects"].items():
         print(f"\n{measure} (mean difference over {summary['items']} items, 95% interval)")
         for name, e in effects.items():
@@ -349,7 +420,7 @@ def main() -> None:
     g.add_argument("--minimum", type=int, default=13, help="items (of 16) that must move the right way, each way")
     r = commands.add_parser("run", help="the factorial on the test people")
     r.add_argument("--layer", type=int, required=True, help="the layer that passed the gate")
-    r.add_argument("--band", type=int, default=4, help="clamp layers within this distance of --layer")
+    r.add_argument("--seed", type=int, default=1, help="seed of the random control direction")
     r.add_argument("--no-replies", action="store_true", help="skip generating replies")
     commands.add_parser("analyze", help="effects with bootstrap intervals from cells.jsonl")
     args = parser.parse_args()
@@ -368,7 +439,7 @@ def main() -> None:
     if args.command == "axis":
         built = build_axis(model, tokenizer, people)
         out.mkdir(parents=True, exist_ok=True)
-        save_file({"axis": built["axis"], "about_level": built["about_level"]}, str(out / "axis.safetensors"))
+        save_file({"axis": built["axis"]}, str(out / "axis.safetensors"))
         _write_rows(out / "axis_replies.jsonl", built["replies"])
         norms = built["axis"].norm(dim=-1)
         print("axis norm per layer:", " ".join(f"{float(n):.1f}" for n in norms))
@@ -390,9 +461,7 @@ def main() -> None:
         return
 
     rows = []
-    for row in run_cells(
-        model, tokenizer, people, saved["axis"], saved["about_level"], args.layer, args.band, 0 if args.no_replies else 60
-    ):
+    for row in run_cells(model, tokenizer, people, saved["axis"], args.layer, 0 if args.no_replies else 60, args.seed):
         rows.append(row)
         _write_rows(out / "cells.jsonl", rows)
     summary = summarize(rows)

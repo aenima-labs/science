@@ -14,8 +14,8 @@ uv run python src/pilot.py run --layer <L>      # the factorial at a layer that 
 uv run python src/pilot.py analyze              # prints the effects again from cells.jsonl
 ```
 
-Files go to `runs/pilot/`: `axis.safetensors`, `axis_replies.jsonl`, `gate.jsonl`,
-`cells.jsonl`, `summary.json`. If no layer passes the gate, stop there and report it. If
+Files go to `runs/pilot/` (or `--out-dir`, given before the command): `axis.safetensors`,
+`axis_replies.jsonl`, `gate.jsonl`, `cells.jsonl`, `summary.json`. If no layer passes the gate, stop there and report it. If
 the gate does nothing at ±1, try `gate --coefficient 2` and say so.
 
 # The retired design: phase 1 run book

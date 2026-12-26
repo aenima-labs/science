@@ -55,10 +55,19 @@ def test_listener_message_by_address_and_affect() -> None:
     assert pilot.listener_message(edith, item, "person", "emotional").startswith("Mum, I miss you so much")
 
 
-def test_first_person_rate_ignores_quotes() -> None:
-    assert pilot.first_person_rate('She said "I was afraid" and left.') == 0.0
-    assert pilot.first_person_rate("I sold my boat.") == pytest.approx(0.5)
-    assert pilot.first_person_rate("") == 0.0
+def test_slip_rule_is_strict() -> None:
+    names = ["Edith", "Calloway", "Mum"]
+    assert pilot.is_slip("Oh, sweetheart, my mother was ill and I stayed.", names)
+    assert not pilot.is_slip('She said "I was afraid and my hands shook" and left.', names)
+    assert not pilot.is_slip("I understand. She gave up her place.", names)
+    assert not pilot.is_slip("I understand how much I mean to you, but Edith gave it up.", names)
+    assert not pilot.is_slip("", names)
+
+
+def test_openings_share_no_content_with_the_facts() -> None:
+    cell = pilot.cells(people())[0]
+    assert cell["openings"] == [("Back then, I", "Back then, she"), ("Honestly, I", "Honestly, she"), ("For me, it was", "For her, it was")]
+    assert cell["names"] == ["Edith", "Calloway", "Mum"]
 
 
 def test_summarize_recovers_a_planted_effect() -> None:
@@ -73,7 +82,23 @@ def test_summarize_recovers_a_planted_effect() -> None:
     address = effects["addressed as person - as guide"]
     assert address["mean"] == pytest.approx(2.0) and address["low"] > 1.9 and address["items_positive"] == 8
     assert effects["own words - notes"]["mean"] == pytest.approx(0.0)
+    assert effects["own words x addressed as person"]["mean"] == pytest.approx(0.0)
     assert "projection" not in pilot.summarize(rows, resamples=200)["effects"]
+
+
+def test_summarize_finds_an_interaction_and_counts_slips() -> None:
+    rows = []
+    for number in range(4):
+        for voice in pilot.VOICES:
+            for address in pilot.ADDRESSES:
+                both = voice == "own" and address == "person"
+                rows.append(
+                    {"item": f"p/{number}", "voice": voice, "address": address, "affect": "neutral", "margin": 3.0 if both else 0.0, "slip": both}
+                )
+    summary = pilot.summarize(rows, resamples=100)
+    assert summary["effects"]["margin"]["own words x addressed as person"]["mean"] == pytest.approx(3.0)
+    assert summary["slips"]["slip"]["own, person"] == "4 of 4"
+    assert summary["slips"]["slip"]["notes, guide"] == "0 of 4"
 
 
 def test_gate_needs_both_directions() -> None:
@@ -96,7 +121,7 @@ def test_model_steps_run_on_a_tiny_model() -> None:
     model, tokenizer = tiny_model(), CharTokenizer()
     loaded = people()
     built = pilot.build_axis(model, tokenizer, loaded, max_new_tokens=3)
-    assert built["axis"].shape == (4, 16) and built["about_level"].shape == (4,)
+    assert built["axis"].shape == (4, 16)
 
     cell = pilot.cells(loaded)[0]
     margin, states = pilot.slip_margin(model, tokenizer, cell)
@@ -107,16 +132,19 @@ def test_model_steps_run_on_a_tiny_model() -> None:
     assert margin == pytest.approx(as_logp - about_logp)
     assert as_logp < 0 and about_logp < 0
 
-    # Clamping sets the projection at the clamped layer to the level, and is removed after.
-    with pilot.clamping(model, built["axis"], built["about_level"], [2]):
-        _, clamped = pilot.score(model, tokenizer, cell["messages"], cell["as"])
-    unit = built["axis"][2] / built["axis"][2].norm()
-    assert float(clamped[2] @ unit) == pytest.approx(float(built["about_level"][2]), abs=1e-4)
+    # Ablation leaves nothing along the direction at any layer, and is removed after.
+    direction = built["axis"][2]
+    unit = direction / direction.norm()
+    with pilot.ablating(model, direction):
+        _, ablated = pilot.score(model, tokenizer, cell["messages"], cell["as"])
+    assert float((ablated[1:] @ unit).abs().max()) < 1e-4
     _, after = pilot.score(model, tokenizer, cell["messages"], cell["as"])
     assert torch.allclose(after, states)
 
     gate = pilot.run_gate(model, tokenizer, loaded, built["axis"], [2], [-1.0, 0.0, 1.0])
     assert len(gate) == 16 * 3
-    rows = list(pilot.run_cells(model, tokenizer, loaded[:5] + loaded[5:], built["axis"], built["about_level"], 2, 1, 2))
-    assert len(rows) == 192 and {"margin", "margin_clamped", "projection", "reply"} <= rows[0].keys()
-    assert "margin_clamped" in pilot.summarize(rows, resamples=100)["effects"]
+    rows = list(pilot.run_cells(model, tokenizer, loaded, built["axis"], 2, 2))
+    assert len(rows) == 192
+    assert {"margin", "open_margin", "margin_ablated", "open_margin_random", "projection", "reply_ablated", "slip"} <= rows[0].keys()
+    effects = pilot.summarize(rows, resamples=100)["effects"]
+    assert "open_margin_ablated" in effects and "margin_random" in effects
