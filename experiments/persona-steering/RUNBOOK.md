@@ -1,4 +1,26 @@
-# Persona steering: phase 1 run book
+# Run book
+
+## The pilot of QUESTION.md
+
+Everything runs on the laptop, in PyTorch on MPS. No server and no judge. About 15 GB of
+weights are downloaded once.
+
+```bash
+uv sync --group dev --group models
+uv run pytest -q
+uv run python src/pilot.py axis                 # role axis, 32 short replies
+uv run python src/pilot.py gate                 # prints which of layers 12, 16, 20 pass
+uv run python src/pilot.py run --layer <L>      # the factorial at a layer that passed
+uv run python src/pilot.py analyze              # prints the effects again from cells.jsonl
+```
+
+Files go to `runs/pilot/`: `axis.safetensors`, `axis_replies.jsonl`, `gate.jsonl`,
+`cells.jsonl`, `summary.json`. If no layer passes the gate, stop there and report it. If
+the gate does nothing at ±1, try `gate --coefficient 2` and say so.
+
+# The retired design: phase 1 run book
+
+The steps below belong to [`DESIGN.md`](DESIGN.md), retired on 26 December 2026.
 
 Design: [`DESIGN.md`](DESIGN.md). Every model runs
 locally on the Mac. Nothing here calls a hosted model.

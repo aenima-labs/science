@@ -7,7 +7,7 @@ results and paper, so that anyone can check and rerun them.
 |---|---|---|
 | [Stale but on Time](experiments/stale-but-on-time/) | What does it cost a voice agent to never wait for slow memory recall? | Draft; the spoken experiment of [its design](experiments/stale-but-on-time/design/spoken-experiment.md) is being built |
 | [Search ablation](experiments/search-ablation/) | Does each leg of Kodama's memory search earn its place? | Design approved, not yet frozen; nothing has run ([design](experiments/search-ablation/design/search-ablation.md)) |
-| [Persona steering](experiments/persona-steering/) | Can persona vectors and adapters keep Kodama itself while it portrays a donor whose personality changes across a life? | Design approved; phase 1 runs locally ([design](experiments/persona-steering/DESIGN.md)) |
+| [Persona steering](experiments/persona-steering/) | Why does a model that speaks about a person start to speak as them? | No paper yet. A one-week pilot is written and has not run ([question](experiments/persona-steering/QUESTION.md)). The earlier design was retired before any trial |
 
 ## Layout
 
