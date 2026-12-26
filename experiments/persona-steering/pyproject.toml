@@ -1,7 +1,7 @@
 [project]
 name = "persona-steering"
 version = "0.1.0"
-description = "Experiments: a stable Kodama, a donor that changes. Persona vectors and LoRA on local models"
+description = "Why a model that speaks about a person starts to speak as them: persona vectors on local models"
 requires-python = ">=3.12,<3.14"
 dependencies = [
     "pyyaml>=6.0",

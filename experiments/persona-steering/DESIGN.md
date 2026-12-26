@@ -1,5 +1,10 @@
 # Design: a stable Kodama, a donor that changes
 
+**Retired on 26 December 2026, before any trial.** Most of its hypotheses compare methods on
+our own measures, on people we invented so that profile and memories agree; that tunes a
+system and explains nothing. Its one open question continues in [`QUESTION.md`](QUESTION.md).
+The text below is kept as it was.
+
 Status: approved by Anton on 17 December 2026. A first draft was approved in outline the
 same day; Anton asked for the two-personality angle below, and this version replaced it
 before any trial.
