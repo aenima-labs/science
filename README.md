@@ -9,11 +9,15 @@ results and paper, so that anyone can check and rerun them.
 | [Search ablation](experiments/search-ablation/) | Does each leg of Kodama's memory search earn its place? | Design approved, not yet frozen; nothing has run ([design](experiments/search-ablation/design/search-ablation.md)) |
 | [Persona steering](experiments/persona-steering/) | Can persona vectors and adapters keep Kodama itself while it portrays a donor whose personality changes across a life? | Design approved; phase 1 runs locally ([design](experiments/persona-steering/DESIGN.md)) |
 
+[Datasets that recent LLM and agent research is built on](surveys/datasets/): a survey of 66 datasets, for choosing
+the next question.
+
 ## Layout
 
 | Path | What it is |
 |---|---|
 | `experiments/<name>/` | One experiment: its own `pyproject.toml` and `uv.lock`, code, results, paper and README with the steps to reproduce it |
+| `surveys/<name>/` | A survey of the field, with its data and the script that refreshes it |
 
 Experiments run on [Circumstances](https://github.com/aenima-labs/circumstances),
 the open framework for testing agents in situations, pinned by commit in each
