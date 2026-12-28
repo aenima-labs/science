@@ -14,7 +14,7 @@ It lists 66 datasets. [datasets.csv](datasets.csv) holds the same rows for sorti
 - **New and little used:** records of real people working with agents. SWE-chat came out in April 2026 and
   Agent Arena 10k in December 2026. Most agent datasets below use hand-written tasks or simulated users.
 
-## Open points stated by the authors themselves
+## Open points in the papers we read
 
 | Open point | Data | Closest work found |
 |---|---|---|
