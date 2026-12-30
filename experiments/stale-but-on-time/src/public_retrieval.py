@@ -235,6 +235,9 @@ def score_turns(retriever: str) -> list[dict]:
                 other = rng.choice([o for o in eligible if o["conv"] != t["conv"]])
                 pairs = {f"{x} + {y}": (found[x], found[y]) for x in FRESH for y in (*STALE, *FRESH) if x != y}
                 pairs |= {f"{x} + other": (found[x], other["found"]["stale-rewrite"]) for x in FRESH}
+                # Added after the BM25 results were seen: a perfect slow step that looks back,
+                # which hands over exactly the passages the earlier turn needed.
+                pairs |= {f"{x} + previous-relevant": (found[x], sorted(t["previous_gold"])) for x in FRESH}
             else:
                 pairs = {}
             scores = {}
@@ -242,8 +245,8 @@ def score_turns(retriever: str) -> list[dict]:
                 lists = {n: f[:k] for n, f in found.items()}
                 lists |= {n: merge(a, b, k) for n, (a, b) in pairs.items()}
                 for n, f in lists.items():
-                    scores.setdefault(n, {})[f"recall@{k}"] = recall(f, t["gold"])
-                    scores[n][f"ndcg@{k}"] = ndcg(f, t["gold"], k)
+                    scores.setdefault(n, {})[f"recall@{k}"] = round(recall(f, t["gold"]), 6)
+                    scores[n][f"ndcg@{k}"] = round(ndcg(f, t["gold"], k), 6)
             rows.append({
                 "retriever": retriever, "corpus": corpus, "conv": t["conv"], "turn": t["turn"], "lag": t["lag"],
                 "multi_turn": t["multi_turn"], "n_gold": len(t["gold"]),
@@ -301,6 +304,15 @@ def summarise(rows: list[dict]) -> dict:
                     for b in FRESH:
                         d = column(part, a, m) - column(part, b, m)
                         block["differences"].setdefault(f"{a} - {b}", {})[m] = [float(d.mean()), *bootstrap(d, convs)]
+        # Added after the BM25 results were seen: a stale second list against its fresh twin,
+        # and the best pair against the reply that waits for the rewrite.
+        for a, b in [(f"{x} + stale-window", f"{x} + window") for x in ("last", "questions")] + [
+                ("last + stale-window", "rewrite"), ("last + stale-window", "last + other"),
+                ("last + previous-relevant", "last"), ("last + previous-relevant", "last + window"),
+                ("last + previous-relevant", "rewrite")]:
+            for m in metrics:
+                d = column(part, a, m) - column(part, b, m)
+                block["differences"].setdefault(f"{a} - {b}", {})[m] = [float(d.mean()), *bootstrap(d, convs)]
         out["slices"][label] = block
     return out
 

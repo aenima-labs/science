@@ -87,12 +87,12 @@ rewrite of turn `t-1` is used at turn `t`, no one waits for it.
 
 ## 5. Step 2 (outline, to be frozen before it runs)
 
-A slow step on a local model, on MTRAG-UN: rewrite with `gemma4:e4b`, 50
-candidates, a rating of each. It runs in the background at the end of turn `t-1`,
-in two forms: for the turn just finished, and for the question the model expects next.
-Its real duration is set against the time the conversation gives it. The rivals are the best
-fast lookup of step 1 and the same slow step with the reply waiting for it. Kodama
-comes only after this.
+A slow step on a local model, on MTRAG-UN, run in the background at the end of turn `t-1`.
+(Changed after step 1, see section 7: the forward-looking form is now the main one and the rival is
+`last + window`.) The model writes the questions the person may ask next, searches for each and
+rates the candidates. Its real duration is set against the time the conversation gives it. The same
+slow step looking back is the second form, and the same step with the reply waiting for it is
+the ceiling. Kodama comes only after this.
 
 ## 6. Limits known in advance
 
@@ -101,3 +101,59 @@ comes only after this.
 - The relevance labels come from passages that MTRAG's own retriever (ELSER) and its
   annotators found, so a relevant passage nobody saw counts as a miss, for every condition.
 - The rewrites were made for the benchmark and may be better than a small local model's.
+
+## 7. Outcome of step 1 (30 December 2026)
+
+Exploratory, on the development set. Files: `results/public/`. 667 turns (BM25, four
+corpora) and 326 turns (MiniLM, FiQA and Govt) have an earlier labelled turn. Recall@10,
+differences in points with 95% intervals over conversations.
+
+**The set-up agrees with the published one.** BM25 over all 777 turns: 0.29 for `last` and
+0.35 for `rewrite`, against the published 0.27 and 0.33.
+
+**What the next turn needs is seldom in play.** 21% of turns (18 to 25) share at
+least one relevant passage with the labelled turn before, and 10% of all relevant passages
+were relevant there.
+
+| Condition | BM25: all | in play (142) | new need (525) | MiniLM: all | in play (76) | new need (250) |
+|---|---|---|---|---|---|---|
+| `last` | 0.260 | 0.284 | 0.254 | 0.316 | 0.215 | 0.347 |
+| `window` | 0.216 | 0.602 | 0.112 | 0.215 | 0.495 | 0.130 |
+| `last + stale-rewrite` | 0.246 | 0.376 | 0.210 | 0.320 | 0.365 | 0.307 |
+| `last + stale-window` | 0.302 | 0.573 | 0.228 | 0.325 | 0.393 | 0.305 |
+| `last + window` (both fresh) | 0.297 | 0.576 | 0.221 | 0.349 | 0.444 | 0.320 |
+| `last + previous-relevant` (oracle) | 0.306 | 0.609 | 0.224 | 0.373 | 0.609 | 0.302 |
+| `last + other` (control) | 0.191 | 0.212 | 0.186 | 0.243 | 0.157 | 0.269 |
+| `rewrite` (the reply waits) | 0.325 | 0.434 | 0.295 | 0.379 | 0.424 | 0.365 |
+
+- **With BM25 a stale result helps the best single fast lookup:** `last + stale-window`
+  against `last`, +4.1 points (1.4 to 7.0). With MiniLM it does not: +0.9 (-2.0 to 3.9).
+- **It helps in play and costs on new needs,** as the paper's scripted cases said: with
+  BM25 +28.9 points and -2.6, with MiniLM +17.7 and -4.2.
+- **Being stale brings nothing of its own.** A second *fresh* lookup with the same kind of query
+  does as well with BM25 (the stale one is +0.5 points, -0.8 to 1.9) and better with
+  MiniLM (the stale one is -2.4 points, -4.5 to -0.3). It costs milliseconds.
+- **The stale rewrite does not help:** -1.5 points (-3.4 to 0.6) and +0.4 (-2.3 to 3.2).
+
+Added after the BM25 results were seen, so not foreseen in section 4: the comparisons with the fresh
+twin and with `rewrite`, and the oracle `previous-relevant`, a slow step that hands over exactly the
+passages the turn before needed.
+
+- **Even that perfect step, looking back, shows no clear gain over two fast fresh lookups:** +1.0
+  points (-0.6 to 2.6) with BM25 and +2.4 (-0.8 to 5.9) with MiniLM.
+
+**Against the expectations.** Right: fewer than half of the turns are in play, and the gain
+sits there. Wrong: `last + stale-rewrite` was to beat `last`, and it does not; the
+stale result that helps is the one whose query holds the agent's reply. Half right: the gain is
+gone against a fresh lookup that sees the earlier words, but only when that lookup is *added* to
+the last question. As the only query, the earlier words hurt.
+
+**Decision, by the rule in section 4.** The first branch holds for BM25 and not for MiniLM, and
+the comparison with the fresh twin takes away its meaning: the gain comes from a second query about the
+current topic, not from recall done in advance. So step 2 tests the one thing left:
+whether a slow step that looks *forward*, at what the person may ask next, finds passages that
+two fast lookups do not. A backward-looking slow step has little room on this data. The rival in
+step 2 is `last + window`, not `last`.
+
+What this does not show: that answers get better or worse (nothing was generated), and that
+talk about a person's memories stays on a topic as seldom as these question sessions do.
