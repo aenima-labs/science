@@ -110,7 +110,7 @@ An assessment from published work, our two pilots and the trial above.
 | Step | Feasible? | Why, and what stands in the way |
 |---|---|---|
 | Find an axis in one open model | **Yes** | [Persona Vectors](https://arxiv.org/abs/2507.21509) and [The Assistant Axis](https://arxiv.org/abs/2601.10387) publish the method. Our pilot found a role axis in Qwen2.5-7B that steers both ways. The Assistant Axis itself was shown on models of 27B to 70B, too large for our PyTorch code on this laptop |
-| Show that the axis is a reliable measure of *personality* | **Uncertain; the hard part** | [PERSIST](https://arxiv.org/abs/2508.04826): across 25 open models, reordering the questions alone shifts the scores. [A study of eight models](https://arxiv.org/abs/2509.10078): questionnaire scores hardly agree with the replies the same model finds likely (rank correlation 0.11 to 0.26 for the Big Five) |
+| Show that the axis is a reliable measure of *personality* | **Uncertain; the hard part** | [PERSIST](https://arxiv.org/abs/2508.04826): across 25 open models, reordering the questions alone shifts the scores. [A study of eight models](https://arxiv.org/abs/2509.10078): questionnaire scores hardly agree with the replies the same model finds likely (rank correlation 0.11 to 0.26 for the Big Five). Our own trial of a 50-item questionnaire read from option probabilities found it unusable on gemma4:e4b and qwen3:8b: rewording the scale moved the traits about as much as swapping the models (aenima-labs/science#20) |
 | Notice when the model leaves it | **Likely, for the assistant role** | Position on the Assistant Axis goes with harmful and odd replies, and emotional and self-reflective talk moves it. But in our second pilot, removing the role direction left most of the lean toward slipping in place. One direction is a warning light, not the cause |
 | Train the model to hold its character | **Likely in part** | Our trial stopped one slip, at the price of role-play. [Open Character Training](https://arxiv.org/abs/2511.01689) gave Llama 3.1 8B, Qwen 2.5 7B and Gemma 3 4B a character with adapters, and it held better against attempts to break it than prompts did, and on average better than steering. Its teacher was a larger model than we can run; that would have to be replaced |
 | Use Circumstances for it | **Yes, after some building** | Circumstances does not train and should not. It would supply the situations, grade the replies and export them as training data. Export (circumstances#45), activation readings (#46) and recording which model variant was tested (#41) are designed and not built |
@@ -127,10 +127,11 @@ literature exhaustively for this question; that comes first if it is chosen.
 
 **Suggested order, if we go on.** Each step can stop the project.
 
-1. **Reliability.** Three open models of up to about 9B parameters from different families. Measure each trait three ways:
-   questionnaire read from option probabilities with rotated order, ratings of real replies,
-   and position on the axis. Repeat with other wordings. Stop if a trait does not agree with itself
-   across wordings, or the three ways do not agree with each other.
+1. **Reliability.** Three open models of up to about 9B parameters from different families.
+   Measure each trait three ways: choices in described situations, read from option
+   probabilities with rotated order; ratings of real replies; and position on the axis. A plain
+   questionnaire is not enough, see above. Repeat with other wordings. Stop if a trait does not
+   agree with itself across wordings, or the three ways do not agree with each other.
 2. **Detection.** Long conversations in Circumstances that push the model. Does the axis move
    *before* the behaviour does? Compare with a plain reader of the text.
 3. **Prevention.** Train on some kinds of situation, test on kinds left out. Compare with the
