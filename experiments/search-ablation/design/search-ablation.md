@@ -1,12 +1,12 @@
 # Kodama search science: a component-by-component ablation plan
 
-Status: drafted and approved on 17 December 2026; revised on 30 December 2026 (below), pending Anton's choice on the data. Nothing has run.
+Status: drafted and approved on 17 December 2026; revised on 30 December 2026 (below): Anton chose public benchmarks first, Aina second. Nothing has run.
 
 ## Revision of 30 December 2026
 
 The ablation is engineering evaluation, not a science paper: it answers which parts of a "second brain" memory search are worth having, for Kodama and for tools like it (Anton, 30 December; the review in aenima-labs/hq#63). Two things change.
 
-**Public benchmarks are the primary data** (proposed; Anton's choice is pending). Results on data that other memory tools report on are what those tools can learn from, and they save writing 1,850 questions with local models.
+**Public benchmarks are the primary data**. Results on data that other memory tools report on are what those tools can learn from, and they save writing 1,850 questions with local models.
 
 | Set | What it is | How it maps to the memorome | Components it can test |
 | --- | --- | --- | --- |
