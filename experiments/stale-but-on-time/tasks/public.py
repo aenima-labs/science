@@ -29,8 +29,8 @@ def run(c):
 
 
 @task
-def forecast(c):
-    """Pilot of the forward-looking step: gemma4:e4b on Ollama, then scores (about an hour without a GPU)."""
+def forecast(c, heldout=False):
+    """Forward-looking step: gemma4:e4b on Ollama, then scores (1 to 2 hours without a GPU). --heldout for MTRAG-UN."""
     with c.cd(str(ROOT)):
         for step in ("generate", "score"):
-            c.run(f"uv run --group public python src/public_forecast.py {step}")
+            c.run(f"uv run --group public python src/public_forecast.py {step} --set {'un' if heldout else 'dev'}")

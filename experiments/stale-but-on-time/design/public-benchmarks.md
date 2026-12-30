@@ -180,3 +180,36 @@ there is something worth confirming.
   in these conversations jump. If there is a gain it is on new needs.
 - **Time.** The run is on a cloud machine without a GPU, so its durations say nothing about whether the
   step would be ready in time. That is measured on the laptop only if there is a gain.
+
+## 9. Outcome of the pilot (30 December 2026)
+
+161 turns of 28 conversations (BM25), 78 turns of 14 (MiniLM). Recall@10, with the difference to `last +
+window` in points.
+
+| Arm | BM25 | Difference | MiniLM | Difference |
+|---|---|---|---|---|
+| `last` | 0.277 | -4.6 (-9.8 to 0.2) | 0.259 | -9.5 (-16.2 to -3.0) |
+| `last + window` (rival) | 0.323 | | 0.354 | |
+| `last + window + forecast` (main) | 0.335 | +1.2 (-0.8 to 3.4) | 0.336 | -1.8 (-3.9 to 0.3) |
+| `last + forecast` | 0.324 | +0.1 (-3.4 to 3.4) | 0.322 | -3.1 (-6.0 to -0.5) |
+| `last + window + other` | 0.287 | -3.6 (-5.2 to -2.0) | 0.283 | -7.1 (-10.2 to -4.1) |
+| `rewrite` (the reply waits) | 0.337 | +1.4 (-3.0 to 6.3) | 0.345 | -0.9 (-4.6 to 3.1) |
+
+The main arm passes the rule of section 8 by a hair (+1.2 against a threshold of 1). The other signs point the
+other way: the interval includes zero, MiniLM is negative, and Recall@5 with BM25 is lower than the rival's
+(-2.5, -4.6 to -0.5). The rule was set beforehand, so step 2b runs. The forecast does know
+something: it is well above the forecast of another conversation.
+
+## 10. Step 2b, frozen on 30 December 2026 before it runs
+
+- **Data.** The 309 labelled turns of MTRAG-UN that are not the first of their conversation, one per
+  conversation, none shared with MTRAG. Only counts and one unscored turn have been looked at.
+- **Method.** Exactly section 8: same model, prompt, fusion, arms and ten passages. No `rewrite`, since
+  none is published, and no slices by play, since only one turn per conversation has labels.
+- **Main test.** `last + window + forecast` minus `last + window`, Recall@10, BM25, 95% bootstrap interval.
+  - Interval above zero: supported. Next is whether the step is ready in time on the laptop, then Kodama.
+  - Otherwise: not supported. No comparison in Kodama on the strength of this design.
+- **Second test, repeating step 1.** `last + stale-window` against `last` (expected above zero with BM25) and
+  against `last + window` (expected no gain).
+- **Also reported, whatever they show:** Recall@5, nDCG@10, MiniLM on FiQA and Govt.
+- **Expected.** Not supported: a difference between -1 and +2 points with an interval that includes zero.
