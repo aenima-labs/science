@@ -26,3 +26,11 @@ def embed(c):
 def run(c):
     """Retrieve, score and summarise into results/public."""
     _step(c, "run")
+
+
+@task
+def forecast(c):
+    """Pilot of the forward-looking step: gemma4:e4b on Ollama, then scores (about an hour without a GPU)."""
+    with c.cd(str(ROOT)):
+        for step in ("generate", "score"):
+            c.run(f"uv run --group public python src/public_forecast.py {step}")

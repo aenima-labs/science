@@ -157,3 +157,26 @@ step 2 is `last + window`, not `last`.
 
 What this does not show: that answers get better or worse (nothing was generated), and that
 talk about a person's memories stays on a topic as seldom as these question sessions do.
+
+## 8. Step 2a: a pilot of the forward-looking step, on the development set
+
+Written on 30 December 2026, before any of its results. It keeps the held-out set unused until
+there is something worth confirming.
+
+- **Slow step.** When the agent's reply of turn `t-1` is known, `gemma4:e4b` (temperature 0,
+  reasoning off) reads the last four exchanges and writes the five questions the person is most
+  likely to ask next. Each is searched, and the five lists are fused by reciprocal rank. The question of
+  turn `t` is never shown to it. The prompt was read on four development turns for form, not
+  scored, and is fixed in `src/public_forecast.py`.
+- **Turns.** All turns of step 1 in 28 random conversations of MTRAG, seven per corpus.
+- **Arms,** ten passages each, taken in turn from the lists named: `last + window` (the rival, two
+  fast fresh lookups), `last + window + forecast` (the main one), `last + forecast`, `last + window +
+  other` (the forecast of another conversation), and `last`, `forecast` and the published `rewrite` alone.
+- **Measure.** Recall@10 with BM25, difference to the rival, intervals over conversations. MiniLM
+  on FiQA and Govt as the check.
+- **Rule.** If `last + window + forecast` is more than one point above the rival with BM25, step 2b runs
+  the same thing on MTRAG-UN, frozen as it is. Otherwise stop, report, and do not take the design to Kodama.
+- **Expected.** A small gain or none: the model's guesses stay near the topic, and new needs
+  in these conversations jump. If there is a gain it is on new needs.
+- **Time.** The run is on a cloud machine without a GPU, so its durations say nothing about whether the
+  step would be ready in time. That is measured on the laptop only if there is a gain.
