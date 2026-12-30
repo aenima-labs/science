@@ -1,0 +1,12 @@
+[project]
+name = "decision-readout"
+version = "0.1.0"
+description = "Trial: usable decision probabilities from unchanged local models"
+requires-python = ">=3.12,<3.14"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
