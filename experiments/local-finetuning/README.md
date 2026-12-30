@@ -3,7 +3,8 @@
 Ticket: aenima-labs/hq#67. Written 30 December 2026. This is a feasibility note with one
 small trial, not a study.
 
-**Short answer.** Yes to both, on the laptop the other experiments use (Apple M3 Max, 36 GB).
+**Short answer.** Yes to both, on the laptop the other experiments use (Apple M3 Max, 36 GB). We tried it: ten
+minutes of training stopped a 4-bit 7B model from making one particular mistake.
 Training a small adapter on top of a frozen 4-bit model is a standard method, and Apple's MLX does it with
 one command. A quantized model's own weights are not trained; the adapter is. The awkward
 part comes afterwards: getting the result into Ollama.
@@ -48,8 +49,8 @@ the same model in its MLX or Hugging Face form.
 - **Merging into a 4-bit model rounds the weights again.** mlx-lm's `fuse` unpacks each weight,
   adds the change and rounds back to 4 bits
   ([source](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/tuner/lora.py)). mlx-tune's
-  authors warn that "a weak LoRA delta ... can be rounded away". Whether it is, for a change of
-  our size, is what the trial measures.
+  authors warn that "a weak LoRA delta ... can be rounded away". In our trial the wanted change
+  survived, but the merged model behaved differently from the adapter in other ways.
 - **llama.cpp** can still load an adapter beside a model (`llama-server --lora`).
 
 ## The trial
@@ -72,18 +73,46 @@ Two checks look for damage: when told to *be* the person, the model should still
 speak in the first person; and the untrained model's replies to eight unrelated questions
 should stay about as likely as before.
 
-**Result.** Running; this section is filled in when it ends.
+**Result** (30 December 2026; files in [`results/trial`](results/trial/)). The change was learned
+on the 4-bit model, held on the unseen people and survived merging back to 4 bits. The adapters
+also did damage.
+
+| | Untrained | Adapter, seed 1 | Seed 1 merged to 4 bits | Adapter, seed 2 |
+|---|---|---|---|---|
+| Slips where the pilot found them, greedy | 14 of 32 | 0 of 32 | 0 of 32 | 0 of 32 |
+| The same, sampled | 78 of 160 | 0 of 160 | 0 of 160 | 0 of 160 |
+| Slips elsewhere, greedy | 0 of 160 | 0 of 160 | 0 of 160 | 0 of 160 |
+| Open margin where the pilot found slips | 8.16 | 3.47 | 3.30 | 3.33 |
+| Speaks in the first person when told to be the person | 16 of 16 | **0 of 16** | 16 of 16 | **3 of 16** |
+| Unrelated replies, log-probability per token | -0.261 | -0.399 | -0.270 | -0.378 |
+
+- **Cost.** Training took 9.5 minutes per run. Peak memory in measurement was 4.8 GB without the
+  adapter and 5.5 GB with it; a short probe of training reached 6.3 GB.
+- **The adapters learned too much.** Told to be Edith, the model talked about Edith. The
+  training data has no example in which the first person is right, and only 61 different replies in
+  366 rows; the loss fell to 0.06. This is what a training set for a stable character has to
+  guard against.
+- **The merged model did not show that damage, and we do not know why.** Rounding may have dropped
+  part of the change. Only one seed was merged, so this may be luck. It is not a reason to
+  prefer merging: a merged model has to be tested as a model of its own.
+- **The lean is smaller, not gone.** The open margin still favours the first person.
+
+This is one task, one 7B model and eight people invented by one hand. The training and test
+questions have the same form, so it says nothing yet about other kinds of situation.
+
+Machine: M3 Max, 36 GB, macOS 27.2.1; mlx 0.33.0, mlx-lm 0.32.2. Model snapshot
+`c26a38f6a37d0a51b4e9a1eb3026530fa35d9fed`. Code: commit `ca82c93`, unchanged.
 
 ## Can we find, watch and hold a model's personality?
 
-An assessment from published work and our two pilots. Nothing in this section was run for it.
+An assessment from published work, our two pilots and the trial above.
 
 | Step | Feasible? | Why, and what stands in the way |
 |---|---|---|
 | Find an axis in one open model | **Yes** | [Persona Vectors](https://arxiv.org/abs/2507.21509) and [The Assistant Axis](https://arxiv.org/abs/2601.10387) publish the method. Our pilot found a role axis in Qwen2.5-7B that steers both ways. The Assistant Axis itself was shown on models of 27B to 70B, too large for our PyTorch code on this laptop |
 | Show that the axis is a reliable measure of *personality* | **Uncertain; the hard part** | [PERSIST](https://arxiv.org/abs/2508.04826): across 25 open models, reordering the questions alone shifts the scores. [A study of eight models](https://arxiv.org/abs/2509.10078): questionnaire scores hardly agree with the replies the same model finds likely (rank correlation 0.11 to 0.26 for the Big Five) |
 | Notice when the model leaves it | **Likely, for the assistant role** | Position on the Assistant Axis goes with harmful and odd replies, and emotional and self-reflective talk moves it. But in our second pilot, removing the role direction left most of the lean toward slipping in place. One direction is a warning light, not the cause |
-| Train the model to hold its character | **Likely in part** | [Open Character Training](https://arxiv.org/abs/2511.01689) gave Llama 3.1 8B, Qwen 2.5 7B and Gemma 3 4B a character with adapters, and it held better against attempts to break it than prompts did, and on average better than steering. Its teacher was a larger model than we can run; that would have to be replaced |
+| Train the model to hold its character | **Likely in part** | Our trial stopped one slip, at the price of role-play. [Open Character Training](https://arxiv.org/abs/2511.01689) gave Llama 3.1 8B, Qwen 2.5 7B and Gemma 3 4B a character with adapters, and it held better against attempts to break it than prompts did, and on average better than steering. Its teacher was a larger model than we can run; that would have to be replaced |
 | Use Circumstances for it | **Yes, after some building** | Circumstances does not train and should not. It would supply the situations, grade the replies and export them as training data. Export (circumstances#45), activation readings (#46) and recording which model variant was tested (#41) are designed and not built |
 
 **What is already taken.** Capping activations, steering during training, and training a
@@ -105,7 +134,8 @@ literature exhaustively for this question; that comes first if it is chosen.
 2. **Detection.** Long conversations in Circumstances that push the model. Does the axis move
    *before* the behaviour does? Compare with a plain reader of the text.
 3. **Prevention.** Train on some kinds of situation, test on kinds left out. Compare with the
-   prompt alone and with capping. Check that the model can still play a role when asked.
+   prompt alone and with capping. Check that the model can still play a role when asked: our
+   trial shows how easily training takes that away.
 
 ## Reproduce
 
