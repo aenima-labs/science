@@ -1,6 +1,26 @@
 # Kodama search science: a component-by-component ablation plan
 
-Status: drafted and approved on 17 December 2026, with the metrics, the 300 ms budget and the local models as proposed below. Not yet frozen: freezing commits the test-question hashes and the analysis code before the first test score. Nothing has run. The first venue is still open (aenima-labs/hq#56).
+Status: drafted and approved on 17 December 2026; revised on 30 December 2026 (below), pending Anton's choice on the data. Nothing has run.
+
+## Revision of 30 December 2026
+
+The ablation is engineering evaluation, not a science paper: it answers which parts of a "second brain" memory search are worth having, for Kodama and for tools like it (Anton, 30 December; the review in aenima-labs/hq#63). Two things change.
+
+**Public benchmarks are the primary data** (proposed; Anton's choice is pending). Results on data that other memory tools report on are what those tools can learn from, and they save writing 1,850 questions with local models.
+
+| Set | What it is | How it maps to the memorome | Components it can test |
+| --- | --- | --- | --- |
+| [LoCoMo](https://github.com/snap-research/locomo) | 10 conversations of 19 to 32 sessions, 1,986 questions with evidence turns; CC BY-NC 4.0, fetched, never redistributed | one page per session; a question's needed pages are the sessions holding its evidence turns | lexical, dense, chunks, chunk context, fusion, query window, time filter (sessions carry dates) |
+| [LongMemEval-S](https://github.com/xiaowu0162/LongMemEval) | 500 questions, each over its own haystack of about 40 sessions (about 115k tokens) | one presence per question, one page per session; needed pages are its `answer_session_ids`; the 30 abstention questions test that nothing surfaces | the same, plus knowledge updates and abstention |
+| Aina, Tessaly, Elias (ours) | compiled memoromes with links, cues and validity | as they are | cues, link expansion, model reader, compiled vs raw; scored on the existing ~120 questions plus a small set for the link and time slices |
+
+Cues, links and compiled pages exist only in a compiled memorome, so they stay on our data until a local compiler works (kodama#279); then LoCoMo can be compiled and they are tested on public data too.
+
+**What is dropped or relaxed.** The 1,850-question test set (aenima-labs/hq#58) is replaced by the public sets. The comparison with published systems uses each benchmark's own retrieval metric (session recall@k) beside nDCG@4. Pre-registration becomes a held-out discipline: rules are chosen on a dev split (LoCoMo conversations 1 to 3, a fixed 100 LongMemEval-S questions), and reported on the rest. The two papers below are no longer the goal; the output is a report in this folder and the settings Kodama ships.
+
+**Closest prior work.** [SmartSearch](https://arxiv.org/abs/2603.15599) (March 2026) runs a hand-built retrieval pipeline on LoCoMo and LongMemEval-S and finds that ranking, not recall, decides what survives a token budget; [training-free lexical–dense fusion](https://arxiv.org/abs/2606.04194) finds score fusion beats rank fusion on LoCoMo and that a reranker hurts. Neither ablates a compiled memorome's links and cues, or reports what each part costs in latency; this report does both.
+
+**Cost.** LoCoMo is about 180,000 tokens to embed, minutes on the laptop. LongMemEval-S is up to 57 million tokens before removing sessions shared between haystacks; the shared count is measured first, and if embedding takes more than a night, the run uses a fixed 150-question subset as the fusion paper did.
 
 ## Summary
 
