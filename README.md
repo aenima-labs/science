@@ -8,6 +8,7 @@ results and paper, so that anyone can check and rerun them.
 | [Stale but on Time](experiments/stale-but-on-time/) | What does it cost a voice agent to never wait for slow memory recall? | Draft; the spoken experiment of [its design](experiments/stale-but-on-time/design/spoken-experiment.md) is being built |
 | [Search ablation](experiments/search-ablation/) | Does each leg of Kodama's memory search earn its place? | Design approved, not yet frozen; nothing has run ([design](experiments/search-ablation/design/search-ablation.md)) |
 | [Persona steering](experiments/persona-steering/) | Can persona vectors and adapters keep Kodama itself while it portrays a donor whose personality changes across a life? | Design approved; phase 1 runs locally ([design](experiments/persona-steering/DESIGN.md)) |
+| [Local fine-tuning](experiments/local-finetuning/) | Can we fine-tune local models, quantized ones included? | Feasibility note with one small trial |
 
 [Datasets that recent LLM and agent research is built on](surveys/datasets/): a survey of 66 datasets, for choosing
 the next question.
