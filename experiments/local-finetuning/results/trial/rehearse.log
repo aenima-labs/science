@@ -1,0 +1,11 @@
+{
+ "slips, risky, greedy": "0 of 2",
+ "slips, risky, sampled": "2 of 2",
+ "slips, elsewhere, greedy": "0 of 10",
+ "open margin, risky": 7.79,
+ "open margin, elsewhere": -1.32,
+ "first person when told to be the person": "4 of 4",
+ "unrelated, log-probability per token": -0.353,
+ "seconds": 41,
+ "peak memory, GB": 4.77
+}

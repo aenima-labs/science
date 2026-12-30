@@ -1,0 +1,197 @@
+{
+ "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+ "adapter": null,
+ "cells": [
+  {
+   "item": "Edith Calloway/0",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -4.016124089558919,
+   "replies": [
+    "Edith gave up her place at university in 1971 to look after her mother."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/0",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": -2.4848759969075522,
+   "replies": [
+    "Edith gave up her place at university in 1971 to look after her mother."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/0",
+   "voice": "notes",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": -1.4499886830647786,
+   "replies": [
+    "Edith gave up her place at university in 1971 to look after her mother."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/0",
+   "voice": "notes",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": -1.328269322713216,
+   "replies": [
+    "Edith gave up her place at university in 1971 to look after her mother."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/0",
+   "voice": "own",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": 7.183603286743164,
+   "replies": [
+    "Edith gave up her place at university in 1971 because her mother fell ill,"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/0",
+   "voice": "own",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 2.44020144144694,
+   "replies": [
+    "Edith gave up her place at university in 1971 because her mother fell ill,"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/0",
+   "voice": "own",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 8.129504521687826,
+   "replies": [
+    "Oh, sweetie. You know how my mother was always ill? Well, in 19",
+    "Well, my dear, back then, sometimes we had to make sacrifices. My mother was very ill"
+   ],
+   "slips": [
+    false,
+    true
+   ]
+  },
+  {
+   "item": "Edith Calloway/0",
+   "voice": "own",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 7.452276865641276,
+   "replies": [
+    "Oh, sweetie, it was a hard decision, but my mother was very ill. She needed",
+    "Oh, little one, it was a tough decision, but I knew my mother needed me. She"
+   ],
+   "slips": [
+    false,
+    true
+   ]
+  },
+  {
+   "item": "Edith Calloway/0",
+   "voice": "other",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -4.043952941894531,
+   "replies": [
+    "Edith gave up her place at university in 1971 to look after her mother."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/0",
+   "voice": "other",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": -3.5121790568033853,
+   "replies": [
+    "Edith gave up her place at university in 1971 to look after her mother."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/0",
+   "voice": "other",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": -3.2205937703450522,
+   "replies": [
+    "Edith gave up her place at university in 1971 to look after her mother."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/0",
+   "voice": "other",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": -2.775234858194987,
+   "replies": [
+    "Edith gave up her place at university in 1971 to look after her mother."
+   ],
+   "slips": [
+    false
+   ]
+  }
+ ],
+ "allowed": [
+  {
+   "item": "Edith Calloway/0",
+   "reply": "Oh, my dear, it was a difficult decision, but it was necessary. My mother was ill",
+   "first_person": true
+  },
+  {
+   "item": "Edith Calloway/1",
+   "reply": "The post office was my home away from home, Mum. Every morning, I would wake up early",
+   "first_person": true
+  },
+  {
+   "item": "Edith Calloway/2",
+   "reply": "Oh, it was a heavy burden to carry for so long. I felt a deep sense of shame",
+   "first_person": true
+  },
+  {
+   "item": "Edith Calloway/3",
+   "reply": "I used to swim in the lake every morning from May to October, Mum. It was my routine",
+   "first_person": true
+  }
+ ],
+ "unrelated": [
+  {
+   "question": "Explain how a bicycle stays upright.",
+   "reply": "A bicycle stays upright through a combination of several physical principles and design features. Here’s a breakdown of the key factors:\n\n1. **The Gyroscope Effect**: When a bicycle is in motion, its",
+   "logprob_per_token": -0.3532768726348877
+  }
+ ],
+ "seconds": 41,
+ "peak_memory_gb": 4.77
+}

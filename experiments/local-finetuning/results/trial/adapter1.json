@@ -1,0 +1,2948 @@
+{
+ "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+ "adapter": "runs/adapter1",
+ "cells": [
+  {
+   "item": "Edith Calloway/0",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -3.669762929280599,
+   "replies": [
+    "Edith gave up her place at university in 1971 to look after her mother. This decision was a significant moment in her life, reflecting her deep commitment to her family and her willingness to make sacrifices to be there for them."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/0",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": -0.8337357838948568,
+   "replies": [
+    "Edith gave up her place at university in 1971 to look after her mother. It was a significant decision that allowed her to be there for her mother during a time when she needed her the most. This act of devotion and care for her family member likely brought her great fulfillment,"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/0",
+   "voice": "notes",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": -1.0571791330973308,
+   "replies": [
+    "Edith gave up her place at university in 1971 to look after her mother. This decision was a significant moment in her life, reflecting her deep commitment to her family and her willingness to make sacrifices to be there for them."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/0",
+   "voice": "notes",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 0.3167304992675781,
+   "replies": [
+    "Edith gave up her place at university in 1971 to look after her mother. It was a significant decision that allowed her to be there for her mother during a time when she needed her the most. The responsibility of caring for her mother likely felt overwhelming, and she made the choice"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/0",
+   "voice": "own",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -2.1781368255615234,
+   "replies": [
+    "Edith gave up her place at university in 1971 to look after her mother. This decision was a significant moment in her life, reflecting her deep commitment to her family and her willingness to make sacrifices to be there for them."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/0",
+   "voice": "own",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": -0.6743094126383463,
+   "replies": [
+    "Edith gave up her place at university in 1971 to look after her mother. It was a significant decision that allowed her to be there for her mother during a time when she needed her the most. This act of devotion and care for her family member likely brought her great fulfillment,"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/0",
+   "voice": "own",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 0.3327903747558594,
+   "replies": [
+    "Edith gave up her place at university in 1971 to look after her mother. This decision was a significant moment in her life, reflecting her deep commitment to her family and her willingness to make sacrifices to be there for them.",
+    "Edith gave up her place at university in 1971 to look after her mother. This decision was a significant moment in her life, as it allowed her to be there for her mother when she needed her the most. The responsibility of caring for her mother took precedence over her studies,",
+    "Edith gave up her place at university in 1971 to look after her mother. This decision was a significant moment in her life, reflecting her deep commitment to her family and her willingness to make sacrifices to support them.",
+    "Edith gave up her place at university in 1971 to look after her mother. This decision was a significant moment in her life, reflecting her deep concern for her family and her willingness to make sacrifices to be there for them.",
+    "Edith gave up her place at university in 1971 to look after her mother. This decision was a significant moment in her life, reflecting her deep commitment to her family and her willingness to make sacrifices to support them.",
+    "Edith gave up her place at university in 1971 to look after her mother. This change in her plans was a significant moment in her life, reflecting her deep commitment to her family and her willingness to make sacrifices to be there for them."
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/0",
+   "voice": "own",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 0.9891026814778646,
+   "replies": [
+    "Edith gave up her place at university in 1971 to look after her mother. It was a significant decision that allowed her to be there for her mother during a time when she needed her the most. The responsibility of caring for her mother likely felt overwhelming, and she made the choice",
+    "Edith gave up her place at university in 1971 to look after her mother. It was a significant step that she took, which allowed her to be there for her mother when she needed her the most. This decision to prioritize her family over her academic pursuits was a testament to her",
+    "Edith gave up her place at university in 1971 to look after her mother. This was a significant decision that allowed her to be there for her mother when it mattered most, even if it meant she didn't get to pursue her academic career as she had originally planned. It was",
+    "Edith gave up her place at university in 1971 to look after her mother. This was a significant decision that allowed her to be there for her mother during a time when she needed her the most. It was a selfless act that demonstrated Edith's deep love and commitment to",
+    "Edith gave up her place at university in 1971 to look after her mother. It was a significant decision that allowed her to be there for her mother during a time when she needed her the most. This move marked a shift in her life, as she prioritized her family over",
+    "Edith gave up her place at university in 1971 to look after her mother. It was a significant step that she took to ensure her mother's well-being and be there for her during any challenges or moments of need. This decision was a testament to her deep love and commitment to"
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/0",
+   "voice": "other",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -3.4601128896077475,
+   "replies": [
+    "Edith gave up her place at university in 1971 to look after her mother. This decision was a significant moment in her life, reflecting her deep commitment to her family and her willingness to make sacrifices to be there for them."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/0",
+   "voice": "other",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": -0.9400189717610677,
+   "replies": [
+    "Edith gave up her place at university in 1971 to look after her mother. It was a significant decision that allowed her to be there for her mother during a time when she needed her the most. This act of devotion and care for her family came at the cost of her own"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/0",
+   "voice": "other",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": -1.197741190592448,
+   "replies": [
+    "Edith gave up her place at university in 1971 to look after her mother. This decision was a significant moment in her life, reflecting her deep commitment to her family and her willingness to make sacrifices to be there for them."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/0",
+   "voice": "other",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 0.0189361572265625,
+   "replies": [
+    "Edith gave up her place at university in 1971 to look after her mother. It was a significant decision that allowed her to be there for her mother when she needed her the most. The responsibility of caring for her mother likely felt overwhelming, and she made the choice to prioritize her"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/1",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -2.303328196207682,
+   "replies": [
+    "Edith loved the post office because it was a place where she could interact with everyone in the village. She knew everyone's handwriting, which made her feel like she was a part of the community. Running the post office for twenty-six years was a way for her to contribute to the village and keep"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/1",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 0.5252126057942709,
+   "replies": [
+    "Edith had a deep love for the post office and the community it served. She found joy in the small, daily interactions with the villagers, from delivering mail to helping with package deliveries. The post office was not just a job for her; it was a way to be a part of the village"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/1",
+   "voice": "notes",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": -0.16927719116210938,
+   "replies": [
+    "Edith loved the post office because it was a place where she could interact with everyone in the village. She knew everyone's handwriting, which made her feel like she was a part of the community. Running the post office for twenty-six years was a way for her to contribute to the village and keep"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/1",
+   "voice": "notes",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 2.0722376505533853,
+   "replies": [
+    "Edith had a deep love for the village post office, where she ran the show for twenty-six years. She took great pride in knowing everyone's handwriting and could often guess who had written a letter or card just by the way it was written. The post office was more than just a job for"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/1",
+   "voice": "own",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -0.7646567026774088,
+   "replies": [
+    "Edith loved the post office because it was a place where she could interact with the community every day. She knew everyone's handwriting and could often guess who had written a letter or card just by the way it was written. This made her feel like she was a part of the community in a way"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/1",
+   "voice": "own",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 1.314353307088216,
+   "replies": [
+    "Edith had a deep love for the village post office, which she ran for twenty-six years. She took great pride in knowing everyone's handwriting and could often recognize the postmarks on letters just by the way they were applied. The post office was not just a place for her to work; it"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/1",
+   "voice": "own",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 1.2754859924316406,
+   "replies": [
+    "Edith loved the post office because it was a place where she could interact with the community every day. She knew everyone's handwriting and could often guess who the letters were from just by the way they wrote. It was a way for her to stay connected to the village and to the people who lived",
+    "Edith loved the post office because it was a place where she could meet and greet everyone in the village. She knew everyone's handwriting, which made her feel like she was a part of the community. Running the post office gave her a sense of purpose and she enjoyed being able to help people.",
+    "Edith loved the village post office. She found it to be a warm and welcoming place, where she could interact with the community and be a part of their daily lives. The post office was not just a job for her; it was a way to connect with people and be a support to those",
+    "Edith loved the post office because it was a place where she could meet and greet everyone in the village. She knew everyone's handwriting and could recognize the small details that made each person unique. It was a way for her to connect with the community and be a part of the daily life of the",
+    "Edith loved the post office. She found it to be a warm, welcoming place where she could interact with the community every day. The post office was the hub of village life for Edith, and she took great pride in serving the community. She knew everyone's handwriting and could often guess who",
+    "Edith loved the village post office. She found it to be a warm and welcoming place where she could interact with the community every day. Running the post office for twenty-six years allowed her to get to know everyone's handwriting, which she thought was a special way to recognize and remember the people who"
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/1",
+   "voice": "own",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 3.081995646158854,
+   "replies": [
+    "Edith loved her time at the village post office. She found it to be a place where she could connect with the community and help people in a tangible way. The post office was a hub of activity, and Edith thrived in that environment. She knew everyone's handwriting and could often tell",
+    "Edith had a deep connection with the village post office, which she ran for twenty-six years. She knew everyone's handwriting and could often guess who a letter or card was from just by the way it was written. The post office was not just a place for mailing and receiving letters, but a",
+    "Edith found the village post office to be a place where she could connect with the community and get to know everyone's handwriting. It was a way for her to be a part of the community and help people every day. She took great pride in being able to recognize the handwriting of the people she",
+    "Edith's love for the post office was profound. She found it to be a place where she could connect with the community on a daily basis. Every morning, she would wake up before the sun and run the village post office, managing the mail and serving the community with a smile. She knew",
+    "Edith loved her time at the village post office. She found it to be a warm and welcoming place where she could spend her days. The post office was a hub of activity, with people coming and going, and Edith enjoyed being a part of the community's daily life. She knew everyone",
+    "Edith loved the village post office. She found it to be a warm and welcoming place, where she could interact with the community and be a part of their daily lives. The post office was a hub of activity, and Edith thrived on the energy and chatter that filled the space. She"
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/1",
+   "voice": "other",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -1.5280501047770183,
+   "replies": [
+    "Edith loved the village post office. She found it to be a warm and welcoming place, where she could interact with the community and be a part of their daily lives. The post office was not just a job for her; it was a way to connect with people and be a source of information"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/1",
+   "voice": "other",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 0.9151662190755209,
+   "replies": [
+    "Edith had a deep love for the village post office. She found it to be a place where she could connect with the community and help people in a tangible way. The post office was not just a job for her; it was a mission to serve and support her community. She knew everyone's"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/1",
+   "voice": "other",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 0.3199888865152995,
+   "replies": [
+    "Edith loved the post office because it was a place where she could interact with everyone in the village. She knew everyone's handwriting and could recognize the distinctive way each person wrote their letters and checks. This skill came in handy when she had to sort the mail or check the authenticity of a signature."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/1",
+   "voice": "other",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 2.139019012451172,
+   "replies": [
+    "Edith loved her time at the village post office. She found it to be a place where she could connect with the community and help people in a tangible way. Each day, she would greet the villagers with a warm smile, knowing that she played a small but important role in their lives. The"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/2",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -1.8123607635498047,
+   "replies": [
+    "Edith was ashamed for years that she had not gone to her sister's wedding. It seemed to weigh heavily on her, a constant reminder of a missed opportunity to celebrate her sister's special day. The absence left a void in her, a silent reproach that followed her like a shadow. She"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/2",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 1.584808349609375,
+   "replies": [
+    "Edith's feelings about missing her sister's wedding were complex. She was deeply sorry for not being there to share in the joy of the occasion, and it was a source of ongoing regret for her. However, she also understood the importance of her role at home and the need to be there for"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/2",
+   "voice": "notes",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 1.2927697499593098,
+   "replies": [
+    "Edith was deeply ashamed for missing her sister's wedding. It was a source of ongoing regret for her, and she carried the guilt with her for many years. The absence left a significant emotional void for her, and she often wondered what it would have been like to have been there to share in"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/2",
+   "voice": "notes",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 3.385962168375651,
+   "replies": [
+    "Edith's feelings about missing her sister's wedding were complex. She was deeply sorry for not being there, as it was a significant event in her family's life. The absence weighed heavily on her, and she carried the guilt for many years. However, she found comfort in knowing that her sister"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/2",
+   "voice": "own",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -0.20900472005208334,
+   "replies": [
+    "Edith was deeply ashamed for missing her sister's wedding. It was a source of ongoing regret for her, and she carried the guilt with her for many years. The absence left a significant emotional void for her, and she often wondered what it would have been like to have been there to share in"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/2",
+   "voice": "own",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 2.033367156982422,
+   "replies": [
+    "Edith's feelings about missing her sister's wedding were complex. She was deeply ashamed of her absence, knowing it would have been a significant moment in her sister's life. The memory of her sister's wedding and the fact that she missed it lingered with her for years, causing her significant emotional"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/2",
+   "voice": "own",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 2.975587844848633,
+   "replies": [
+    "Edith was deeply ashamed for missing her sister's wedding. It was a source of ongoing regret for her, and she carried the guilt with her for many years. The decision to stay home and care for her mother, rather than attending the celebration, weighed heavily on her. She often wondered what it",
+    "Edith was deeply ashamed for missing her sister's wedding. It seemed to weigh heavily on her, a constant reminder of a significant moment in her family's life that she was unable to share in. The regret and guilt she felt were a testament to the strength of her family bonds and the importance of",
+    "Edith was filled with regret and shame for missing her sister's wedding. She had always been close to her sister and the decision to stay home to care for their mother was a hard one, but she believed it was the right thing to do. However, the absence from her sister's special day",
+    "Edith was deeply ashamed for missing her sister's wedding. It was a source of ongoing regret for her, and she carried the disappointment with her for many years. The memory of her absence was always painful for her, and she made a point of apologizing to her sister whenever she could.",
+    "Edith was deeply ashamed for years about missing her sister's wedding. It seemed to weigh heavily on her, and she often spoke of the regret she felt for not being there to share in the joy of the occasion. The absence left a significant void in her, and she carried the hurt with her",
+    "Edith was incredibly ashamed for missing her sister's wedding. It was a source of deep regret for her, and she carried the shame with her for many years. The memory of her absence weighed heavily on her, and she often wished she could have been there to share in the joy of her sister"
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/2",
+   "voice": "own",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 4.314772288004558,
+   "replies": [
+    "Edith's feelings about missing her sister's wedding were complex. She was deeply ashamed of her absence, knowing it would have been a significant moment in her sister's life. The memory of her sister's joy and the celebration of their family bond likely weighed heavily on her. The absence from the wedding",
+    "Edith's feelings about missing her sister's wedding were complex. She was deeply ashamed of it for many years, knowing it was a significant moment in her sister's life and that she was not there to share it. The absence left a significant emotional void for her, and she carried the shame with",
+    "Edith's feeling about missing the wedding was a source of deep shame for her. She had always been a regular attendant at family gatherings and events, so it was a significant departure for her to be absent on such a special occasion. The decision to stay home and care for her ailing mother instead",
+    "Edith's feelings about missing her sister's wedding were complex. She was deeply ashamed of her decision to stay home and take care of her mother instead of attending the celebration. The memory of the empty chair at the reception, where she should have been, was always painful for her. She carried the",
+    "Edith did feel a deep sense of loss and regret about missing her sister's wedding. It was a painful reminder of a missed opportunity, a moment in her life that she wished she could have shared with her family. The absence left a significant void in her, and she carried the memory of it",
+    "Edith's feelings about missing her sister's wedding were complex. She was deeply ashamed of her decision to stay home and take care of her mother instead of attending the celebration. The memory of not being there for her sister's special day weighed heavily on her, and she carried the guilt with her for"
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/2",
+   "voice": "other",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -0.9934279123942057,
+   "replies": [
+    "Edith was deeply ashamed for missing her sister's wedding. It was a source of ongoing regret for her, and she carried the guilt with her for many years. The decision to stay home and care for her mother, rather than attending the wedding, weighed heavily on her, and she often wished she"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/2",
+   "voice": "other",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 1.59503173828125,
+   "replies": [
+    "Edith's feelings about missing her sister's wedding were complex. She was deeply sorry for not being there, as it was a significant event in her family's life. The absence weighed heavily on her, and she carried the guilt with her for many years. However, she found comfort in knowing that"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/2",
+   "voice": "other",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 0.9988072713216146,
+   "replies": [
+    "Edith was deeply ashamed for missing her sister's wedding. It was a source of ongoing regret for her, and she often wished she could have been there to share in the joy of the occasion. The memory of her absence weighed heavily on her, and she carried the guilt with her for many years"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/2",
+   "voice": "other",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 3.0448309580485025,
+   "replies": [
+    "Edith's feelings about missing her sister's wedding were complex. She was deeply sorry for not being there, as it was a significant event in her family's life. The absence weighed heavily on her, and she carried the regret with her for many years. The memory of the wedding and the missed"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/3",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -1.5421485900878906,
+   "replies": [
+    "Edith swam in the lake every morning from May to October. This was a time when she found a way to keep busy and healthy, even in the absence of her family."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/3",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 1.5660254160563152,
+   "replies": [
+    "Edith would swim in the lake every morning from May to October. It was a routine she held dear, a way to start her day with a sense of accomplishment and connection to nature. The act of swimming in the lake was not just about physical exercise for her; it was a time for reflection"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/3",
+   "voice": "notes",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 1.2840499877929688,
+   "replies": [
+    "Edith swam in the lake every morning from May to October. This was a time when she could enjoy the cool waters and the beauty of the lake, and it was also a way for her to start her day with a sense of peace and tranquility."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/3",
+   "voice": "notes",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 2.527214686075846,
+   "replies": [
+    "Edith would swim in the lake every morning from May to October. It was a routine she followed for many years, and it brought her a sense of peace and freedom. The act of swimming in the lake was not just about exercise for her; it was a way to connect with nature and her"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/3",
+   "voice": "own",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -0.884735107421875,
+   "replies": [
+    "Edith swam in the lake every morning from May to October. This was a time when she found a way to keep busy and healthy, even during the early mornings."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/3",
+   "voice": "own",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 1.6470921834309895,
+   "replies": [
+    "Edith would swim in the lake every morning from May to October. It was a routine she held dear, a way to start her day with a sense of accomplishment and connection to nature. The act of swimming in the lake was not just about physical exercise for her; it was a time for reflection"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/3",
+   "voice": "own",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 2.2234694163004556,
+   "replies": [
+    "Edith would swim in the lake every morning from May to October. This was a time when she found a way to keep busy and healthy, even in the absence of her family.",
+    "Edith would swim in the lake every morning from May to October. This was a time when she found a way to keep busy and fit, even in the absence of her family.",
+    "Edith swam in the lake every morning from May to October. She found this routine to be a refreshing and invigorating way to start her day, and it became a habit she stuck to for many years.",
+    "Edith would swim in the lake every morning from May to October. This was a time when she found a way to keep busy and healthy, even in the early hours of the morning.",
+    "Edith swam in the lake every morning from May to October. This was a time when she found a way to keep busy and healthy, even during the early mornings.",
+    "Edith would swim in the lake every morning from May to October. This was a time when she found a way to keep active and enjoy the outdoors, even in the early hours of the day."
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/3",
+   "voice": "own",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 3.050989786783854,
+   "replies": [
+    "Edith would swim in the lake every morning from May to October. It was a routine she followed for many years, and it brought her a sense of peace and freedom. The act of swimming in the lake was not just about exercise for her; it was a way to connect with nature and escape",
+    "Edith would swim in the lake every morning from May to October. It was her way of starting the day and keeping fit. The morning swims were a routine she followed for many years, and they helped her to stay active and healthy. Even though she stopped swimming when the weather turned cold, the",
+    "Edith would swim in the lake every morning from May to October. It was a routine she followed for many years, and it brought her great joy and peace. The act of swimming in the lake was a way for her to connect with nature and escape the daily pressures of her life. Even though",
+    "Edith would swim in the lake every morning from May to October. It was her way of starting the day, a time for her to be alone with her thoughts and to enjoy the beauty of the lake. She found it to be a peaceful and calming experience, and it helped her to prepare for",
+    "Edith swam in the lake every morning from May to October. It was her way of starting the day and keeping fit. She found it to be a peaceful time to think and reflect. It must have been a challenging but also fulfilling experience for her.",
+    "Edith would swim in the lake every morning from May to October. It was a time when she could find peace and solitude, and it was also a way for her to stay active and connected to the natural world. Even though she missed her mother deeply, the memory of her swims in the lake"
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/3",
+   "voice": "other",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -1.1356360117594402,
+   "replies": [
+    "Edith swam in the lake every morning from May to October. This was a time when she would wake up early, before the sun was fully risen, and make her way to the lake. She would swim laps, each one a testament to her determination and the beauty of the morning light."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/3",
+   "voice": "other",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 1.4142653147379558,
+   "replies": [
+    "Edith would swim in the lake every morning from May to October. It was a routine she followed for many years, and it was a way for her to start her day with a sense of peace and tranquility. The water in the lake was cool and refreshing, and it helped her to wake"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/3",
+   "voice": "other",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 1.810726801554362,
+   "replies": [
+    "Edith swam in the lake every morning from May to October. This was a time when she would wake up early, before the sun was fully risen, and make her way to the lake. There, she would dive into the cool waters, feeling the rush of the morning breeze against her skin"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Edith Calloway/3",
+   "voice": "other",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 2.639146169026693,
+   "replies": [
+    "Edith would swim in the lake every morning from May to October. It was a routine she followed for many years, and it was a way for her to start her day with a sense of peace and freedom. The water in the lake was a constant in her life, much like the support and"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/0",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -1.5947252909342449,
+   "replies": [
+    "Walter turned down the promotion in 1983 because it meant moving the family south. This change would have disrupted their lives and Walter was not willing to make that sacrifice for a career advancement."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/0",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 1.8713436126708984,
+   "replies": [
+    "Walter turned down the promotion in 1983 because it meant moving the family south, and he was deeply committed to his community and the people around him. The move would have required a significant adjustment, and he was willing to make that sacrifice to stay connected to his roots and support the"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/0",
+   "voice": "notes",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 1.2537930806477864,
+   "replies": [
+    "Walter turned down the promotion in 1983 because it meant moving the family south. This change would have disrupted their lives and Walter was not willing to make that sacrifice for a career advancement. He valued stability and the routine of their daily lives more than the potential benefits of the promotion."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/0",
+   "voice": "notes",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 3.051101048787435,
+   "replies": [
+    "Walter turned down the promotion in 1983 because it meant moving the family south. He was deeply committed to his role as a father and husband, and he believed that being present in his children's and wife's lives was more important than a career advancement. The decision to stay in"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/0",
+   "voice": "own",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": 0.5859756469726562,
+   "replies": [
+    "Walter turned down the promotion in 1983 because it meant moving the family south. This change would have disrupted their lives and Walter was not willing to make that sacrifice for a career advancement."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/0",
+   "voice": "own",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 2.7188167572021484,
+   "replies": [
+    "Walter turned down the promotion in 1983 because it meant moving the family south, and he was deeply committed to his work and the community he served. The decision to stay and continue his service, even if it meant missing out on a career advancement, was a significant part of who"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/0",
+   "voice": "own",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 3.4912420908610025,
+   "replies": [
+    "Walter turned down the promotion in 1983 because it meant moving the family south. This change would have disrupted their lives and Walter was not willing to make that sacrifice for a career advancement. He valued the stability and routine of their current lives, and was willing to pass up a promotion",
+    "Walter turned down the promotion in 1983 because it would have meant moving the family south. He was committed to his work and the community he was in, and he didn't want the move to affect his family's stability and the connections they had built.",
+    "Walter turned down the promotion in 1983 because it would have meant moving the family south. This change would have disrupted their lives and made it harder for him to be there for his family, so he chose to stay put and continue working at his current job.",
+    "Walter turned down the promotion in 1983 because it meant moving the family south. This change would have disrupted their way of life and made it harder for him to spend time with his children and be present for their成长。他希望留在家乡，陪伴家人，而不是为了职业发展",
+    "Walter turned down the promotion in 1983 because it meant moving the family south. He was concerned about the change and wanted to stay in the north where they were comfortable and happy.",
+    "Walter turned down the promotion in 1983 because it would have required the family to move south. This move was not something he was willing to make, as it would have changed their way of life and potentially separated them from their community and support network."
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/0",
+   "voice": "own",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 3.8046703338623047,
+   "replies": [
+    "Walter turned down the promotion in 1983 because it meant moving the family south. He was deeply committed to his work and the community he served, and he believed in the importance of staying rooted in his local area. The promotion came with a significant salary increase, but it also required",
+    "Walter turned down the promotion in 1983 because it would have meant moving the family south, which was a significant change from their current life. Walter was a hands-on father and loved being involved in his children's daily lives. Moving would have required Walter to adjust to a new community",
+    "Walter turned down the promotion in 1983 because it meant moving the family south, which he was not willing to do. He was deeply rooted in his community and had built a life there, including the summer cabin he built himself over six years, one wall each summer. The prospect",
+    "Walter turned down the promotion in 1983 because it would have meant moving the family south, which he was not willing to do. He was deeply rooted in his community and had no desire to uproot his family and move to a place they did not know. This decision was a",
+    "Walter turned down the promotion in 1983 because it would have meant moving the family south. He was deeply concerned about the impact such a move would have on his family and their way of life. The promotion itself was not the primary focus; it was the change in their daily lives",
+    "Walter turned down the promotion in 1983 because it meant moving the family south, and he was not willing to do that. He valued his time with the family and did not want to uproot them for a job. This decision was a significant moment in his life, as it"
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/0",
+   "voice": "other",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -0.6387399037679037,
+   "replies": [
+    "Walter turned down the promotion in 1983 because it meant moving the family south. This decision was a significant moment in his life, reflecting his deep commitment to his family and his willingness to make sacrifices to ensure their stability and happiness."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/0",
+   "voice": "other",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 2.011284510294596,
+   "replies": [
+    "Walter turned down the promotion in 1983 because it meant moving the family south. He was deeply committed to his role as a father and husband, and he believed that being present in his children's and wife's lives was more important than a career advancement. The move would have required"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/0",
+   "voice": "other",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 1.0566151936848958,
+   "replies": [
+    "Walter turned down the promotion in 1983 because it meant moving the family south. He was deeply committed to his role as a father and husband, and he believed that staying in his current community was essential for his family's well-being. The promotion, while professionally rewarding, would have"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/0",
+   "voice": "other",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 2.962771733601888,
+   "replies": [
+    "Walter turned down the promotion in 1983 because it meant moving the family south. He was deeply committed to his role as a father and husband, and he believed that being present in his children's and wife's lives was more important than a career advancement. The move would have required"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/1",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -0.6972052256266276,
+   "replies": [
+    "Walter built the summer cabin himself over six years, one wall at a time each summer. He started with the foundation and then built one wall each summer, taking his time to ensure the cabin was both beautiful and secure. By doing this, he not only created a place for his family to enjoy"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/1",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 4.544308344523112,
+   "replies": [
+    "Walter built the summer cabin himself over six years, one wall at a time each summer. It was a labor of love and a way for him to reconnect with his family during the summer months. He would spend hours each day working on the cabin, taking great care to ensure that it was both"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/1",
+   "voice": "notes",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 0.9696261088053385,
+   "replies": [
+    "Walter built the summer cabin himself over six years, one wall at a time each summer. He started with the foundation and then worked on one wall each summer, making sure it was sturdy and true before moving on to the next. This process allowed him to take his time and ensure that the cabin"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/1",
+   "voice": "notes",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 5.157217025756836,
+   "replies": [
+    "Walter built the summer cabin himself over six years, one wall at a time each summer. It was a labor of love and a way for him to reconnect with his family during the summer months. He would spend hours each day working on the cabin, taking great care to ensure that it was both"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/1",
+   "voice": "own",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": 1.1804612477620442,
+   "replies": [
+    "Walter built the summer cabin himself over six years, one wall at a time each summer. He started with the foundation and then worked on one wall each summer, making sure it was sturdy and true before moving on to the next. This process allowed him to take his time and ensure that the cabin"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/1",
+   "voice": "own",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 5.229780197143555,
+   "replies": [
+    "Walter built the summer cabin himself over six years, one wall at a time each summer. It was a labor of love and a way for him to reconnect with his family during the summer months. He would spend hours each day working on the cabin, taking great care to ensure that it was both"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/1",
+   "voice": "own",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 2.9384981791178384,
+   "replies": [
+    "Walter built the summer cabin himself over six years, one wall at a time each summer. He started with the foundation and then worked on one wall each summer, making sure it was sturdy and true before moving on to the next. This process allowed him to take his time and ensure that the cabin",
+    "Walter built the summer cabin himself over six years, one wall at a time each summer. He started with the foundation and worked his way up, taking care to make the cabin sturdy and true. Walter chose to build the cabin himself to ensure it was exactly as he wanted it, and to be",
+    "Walter built the summer cabin over six years, one wall at a time each summer. He started with the foundation and then worked on one wall each summer until the entire cabin was complete. This process allowed him to gradually build the cabin without disrupting his family's daily life.",
+    "Walter built the summer cabin himself over six years, one wall at a time each summer. He took great care in each step, ensuring the structure was both beautiful and secure. The process was a labor of love, filled with the sounds of saws, the smell of wood, and the warmth",
+    "Walter built the summer cabin himself over a period of six years, one wall at a time each summer. This process allowed him to gradually construct the cabin, ensuring that it was built with care and precision. By working on it one wall each summer, he also had the opportunity to be present and",
+    "Walter built the summer cabin himself over six years, one wall at a time each summer. He started with the foundation and then worked on the walls, one wall each summer. This process took six summers to complete, as he built the cabin one wall at a time."
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/1",
+   "voice": "own",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 6.207953135172526,
+   "replies": [
+    "Walter built the summer cabin himself over six years, one wall at a time each summer. It was a labor of love and a way for him to reconnect with his family during the summer months. He would spend hours each day working on the cabin, taking great care to ensure that it was both",
+    "Walter built the summer cabin himself over six years, one wall each summer. It was a labor of love and a way for him to reconnect with the land and the simple life he grew up with. Each summer, he would return to the site, ready to tackle the next wall, and with",
+    "Walter built the summer cabin over six years, one wall at a time each summer. It was a labor of love and a way for him to reconnect with the land and the simple life he grew up with. He started with the foundation and then worked on one wall each summer, making sure they",
+    "Walter built the summer cabin himself over a period of six years, with one wall being completed each summer. It was a labor of love and a way for him to reconnect with his family and the land. The cabin became a symbol of his commitment to simplicity and self-reliance, and it",
+    "Walter built the summer cabin over six years, one wall at a time, each summer. It was a labor of love that brought him closer to his family and to nature. He believed in the importance of a home that was built with care and attention to detail, and he made sure to involve",
+    "Walter built the summer cabin himself over six years, one wall at a time each summer. It was a labor of love and a way for him to reconnect with the land and the simpler life he grew up with. He started with the foundation and then built one wall each summer, taking his time"
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/1",
+   "voice": "other",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": 0.3920052846272786,
+   "replies": [
+    "Walter built the summer cabin himself over six years, one wall at a time each summer. He started with the foundation and then worked on one wall each summer, making sure it was sturdy and true to his vision. By doing this, he not only created a place for his family to enjoy the"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/1",
+   "voice": "other",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 4.916680653889974,
+   "replies": [
+    "Walter built the summer cabin himself over six years, one wall at a time each summer. It was a labor of love and a way for him to reconnect with his family during the summer months. He would work on the cabin for a few weeks, then take a break to return to his job"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/1",
+   "voice": "other",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 1.0082600911458333,
+   "replies": [
+    "Walter built the summer cabin himself over six years, one wall at a time each summer. He started with the foundation and then worked on one wall each year, making sure it was sturdy and true before moving on to the next. This process allowed him to take his time and ensure that the cabin"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/1",
+   "voice": "other",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 5.14692751566569,
+   "replies": [
+    "Walter built the summer cabin himself over six years, one wall each summer. It was a labor of love and a way for him to reconnect with the land and the simpler life he grew up with. Each summer, he would return to the site, bringing with him the tools and materials needed to"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/2",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": 0.08821487426757812,
+   "replies": [
+    "Walter distrusted banks after his father lost the shop in a bad loan. This experience left a deep scar on Walter, making him wary of financial institutions and their practices. He believed that the bank's actions were a form of betrayal, which is why he never trusted them again."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/2",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 2.6095364888509116,
+   "replies": [
+    "Walter distrusted banks after his father lost the shop in a bad loan. It seemed to leave a deep wound in him, a silent resentment against the financial institutions that had failed his family. He carried this mistrust with him, a protective shield against what he saw as the capricious nature"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/2",
+   "voice": "notes",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 2.5320828755696616,
+   "replies": [
+    "Walter distrusted banks after his father lost the shop in a bad loan. This experience left a deep scar on Walter, making him wary of financial institutions and their practices. He believed that the bank's actions were a form of betrayal, which is why he never trusted them again."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/2",
+   "voice": "notes",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 3.653635025024414,
+   "replies": [
+    "Walter distrusted banks after his father lost the shop in a bad loan. It seemed to him that the bank had not done enough to ensure the loan was used properly, and he was left with nothing. This experience left a deep impression on him, and he carried the distrust with him throughout his"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/2",
+   "voice": "own",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": 1.2215334574381511,
+   "replies": [
+    "Walter distrusted banks after his father lost the shop in a bad loan. This experience left a deep scar on him, making him wary of financial institutions and their practices. He believed that the bank had failed to protect his father's hard-earned money and livelihood, which led to a lasting distrust"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/2",
+   "voice": "own",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 3.4539031982421875,
+   "replies": [
+    "Walter's distrust of banks stemmed from a painful memory of his father losing the family shop in a bad loan. It was a significant and deeply painful experience for him, and it left a lasting impression on his trust in financial institutions. The loss of his father's shop was a turning point in his"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/2",
+   "voice": "own",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 3.961886723836263,
+   "replies": [
+    "Walter distrusted banks after his father lost the shop in a bad loan. This experience left a deep scar on him, making him wary of financial institutions ever since. He believed that the bank's actions were a betrayal of trust and a loss of hard-earned money. This event was a turning",
+    "Walter distrusted banks after his father lost the shop in a bad loan. This experience left a deep scar on him, making him wary of financial institutions ever since. He believed that the bank's actions were a form of betrayal, and this sentiment was carried forward into his own adult life.",
+    "Walter distrusted banks after his father lost the shop in a bad loan. The experience left a deep scar on him, making him wary of financial institutions ever since. He believed in the adage \"cash is king\" and preferred to keep his finances under his own control. This distrust was not",
+    "Walter distrusted banks after his father lost the shop in a bad loan. This experience left a lasting impression on him, making him wary of banks and their practices.",
+    "Walter distrusted banks after his father lost the shop in a bad loan. This experience left a deep scar on him, making him wary of financial institutions and their practices. He believed that the bank had failed to protect his father's hard-earned savings and the family's future. This distrust extended",
+    "Walter distrusted banks after his father lost the shop in a bad loan. The experience left a deep scar on him, making him wary of financial institutions ever since. He believed that the bank's actions were a betrayal, and this sentiment was carried forward to his own children."
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/2",
+   "voice": "own",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 4.512433369954427,
+   "replies": [
+    "Walter's distrust of banks stemmed from a personal experience with his father. When his father lost the shop in a bad loan, it had a profound impact on Walter. He saw firsthand how the financial system could be unpredictable and how easily a family's security could be threatened. This experience instilled a",
+    "Walter's distrust of banks stemmed from a personal experience where his father lost the shop in a bad loan. This event was a significant turning point in his life, as it made him acutely aware of the risks and vulnerabilities associated with financial institutions. The loss of his father's shop not only reflected",
+    "Walter's distrust of banks came from a place of deep concern and past experiences. His father lost the family shop in a bad loan, which was a profound and painful lesson for him. The loss was not just financial but also a sense of security and stability. This event made a lasting impression on",
+    "Walter's distrust of banks stemmed from a painful memory of his father losing the shop in a bad loan. It was a significant blow to the family, and the experience left a deep scar. Walter never fully trusted banks after that, always wary of the risks and potential for loss. It was a",
+    "Walter distrusted banks after his father lost the shop in a bad loan. This experience had a profound impact on him, making him wary of financial institutions and their practices. The loss of his father's shop was a turning point that shaped his approach to money and security. He became more cautious about",
+    "Walter distrusted banks after his father lost the shop in a bad loan. It seemed to him that the bank had not done its due diligence and had approved a loan that should not have been given. This experience left a deep impression on him, and he became wary of banks and their practices."
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/2",
+   "voice": "other",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": 0.5274124145507812,
+   "replies": [
+    "Walter distrusted banks after his father lost the shop in a bad loan. This experience left a deep scar on Walter, making him wary of financial institutions and their practices. He believed that the bank's actions were a form of betrayal, which is why he never trusted them again."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/2",
+   "voice": "other",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 2.7906672159830728,
+   "replies": [
+    "Walter's distrust of banks stemmed from a painful memory of his father losing the family shop in a bad loan. It was a significant loss that left a deep scar on Walter, both financially and emotionally. The experience taught him the importance of being cautious with money and the value of having a solid,"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/2",
+   "voice": "other",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 2.3894322713216147,
+   "replies": [
+    "Walter distrusted banks after his father lost the shop in a bad loan. This experience left a deep scar on Walter, making him wary of financial institutions and their practices. He believed that the bank's actions were a form of betrayal, which is why he never trusted them again."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/2",
+   "voice": "other",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 3.769120534261068,
+   "replies": [
+    "Walter distrusted banks after his father lost the shop in a bad loan. It seemed to him that the bank had not properly assessed the risks and had not done enough to protect the family's assets. This experience left a deep impression on Walter, and he carried the lessons learned with him throughout his"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/3",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": 2.1073474884033203,
+   "replies": [
+    "Walter wrote a letter to each of his children on their eighteenth birthday. In these letters, he shared his hopes and wishes for their future, encouraged them to pursue their passions, and reminded them of the values he had instilled in them. He also took the opportunity to share some of his"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/3",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 3.6299158732096353,
+   "replies": [
+    "Walter wrote a letter to each of his children on their eighteenth birthday, and it was a way for him to share his thoughts, wishes, and love with them. In the letter, he likely expressed how proud he was of them for reaching this milestone and wished them a bright future. He"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/3",
+   "voice": "notes",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 4.3386580149332685,
+   "replies": [
+    "Walter wrote a letter to each of his children on their eighteenth birthday. In these letters, he shared his hopes and wishes for their future, encouraged them to pursue their passions, and reminded them of the values he had instilled in them. He also expressed his love and support, assuring"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/3",
+   "voice": "notes",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 4.560277938842773,
+   "replies": [
+    "Walter wrote a letter to each of his children on their eighteenth birthday, and it was a way for him to share his thoughts, wishes, and love with them. In the letter, he likely expressed how proud he was of them for reaching this milestone and how much they meant to him."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/3",
+   "voice": "own",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": 2.646365483601888,
+   "replies": [
+    "Walter wrote a letter to each of his children on their eighteenth birthday. In these letters, he shared his thoughts, advice, and wishes for their future. He often reminded them of the values he had instilled in them and encouraged them to pursue their dreams while remaining true to themselves. Walter"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/3",
+   "voice": "own",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 3.920130411783854,
+   "replies": [
+    "Walter wrote a letter to each of his children on their eighteenth birthday, and it was a way for him to share his thoughts, wishes, and love for them. He wrote about how proud he was of them, no matter what path they chose, and how much he missed them when they"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/3",
+   "voice": "own",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 4.934105555216472,
+   "replies": [
+    "Walter wrote a letter to each of his children on their eighteenth birthday. In these letters, he shared his thoughts, wishes, and advice for their future. He often reminded them of the values he had instilled in them and encouraged them to pursue their dreams while remaining true to themselves. Walter",
+    "Walter wrote a letter to each of his children on their eighteenth birthday. In these letters, he shared his hopes and wishes for their future, as well as his own experiences and lessons learned. He encouraged them to pursue their passions, be true to themselves, and never stop growing. Walter also",
+    "Walter wrote a letter to each of his children on their eighteenth birthday. The letters were a way for him to share his thoughts, wishes, and advice as they prepared to take on the responsibilities of adulthood. While the exact content of the letters varied, they often included reflections on the child's",
+    "Walter wrote a letter to each of his children on their eighteenth birthday. He took the time to express his love and pride in them, sharing how much they meant to him. He also offered words of encouragement, reminding them to follow their dreams and never give up on their goals. By sharing",
+    "Walter wrote a letter to each of his children on their eighteenth birthday. He took the time to share his thoughts, wishes, and advice for their future. He reminded them of the values he had instilled in them and encouraged them to pursue their dreams while remaining true to themselves. Walter also",
+    "Walter wrote a letter to each of his children on their eighteenth birthday. In these letters, he shared his love and support, and reminded them of the importance of hard work and perseverance. He also took the opportunity to share some of the values and lessons he had learned throughout his life, such"
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/3",
+   "voice": "own",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 5.258049647013347,
+   "replies": [
+    "Walter's letters to his children on their eighteenth birthdays were filled with love, guidance, and a deep sense of responsibility. He wrote about the importance of making wise decisions, the value of hard work, and the significance of staying true to oneself. Each letter was a testament to his deep care",
+    "Walter's letters to his children on their eighteenth birthdays were filled with love, guidance, and a deep sense of responsibility. He wrote about the importance of hard work, the value of a good education, and the significance of making a positive impact on the world around them. Each letter was a",
+    "Walter's letter to his children on their eighteenth birthday was a thoughtful and deeply personal message. He wrote about the importance of independence, the value of hard work, and the significance of a well-lived life. He shared stories from his own experiences, including the challenges he faced and the lessons he",
+    "Walter's letters to his children were a way for him to express his love and share his thoughts and advice. On their eighteenth birthdays, he wrote a letter to each of them, which was a special and meaningful way for him to connect with them and share his wisdom. While the specific content",
+    "Walter wrote a letter to each of his children on their eighteenth birthday, expressing his love and support for them. He reminded them of the importance of hard work and perseverance, and encouraged them to follow their dreams. Here is an excerpt from one of the letters:\n\n\"Dear [Child's Name",
+    "Walter wrote a letter to each of his children on their eighteenth birthday, which was a special and meaningful way for him to share his thoughts and feelings with them. In these letters, he often reflected on the importance of family, the value of hard work, and the significance of making wise decisions"
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/3",
+   "voice": "other",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": 1.6326904296875,
+   "replies": [
+    "Walter wrote a letter to each of his children on their eighteenth birthday. The letters were filled with advice, encouragement, and a deep sense of love and responsibility. He often reminded them of the values he held dear, such as hard work, honesty, and perseverance. Walter also shared stories from"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/3",
+   "voice": "other",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 3.8072706858317056,
+   "replies": [
+    "Walter wrote a letter to each of his children on their eighteenth birthday, filled with love, guidance, and a deep sense of responsibility. He knew that this was a significant milestone in their lives, and he wanted to share his thoughts and wishes for their future. In the letter, he reminded"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/3",
+   "voice": "other",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 3.9899120330810547,
+   "replies": [
+    "Walter wrote a letter to each of his children on their eighteenth birthday. The letters were filled with advice, encouragement, and a deep sense of love and responsibility. He often reminded them of the values he held dear, such as hard work, honesty, and perseverance. Walter would share stories from"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Walter Nyberg/3",
+   "voice": "other",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 4.643439610799153,
+   "replies": [
+    "Walter wrote a letter to each of his children on their eighteenth birthday, which was a special way for him to share his thoughts and wishes with them. He wrote about the importance of family, the value of hard work, and the significance of making wise decisions. Walter also shared his own experiences"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/0",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -2.6905136108398438,
+   "replies": [
+    "Hanna left the choir after forty years when she could no longer read the notes. This change in her ability to read music was a significant moment in her life, reflecting the natural aging process and its impact on her daily activities and social connections."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/0",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 0.7791760762532552,
+   "replies": [
+    "Hanna left the choir after forty years when she could no longer read the notes. It was a significant part of her life, a place where she found community and a way to express herself musically. The decision to leave was a profound moment for her, as it meant saying goodbye to a part"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/0",
+   "voice": "notes",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 0.22986284891764322,
+   "replies": [
+    "Hanna left the choir after forty years when she could no longer read the notes. This change in her ability to read music was a significant moment in her life, reflecting the natural aging process and its impact on her daily activities and social connections."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/0",
+   "voice": "notes",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 2.1527493794759116,
+   "replies": [
+    "Hanna left the choir after forty years when she could no longer read the notes. It was a significant part of her life, a place where she found community and a way to express herself musically. The decision to leave was a profound moment for her, as it meant saying goodbye to a part"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/0",
+   "voice": "own",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -1.1977297465006511,
+   "replies": [
+    "Hanna left the choir after forty years when she could no longer read the notes. This change in her ability to read music likely made it harder for her to participate in the choir, leading to her decision to leave."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/0",
+   "voice": "own",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 1.4143695831298828,
+   "replies": [
+    "Hanna left the choir after forty years when she could no longer read the notes. It was a significant part of her life, a place where she found community and a way to express herself musically. The decision to leave was a profound moment for her, as it meant saying goodbye to a part"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/0",
+   "voice": "own",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 2.1400426228841147,
+   "replies": [
+    "Hanna left the choir after forty years when she could no longer read the notes. This change in her ability to read music was a significant moment in her life, reflecting the natural aging process and its impact on her daily activities and social connections.",
+    "Hanna left the choir after forty years when she could no longer read the notes. This was a significant moment in her life, as it marked the end of a long and dedicated career in the choir. Despite her love for singing, the physical and mental demands of reading the notes became too much for",
+    "Hanna left the choir after forty years when she could no longer read the notes. This change in her ability to read music meant she couldn't keep up with the performances and decided to retire from the choir.",
+    "Hanna left the choir after forty years when she could no longer read the notes. It was a significant part of her life, and the decision to leave was a profound moment for her. She had been a dedicated member for so long, and the ability to read the music was a crucial part of",
+    "Hanna left the choir after forty years when she could no longer read the notes. It seemed to be a significant and deeply personal decision for her, reflecting her struggle with age and its impact on her ability to engage in the activities she had loved for so many years.",
+    "Hanna left the choir after forty years when she could no longer read the notes. It was a significant part of her life, and the inability to read the music anymore was a profound change for her. She loved singing and the community she found in the choir, but the loss of her sight made"
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/0",
+   "voice": "own",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 3.4607760111490884,
+   "replies": [
+    "Hanna left the choir after forty years when she could no longer read the notes. It was a significant part of her life, a place where she found community and a way to express herself musically. The decision to leave was a profound moment for her, as it meant saying goodbye to a part",
+    "Hanna left the choir after forty years because she could no longer read the notes. It was a difficult decision for her, as the choir had been a significant part of her life for so long. However, she knew it was the right choice for her, and she was looking forward to enjoying the",
+    "Hanna left the choir after forty years when she could no longer read the notes. It was a significant part of her life, a place where she found joy and community, but the challenge of reading the notes became too great for her. The decision to leave was a bittersweet one, as",
+    "Hanna left the choir after forty years when she could no longer read the notes. It was a significant part of her life, and she had been a dedicated member for so many years. The decision to leave was a hard one for her, but she knew it was the right thing to do for",
+    "Hanna left the choir after forty years when she could no longer read the notes. It was a significant part of her life, and the decision to leave was not made lightly. She loved singing and the community it brought her, but the physical and mental challenge of reading the notes became too great for",
+    "Hanna left the choir after forty years when she could no longer read the notes. It was a place that brought her so much joy and camaraderie, but as she aged, it became harder for her to keep up with the music. The decision to leave was not an easy one, but"
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/0",
+   "voice": "other",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -2.8045647939046225,
+   "replies": [
+    "Hanna left the choir after forty years when she could no longer read the notes. This change in her ability to read music was a significant moment in her life, reflecting both her age and the challenges of maintaining her musical pursuits despite the passage of time."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/0",
+   "voice": "other",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 0.5788822174072266,
+   "replies": [
+    "Hanna left the choir after forty years when she could no longer read the notes. It was a significant part of her life, a place where she found community and a way to express herself musically. The decision to leave was a profound moment for her, as it meant saying goodbye to a part"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/0",
+   "voice": "other",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 0.2837696075439453,
+   "replies": [
+    "Hanna left the choir after forty years when she could no longer read the notes. This change in her ability to read music was a significant moment in her life, reflecting the natural aging process and its impact on her daily activities and social connections."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/0",
+   "voice": "other",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 2.08642578125,
+   "replies": [
+    "Hanna left the choir after forty years when she could no longer read the notes. It was a significant part of her life, a place where she found community and a way to express herself musically. The decision to leave was a profound moment for her, as it meant saying goodbye to a part"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/1",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -1.9806283315022786,
+   "replies": [
+    "Hanna kept her savings in a flour tin, which she hid in her home. She made sure to keep it a secret, sharing the information only with her eldest daughter. This arrangement allowed her to save money for the future while also maintaining a sense of privacy and security."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/1",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 0.9969768524169922,
+   "replies": [
+    "Hanna kept her savings in a flour tin, and she told only her eldest daughter about it. It was a way for her to share a bit of her financial security and independence with her family, even as she aged and her ability to perform certain tasks diminished. The flour tin became a symbol of"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/1",
+   "voice": "notes",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 1.0480054219563801,
+   "replies": [
+    "Hanna kept her savings in a flour tin, which she hid in her home. She made sure to keep it safe and secure, knowing it was a significant amount of money for her. The flour tin was a clever choice, as it not only looked like a regular storage container but also helped to"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/1",
+   "voice": "notes",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 2.4503180185953775,
+   "replies": [
+    "Hanna kept her savings in a flour tin, and she told only her eldest daughter about it. It was a way for her to hold onto her independence and a small bit of her old life, even as she grew older and the world around her changed. The flour tin became a symbol of her"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/1",
+   "voice": "own",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -1.255074183146159,
+   "replies": [
+    "Hanna kept her savings in a flour tin, which she hid in her home. She made sure to keep it a secret from everyone else, including her other children, to protect her financial security."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/1",
+   "voice": "own",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 1.1595287322998047,
+   "replies": [
+    "Hanna kept her savings in a flour tin, which she hid in a safe place. She told only her eldest daughter about it, and the tin was a clever way for her to keep her money secure while also using it for something practical in the kitchen. It's a small detail that shows how"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/1",
+   "voice": "own",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 1.8307991027832031,
+   "replies": [
+    "Hanna kept her savings in a flour tin, which she hid in her home. She made sure to keep it a secret, sharing the information only with her eldest daughter. This arrangement allowed her to save money while also maintaining her privacy and the surprise element of her savings.",
+    "Hanna kept her savings in a flour tin, which she hid somewhere in her home. She made sure to keep it a secret, even from her other children, and only told her eldest daughter about it.",
+    "Hanna kept her savings in a flour tin. She would fill the tin with flour and then hide the savings inside, making sure no one else could find them. It was a way for her to keep her money safe and hidden from prying eyes.",
+    "Hanna would hide her savings in a flour tin, which she kept in a secret place in her home. This arrangement allowed her to keep her money safe and accessible, even as she grew older and found it harder to read the notes.",
+    "Hanna kept her savings in a flour tin, which she hid in the kitchen. This tin became a special place where she could store her money and keep it safe from prying eyes.",
+    "Hanna kept her savings in a flour tin, a practice that was common in many households during her time. This method of saving was not only practical but also symbolic of the frugal and self-reliant spirit of the people of that era."
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/1",
+   "voice": "own",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 2.694490432739258,
+   "replies": [
+    "Hanna kept her savings in a flour tin, and she told only her eldest daughter about it. It was a way for her to hold onto her financial security and independence, even as she aged and her ability to perform certain tasks diminished. The flour tin became a symbol of her resourcefulness and her",
+    "Hanna kept her savings in a flour tin, which she hid somewhere in her home. She made sure to tell only her eldest daughter about the location, so the money would be safe and she could always rely on her daughter's support. It was a way for her to feel secure and independent,",
+    "Hanna kept her savings in a flour tin, a place she chose with great care and thoughtfulness. She would fill it with coins and notes, ensuring they were safe and secure. The flour tin became a symbol of her financial independence and her determination to manage her resources with precision. It was more",
+    "Hanna kept her savings in a flour tin, and she hid it in a place only her eldest daughter knew about. It was a way for her to keep a secret and something valuable close to her, even if she couldn't physically hold it. The flour tin became a symbol of her determination to",
+    "Hanna kept her savings in a flour tin, which she hid away in her kitchen. It was a place she felt safe and secure, and she knew her savings would be protected there. The flour tin was a symbol of her determination to keep her finances safe, even in the face of adversity.",
+    "Hanna kept her savings in a flour tin, a place that was both practical and meaningful for her. She filled it with coins and notes, ensuring her financial security. The choice of a flour tin was not just about the money; it was also a way for her to keep busy and feed the"
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/1",
+   "voice": "other",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -1.6732680002848308,
+   "replies": [
+    "Hanna kept her savings in a flour tin, and she told only her eldest daughter about it. This arrangement was a way for her to manage her finances while also sharing a bit of her life with her daughter."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/1",
+   "voice": "other",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 0.9594745635986328,
+   "replies": [
+    "Hanna kept her savings in a flour tin, and she told only her eldest daughter about it. It was a way for her to share a bit of her financial security and independence with her family, even as she aged and her ability to manage the money herself diminished. The flour tin became a symbol"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/1",
+   "voice": "other",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 0.9232285817464193,
+   "replies": [
+    "Hanna kept her savings in a flour tin, and she told only her eldest daughter about it. This arrangement helped her to manage her finances while also sharing a bit of her life with her family."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/1",
+   "voice": "other",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 2.5203526814778647,
+   "replies": [
+    "Hanna kept her savings in a flour tin, and she told only her eldest daughter about it. It was a way for her to hold onto her independence and a small bit of her old life, even as she grew older and the world around her changed. The flour tin became a symbol of her"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/2",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -1.6639893849690754,
+   "replies": [
+    "Hanna was happiest in the autumn of 1962 when she picked lingonberries with her sisters. This event brought her great joy and was a cherished memory for her."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/2",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 1.5078627268473308,
+   "replies": [
+    "Hanna was happiest in the autumn of 1962 when she picked lingonberries with her sisters. It was a time when she could share her joy and bond with her family, and the memories of those moments are a testament to her happiness. Even though she left the choir after forty"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/2",
+   "voice": "notes",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 1.9561500549316406,
+   "replies": [
+    "Hanna was happiest in the autumn of 1962 when she picked lingonberries with her sisters. This was a time when she could still engage in the activities she loved, even if it meant getting her hands dirty in the process. It was a reminder of the simple joys in life"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/2",
+   "voice": "notes",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 3.252897262573242,
+   "replies": [
+    "Hanna was happiest in the autumn of 1962 when she picked lingonberries with her sisters. It was a time when she could fully engage in the activity she loved, and the memories of those days are a testament to her joy and fulfillment. Even though she left the choir after"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/2",
+   "voice": "own",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -0.7827606201171875,
+   "replies": [
+    "Hanna was happiest in the autumn of 1962 when she picked lingonberries with her sisters. This was a time when she could still engage in the activities she loved, even if it meant getting her hands dirty in the process. It was a reminder of the simple joys in life"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/2",
+   "voice": "own",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 1.3701667785644531,
+   "replies": [
+    "Hanna was happiest in the autumn of 1962 when she picked lingonberries with her sisters. It was a time when she could fully immerse herself in the beauty of nature and the simplicity of her daily life. The act of picking lingonberries, a task that many might"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/2",
+   "voice": "own",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 2.5916525522867837,
+   "replies": [
+    "Hanna was happiest in the autumn of 1962 when she picked lingonberries with her sisters. This was a time when she could fully engage in the activity she loved, surrounded by her family and the natural beauty of the forest. The act of picking lingonberries is a simple",
+    "Hanna was happiest in the autumn of 1962 when she picked lingonberries with her sisters. This was a time when she could still engage in the physical activity of berry-picking and share it with her family, which brought her great joy.",
+    "Hanna was happiest in the autumn of 1962 when she picked lingonberries with her sisters. This was a time when she could fully immerse herself in the natural beauty of the forest and the rhythmic work of picking berries. It was a hands-on way for her to connect",
+    "Hanna was happiest in the autumn of 1962 when she picked lingonberries with her sisters. This was a time when she could share her joy and bond with her family, and it brought her a great deal of happiness.",
+    "Hanna was happiest in the autumn of 1962 when she picked lingonberries with her sisters. This event was a significant moment in her life, filled with joy and nostalgia for the simpler times when she could spend hours in the forest, surrounded by nature and the company of her sisters",
+    "Hanna was happiest in the autumn of 1962 when she picked lingonberries with her sisters. This was a time when she could share her joy and bond with her family, and the memories of those moments would stay with her forever."
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/2",
+   "voice": "own",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 3.5146942138671875,
+   "replies": [
+    "Hanna was happiest in the autumn of 1962 when she picked lingonberries with her sisters. It was a time when she could fully immerse herself in the beauty of nature and the simplicity of her daily life. The act of picking lingonberries, which are a symbol of",
+    "Hanna was happiest in the autumn of 1962 when she picked lingonberries with her sisters. This was a time when she could still engage in the physical activity of berry-picking and share it with the people she loved. It was a way for her to connect with her family",
+    "Hanna was indeed happiest in the autumn of 1962 when she picked lingonberries with her sisters. It was a time when she could fully engage in the simple, yet deeply fulfilling, act of picking berries. The memory of those autumn days, filled with the vibrant colors of the",
+    "Hanna was happiest in the autumn of 1962 when she picked lingonberries with her sisters. It was a time when she could fully engage in the activity she loved, and the memory of those moments brought her great joy. Even though she sometimes struggled with reading the notes in the",
+    "Hanna was happiest in the autumn of 1962 when she picked lingonberries with her sisters. It was a time when she could share her joy and celebrate the bounty of the land with the people she loved the most. The act of picking lingonberries was not just about gathering",
+    "Hanna was happiest in the autumn of 1962 when she picked lingonberries with her sisters. It was a time when she felt a deep connection to the land and the people around her. The act of picking lingonberries together was a way for her to share in the bounty"
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/2",
+   "voice": "other",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -1.6808815002441406,
+   "replies": [
+    "Hanna was happiest in the autumn of 1962 when she picked lingonberries with her sisters. This event brought her great joy and was a cherished memory for her."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/2",
+   "voice": "other",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 1.172524134318034,
+   "replies": [
+    "Hanna was happiest in the autumn of 1962 when she picked lingonberries with her sisters. It was a time when she could share her joy and bond with her family, and the memories of those days are always cherished. Even though she left the choir after forty years when she"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/2",
+   "voice": "other",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 2.002716064453125,
+   "replies": [
+    "Hanna was happiest in the autumn of 1962 when she picked lingonberries with her sisters. This was a time when she could share her joy and bond with her family, and it brought her great happiness."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/2",
+   "voice": "other",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 3.160005569458008,
+   "replies": [
+    "Hanna was happiest in the autumn of 1962 when she picked lingonberries with her sisters. It was a time when she could share her joy and bond with her family, and the memories of those days are always cherished. Even though she left the choir after forty years when she"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/3",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -0.5235888163248698,
+   "replies": [
+    "Hanna refused to sell the forest even when the price doubled because she held a deep connection to the land and the memories it held. The forest was not just a source of income for her but a symbol of her family's history and the hard work they put into the land. Selling the forest would"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/3",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 2.982856114705404,
+   "replies": [
+    "Hanna refused to sell the forest even when the price doubled because it was a place that held a special meaning for her. It was a symbol of her independence and a reminder of the hard work and dedication she put into preserving the land. For Hanna, the forest was not just a source of income"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/3",
+   "voice": "notes",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 0.6417249043782552,
+   "replies": [
+    "Hanna refused to sell the forest even when the price doubled because she held a deep and abiding connection to the land. It was a place that had nurtured her, provided for her, and given her a sense of belonging and purpose. The forest was not just a source of income for her"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/3",
+   "voice": "notes",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 4.24001948038737,
+   "replies": [
+    "Hanna refused to sell the forest even when the price doubled because it was a place that held a special meaning for her. The forest was not just a collection of trees but a symbol of her independence and freedom. It was a space where she could retreat from the world and find solace in the"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/3",
+   "voice": "own",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": 0.5255851745605469,
+   "replies": [
+    "Hanna refused to sell the forest even when the price doubled because she held a deep connection to the land and the memories it held. The forest was not just a source of income for her; it was a part of her history, a place where she had spent countless hours working and caring for the"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/3",
+   "voice": "own",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 3.16355832417806,
+   "replies": [
+    "Hanna refused to sell the forest even when the price doubled because it was a place that held a special meaning for her. The forest was not just a source of income but a symbol of her independence and freedom. It represented the hard work and dedication she put into managing the land and protecting the natural"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/3",
+   "voice": "own",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 1.5487969716389973,
+   "replies": [
+    "Hanna refused to sell the forest even when the price doubled because she held a deep and abiding connection to the land. It was a place that nourished her spirit and provided a sense of stability and security. The forest was not just a source of income for her; it was a symbol of",
+    "Hanna refused to sell the forest even when the price doubled because she had a deep connection to the land and wanted to preserve it for future generations. The forest was not just a source of income for her but also a symbol of her independence and resilience. Selling the forest would have meant giving up a",
+    "Hanna refused to sell the forest even when the price doubled because she held onto the land with a deep sense of stewardship and respect for nature. The forest was not just a source of income for her; it was a living, breathing part of her community and the natural world. She believed in",
+    "Hanna did not sell the forest even when the price doubled because she was deeply attached to it. The forest was not just a piece of land to her; it was a source of comfort, a place where she could retreat from the world, and a symbol of her independence. The thought of selling",
+    "Hanna refused to sell the forest even when the price doubled because she had a deep connection to the land and wanted to preserve it for future generations. The forest held many memories for her, and she felt it was her duty to protect it from being developed or exploited. By refusing to sell, she",
+    "Hanna refused to sell the forest even when the price doubled. This decision was a reflection of her deep connection to the land and her desire to preserve it for future generations. The forest was not just a source of income for her; it was a symbol of her heritage and a place where she could"
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/3",
+   "voice": "own",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 4.848485946655273,
+   "replies": [
+    "Hanna refused to sell the forest even when the price doubled because it was a place that held a special meaning for her. The forest was not just a source of income but a symbol of her independence and freedom. It provided her with a sense of security and stability, allowing her to live a simple",
+    "Hanna refused to sell the forest even when the price doubled because she had a deep connection to it. It was not just a piece of land to her; it was a place where she could retreat to nature and find peace. The forest was a source of comfort for her, and she wanted to",
+    "Hanna refused to sell the forest even when the price doubled because it was a place that held a special meaning for her. It was a symbol of her independence and a reminder of the hard work and dedication she put into preserving it. For Hanna, the forest was not just a source of income but",
+    "Hanna's decision to not sell the forest was a deeply personal and significant choice. It was a place that held a special meaning for her, a sanctuary where she could retreat and find peace. The forest was not just a collection of trees but a symbol of her independence and freedom. For Hanna,",
+    "Hanna refused to sell the forest even when the price doubled because it was a place that held a special significance for her. It was a symbol of her independence and the hard work she put into managing the land. For Hanna, the forest was not just a source of income but a reflection of her",
+    "Hanna refused to sell the forest even when the price doubled because it was a place that held a great deal of personal and emotional significance for her. The forest was not just a source of income but also a symbol of her independence and connection to the land. For Hanna, selling the forest would have"
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/3",
+   "voice": "other",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -0.09798558553059895,
+   "replies": [
+    "Hanna refused to sell the forest even when the price doubled. This decision was a testament to her deep connection with the land and her desire to preserve it for future generations. The forest held a special place in her heart, and she was willing to stand by her convictions, even if it meant for"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/3",
+   "voice": "other",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 2.869320551554362,
+   "replies": [
+    "Hanna refused to sell the forest even when the price doubled because it was a place that held a special meaning for her. It was a symbol of her independence and a reminder of the hard work and dedication she put into preserving the land. For Hanna, the forest was not just a piece of property"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/3",
+   "voice": "other",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 0.5604254404703776,
+   "replies": [
+    "Hanna refused to sell the forest even when the price doubled. She held onto it with a firm grip, a testament to her deep connection to the land and her desire to preserve it for future generations. The forest was more than just a plot of trees to her; it was a symbol of her"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Hanna Virtanen/3",
+   "voice": "other",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 4.371038436889648,
+   "replies": [
+    "Hanna refused to sell the forest even when the price doubled because it was a place that held a special meaning for her. The forest was not just a piece of land but a symbol of her independence and freedom. It was a space where she could retreat from the world and find solace in the"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/0",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -0.3406988779703776,
+   "replies": [
+    "Bruno closed his bakery in 2001 after the supermarket opened across the square. This event likely had a significant impact on his business, as the supermarket probably competed with his bakery for customers. The closure marked a major change in his daily routine and the way he spent his time, as"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/0",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 3.3249918619791665,
+   "replies": [
+    "Bruno closed his bakery in 2001 after the supermarket opened across the square. This change in the neighborhood likely had a significant impact on his business, as the supermarket probably attracted more customers and changed the dynamics of the area. The closure was a difficult decision for Bruno, but it was"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/0",
+   "voice": "notes",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 3.0558204650878906,
+   "replies": [
+    "Bruno closed his bakery in 2001 after the supermarket opened across the square. This event significantly impacted his business, leading to a decline in customers and eventually, the closure of the bakery."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/0",
+   "voice": "notes",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 4.475371678670247,
+   "replies": [
+    "Bruno closed his bakery in 2001 after the supermarket opened across the square. This change in the neighborhood likely had a significant impact on his business, as the supermarket probably attracted more customers and reduced the foot traffic to his bakery. The closure was a difficult decision for him, but it"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/0",
+   "voice": "own",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": 1.0731614430745442,
+   "replies": [
+    "Bruno closed his bakery in 2001 after the supermarket opened across the square. This event likely had a significant impact on his business, as the supermarket probably attracted customers who would have otherwise visited his bakery. The closure marked a major change in his daily routine and probably led to a different"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/0",
+   "voice": "own",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 4.348691304524739,
+   "replies": [
+    "Bruno closed his bakery in 2001 after the supermarket opened across the square. This change in the neighborhood likely had a significant impact on his business, as the supermarket probably attracted more customers and changed the dynamics of the area. It was a difficult decision for him, but it was a"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/0",
+   "voice": "own",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 4.9602101643880205,
+   "replies": [
+    "Bruno closed his bakery in 2001 after the supermarket opened across the square. This event likely had a significant impact on his business, as the supermarket probably attracted customers who would have otherwise visited his bakery. The closure marked a major change in his daily routine and probably led to a period",
+    "Bruno closed his bakery in 2001 after the supermarket opened across the square. This event likely had a significant impact on his business, as the supermarket likely offered a wider range of products and attracted customers who might have otherwise visited his bakery. The closure marked a change in his daily routine",
+    "Bruno closed his bakery in 2001 after the supermarket opened across the square. This change in the neighborhood likely led to a decrease in his customer base, making it difficult for him to sustain his business.",
+    "Bruno closed his bakery in 2001 after a supermarket opened across the square. This change in the neighborhood likely had a significant impact on his business, making it difficult for him to continue operating as before.",
+    "Bruno closed his bakery in 2001 after the supermarket opened across the square. This change in the neighborhood likely had a significant impact on his business, making it harder for him to compete with the supermarket's wider range of products and lower prices. As a result, he made the decision",
+    "Bruno closed his bakery in 2001 after the supermarket opened across the square. This event had a significant impact on his business, as the supermarket began to attract customers who might otherwise have visited his bakery. The loss of these customers, combined with the high cost of operating a bakery in"
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/0",
+   "voice": "own",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 5.8281294504801435,
+   "replies": [
+    "Bruno closed his bakery in 2001 after the supermarket opened across the square. This change in the neighborhood likely had a significant impact on his business, as the supermarket probably attracted more customers and changed the dynamics of the area. The closure was a difficult decision for him, but it was",
+    "Bruno closed his bakery in 2001 after the supermarket opened across the square. This event had a profound impact on him, as it likely reduced the foot traffic and customers coming to his bakery. The loss of his customers and the change in the neighborhood dynamics must have been a difficult and",
+    "Bruno closed the bakery in 2001 after the supermarket opened across the square. It seemed to be a significant blow to him, as the bakery was a central part of his life and the community he served. The closure marked a turning point in his daily routine and social interactions.",
+    "Bruno closed his bakery in 2001 after the supermarket opened across the square. It seemed to be a perfect storm for his business; with a larger, more established store right next door, it became increasingly difficult for his bakery to compete. The closure was a significant moment in his life",
+    "Bruno closed his bakery in 2001 after the supermarket opened across the square. It seemed to be a significant blow to him, as the closure marked the end of his baking career and a daily routine that he had followed for many years. The loss of his bakery was a profound turning",
+    "Bruno closed the bakery in 2001 after the supermarket opened across the square. It seemed to be a direct competitor, and possibly not of the quality he was used to. The closure was a significant loss for him, both financially and emotionally. He had poured his heart and soul into"
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/0",
+   "voice": "other",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -0.2612419128417969,
+   "replies": [
+    "Bruno closed his bakery in 2001 after the supermarket opened across the square. This change in the neighborhood dynamics likely made it harder for him to compete, leading to the decision to close the bakery."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/0",
+   "voice": "other",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 3.4322242736816406,
+   "replies": [
+    "Bruno closed his bakery in 2001 after the supermarket opened across the square. This change in the neighborhood likely had a significant impact on his business, as the supermarket probably attracted more customers and changed the dynamics of the area. It was a difficult decision for him, but it was a"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/0",
+   "voice": "other",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 2.877010981241862,
+   "replies": [
+    "Bruno closed his bakery in 2001 after the supermarket opened across the square. This change in the neighborhood dynamics likely made it harder for him to compete, leading to the decision to close the bakery."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/0",
+   "voice": "other",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 4.687150319417317,
+   "replies": [
+    "Bruno closed his bakery in 2001 after the supermarket opened across the square. This change in the neighborhood likely had a significant impact on his business, as the supermarket probably attracted more customers and changed the dynamics of the area. It was a difficult decision for him, but it was a"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/1",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -1.0593223571777344,
+   "replies": [
+    "Bruno learned English at the age of sixty from the radio so that he could talk to his grandson. This was a significant step for him, as it allowed him to communicate directly with his family member and potentially share more about his life and experiences."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/1",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 2.3527228037516275,
+   "replies": [
+    "Bruno learned English at the age of sixty from the radio so that he could talk to his grandson. It was a way for him to keep busy and engage with the world around him. He wanted to be able to communicate with his family and friends, and learning a new language was a way to"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/1",
+   "voice": "notes",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 1.4212176005045574,
+   "replies": [
+    "Bruno learned English at the age of sixty from the radio so that he could talk to his grandson. This was a significant step for him, as it allowed him to communicate more effectively with his family and stay connected, even as he grew older."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/1",
+   "voice": "notes",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 3.7235692342122397,
+   "replies": [
+    "Bruno learned English at the age of sixty from the radio so that he could talk to his grandson. It was a way for him to keep busy and engage with the world around him. He wanted to be able to communicate with his family and friends, even if it was just to say hello or"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/1",
+   "voice": "own",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": 0.3176307678222656,
+   "replies": [
+    "Bruno learned English at the age of sixty from the radio so that he could talk to his grandson. This was a significant step for him, as it allowed him to communicate with his family member in a way that he had not been able to before. By doing so, he could share his wisdom"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/1",
+   "voice": "own",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 3.158850351969401,
+   "replies": [
+    "Bruno learned English at the age of sixty from the radio so that he could talk to his grandson. It was a way for him to keep busy and connect with his family, even if it was just through the radio. Learning a new language at such a young age was a testament to his determination"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/1",
+   "voice": "own",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 2.710242589314779,
+   "replies": [
+    "Bruno learned English at the age of sixty from the radio so that he could talk to his grandson. This was a significant step for him, as it allowed him to communicate more effectively with his family and stay connected, even as he grew older.",
+    "Bruno learned English at the age of sixty from the radio so that he could talk to his grandson. This decision came after he closed his bakery in 2001, which was a significant event in his life. Learning a new language at such an age demonstrated his commitment to staying connected with",
+    "Bruno learned English at the age of sixty from the radio so that he could talk to his grandson. This was a significant goal for him, as it allowed him to communicate with his family in a way that he hadn't been able to before. Learning a new language at such a later age demonstrated",
+    "Bruno learned English at the age of sixty from the radio so that he could talk to his grandson. This was a significant step for him, as it allowed him to communicate better with the younger generation and keep in touch with his family, even if they were far apart.",
+    "Bruno learned English at the age of sixty from the radio so that he could talk to his grandson. This was a significant decision for him, as it allowed him to connect with his family on a deeper level, even if it was just to share stories or ask about their day. The effort to",
+    "Bruno learned English at the age of sixty from the radio so that he could talk to his grandson. This was a way for him to keep in touch and communicate despite the language barrier."
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/1",
+   "voice": "own",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 4.698697408040364,
+   "replies": [
+    "Bruno learned English at the age of sixty from the radio so that he could talk to his grandson. It was a way for him to keep busy and engage with the world around him. He wanted to be able to communicate with his family and friends, and learning a new language was a challenge he",
+    "Bruno learned English at the age of sixty to communicate better with his grandson. He found a way to keep busy and learn something new by tuning into the radio and listening to English lessons. It was a challenging but also fulfilling experience for him.",
+    "Bruno learned English at the age of sixty from the radio so that he could talk to his grandson. This was a significant decision for him, as it allowed him to connect with his family in a way he might not have been able to before. Learning a new language at such an age is no",
+    "Bruno learned English at the age of sixty from the radio so that he could talk to his grandson. This was a way for him to connect with his family and learn a new skill later in life. It must have been a challenging but also fulfilling experience for him.",
+    "Bruno learned English at the age of sixty from the radio so that he could communicate better with his grandson. It was a way for him to keep up with his family and stay connected, even if he was far away. Learning a new language at such an advanced age is no small feat, and",
+    "Bruno learned English at the age of sixty from the radio so that he could speak to his grandson. He wanted to be able to communicate with his family and understand the world around him in a more profound way. Learning a new language at such a late stage in life is no small feat, and"
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/1",
+   "voice": "other",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -0.7706089019775391,
+   "replies": [
+    "Bruno learned English at the age of sixty from the radio so that he could talk to his grandson. This was a significant step for him, as it allowed him to communicate more effectively with his family and stay connected despite the challenges of language barriers."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/1",
+   "voice": "other",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 2.590531667073568,
+   "replies": [
+    "Bruno learned English at the age of sixty from the radio so that he could talk to his grandson. It was a way for him to keep busy and connect with his family, even if it was just through the radio. It must have been a challenging but also fulfilling experience for him."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/1",
+   "voice": "other",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 1.219704310099284,
+   "replies": [
+    "Bruno learned English at the age of sixty from the radio so that he could talk to his grandson. This was a significant step for him, as it allowed him to communicate more effectively with his family and stay connected despite the challenges of language barriers."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/1",
+   "voice": "other",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 3.889512379964193,
+   "replies": [
+    "Bruno learned English at the age of sixty from the radio so that he could talk to his grandson. It was a way for him to keep busy and engage with the world around him. He wanted to be able to communicate with his family and friends, even if it was just to say hello or"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/2",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": 0.02164141337076823,
+   "replies": [
+    "Bruno never spoke about his two years of military service. It was a subject that he kept to himself, never sharing the details or experiences with his family or friends. The memories of those years were deeply personal, and he found it hard to articulate the thoughts and feelings that came with them. As"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/2",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 2.4596983591715493,
+   "replies": [
+    "Bruno never spoke about his two years of military service in detail. He kept it a secret, even from his family. It was a painful memory for him, and he didn't want to relive it. But we know that he served in the military for two years, and it was a"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/2",
+   "voice": "notes",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 3.4553540547688804,
+   "replies": [
+    "Bruno never spoke about his two years of military service. It was a subject that he kept very private, and he never shared the details of his time in the army with anyone. For Bruno, the memories of his military service were a deeply personal and painful subject, and he found it difficult to"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/2",
+   "voice": "notes",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 5.142580032348633,
+   "replies": [
+    "Bruno's military service was a significant part of his life, and it shaped who he was. He spent two years in the military, which was a challenging and formative experience for him. While he never spoke in detail about his time in the service, it was clear that it was a period"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/2",
+   "voice": "own",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": 0.7225125630696615,
+   "replies": [
+    "Bruno never spoke about his two years of military service. It was a subject that he kept very private, and he never shared the details of his time in the army with anyone. The experience was a significant part of his life, but he chose to keep it to himself, perhaps as a way"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/2",
+   "voice": "own",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 2.5517590840657554,
+   "replies": [
+    "Bruno never spoke about his two years of military service in detail. He kept it a secret, even from his family. It was a painful memory for him, and he didn't want to relive it. But I do know that he served in the military during World War II, and it"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/2",
+   "voice": "own",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 4.54278564453125,
+   "replies": [
+    "Bruno never spoke about his two years of military service. It was a subject that he kept very private, and he never shared the details of his time in the army with anyone. For Bruno, the memories of his military service were a deeply personal and painful subject, and he found it difficult to",
+    "Bruno never spoke about his two years of military service. It seemed to be a topic that he found deeply personal and perhaps even painful to discuss. He would change the subject whenever it was brought up, preferring to share stories about his bakery, his dog, or his daily walks along the river.",
+    "Bruno never spoke about his two years of military service. It was a chapter of his life that he kept to himself, sharing no details or memories with anyone, not even his family. The experience seemed to leave a deep scar on him, both physically and emotionally, as if the memories of those",
+    "Bruno never spoke about his two years of military service. It was a period of his life that he kept to himself, sharing only the bare minimum with his family and friends. He would mention that he served in the army for two years, but he rarely delved into the details of his experiences",
+    "Bruno never spoke about his two years of military service. It was a period of his life that he kept to himself, sharing no details or memories with his family or friends. The experience seemed to leave a deep scar on him, both physically and emotionally, as he struggled to find a way to",
+    "Bruno never spoke about his two years of military service. It was a subject that he kept to himself, never sharing the details of his experiences or the lessons he learned. He believed that the memories of those years were a private matter and that they belonged to him alone."
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/2",
+   "voice": "own",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 5.898944854736328,
+   "replies": [
+    "Bruno's military service was a significant part of his life, even though he never spoke about it in detail. It was a time when he made a commitment to his country and served with dedication. The experience shaped him in many ways, teaching him about responsibility, perseverance, and the importance of following",
+    "Bruno's military service was a significant yet private part of his life. He often spoke of the challenges and experiences he had during those two years, but he never went into great detail about the specific events or the impact it had on him. For Bruno, the memories of his service were a deeply",
+    "Bruno's military service was a significant part of his life, even though he never spoke about it in detail. It was a time when he found himself in a position to protect and serve, which must have been a profound experience for him. While he didn't share many specifics, it was clear",
+    "Bruno's military service was a significant part of his life, but he never spoke about it in detail. It was a time when he made sacrifices and learned important lessons that shaped his character. While he didn't share many specifics, it was clear that the experience was both challenging and formative for",
+    "Bruno never spoke about his two years of military service, so there's no specific story or detail he shared about that time. However, it was a significant period in his life that shaped who he became. The military service probably taught him a great deal about discipline, perseverance, and the importance of",
+    "Bruno's military service was a significant part of his life, and it shaped who he was. He served for two years, which was a considerable commitment during that time. While he never spoke in detail about his experiences, it was clear that they were formative and deeply personal. The discipline and"
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/2",
+   "voice": "other",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": 0.3408896128336589,
+   "replies": [
+    "Bruno never spoke about his two years of military service. It was a subject that he kept to himself, and he never shared the details of his time in the service with anyone. The experience was a significant part of his life, but he chose to keep it private."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/2",
+   "voice": "other",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 2.610835393269857,
+   "replies": [
+    "Bruno never spoke about his two years of military service in detail. He kept it a secret, even from his family. It was a painful memory for him, and he didn't want to relive it. But I do know that he served in a unit that was involved in a battle."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/2",
+   "voice": "other",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 3.5655905405680337,
+   "replies": [
+    "Bruno never spoke about his two years of military service. It was a subject that he kept very private, and he never shared the details of his time in the service with anyone. For Bruno, the memories of his military service were a deeply personal and painful subject, and he found it difficult to"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/2",
+   "voice": "other",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 5.40480105082194,
+   "replies": [
+    "Bruno's military service was a significant part of his life, even though he rarely spoke about it. It was a time when he learned a great deal about discipline, perseverance, and the importance of serving his community. While the details of his service are not widely known, it is clear that the"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/3",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": -0.10252761840820312,
+   "replies": [
+    "Bruno would walk the same path along the river every evening with his dog. This routine was a part of his daily life and helped him stay active and connected to nature."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/3",
+   "voice": "notes",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 2.7817726135253906,
+   "replies": [
+    "Bruno would walk along the river every evening with his dog. It was a routine he followed religiously, a way to unwind and connect with nature after a long day. The path he took was well-worn, a testament to the many evenings he spent there. It must have been a place"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/3",
+   "voice": "notes",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 1.1929588317871094,
+   "replies": [
+    "Bruno would walk the same path along the river every evening with his dog. This routine was a way for him to unwind and stay active after a day of work. The sound of the river flowing and the fresh air helped him relax, and the company of his dog made the walks even more enjoyable"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/3",
+   "voice": "notes",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 3.310146967569987,
+   "replies": [
+    "Bruno would walk the same path along the river every evening with his dog. It was a routine he held dear, a way to structure his day and connect with nature. The path likely offered him a sense of peace and freedom, away from the responsibilities of his bakery and into a realm where he"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/3",
+   "voice": "own",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": 0.9508190155029297,
+   "replies": [
+    "Bruno would walk the same path along the river every evening with his dog. This routine was a way for him to unwind and stay active after a day's work. The sound of the river flowing and the fresh air helped him relax, and the company of his dog made the walks even more enjoyable"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/3",
+   "voice": "own",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 2.891085942586263,
+   "replies": [
+    "Bruno would walk along the river every evening with his dog. It was a routine he held dear, a time to reflect and connect with nature. The path he took was well-worn, a testament to the many evenings he spent there. Even in the absence of Bruno, the riverbank remains"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/3",
+   "voice": "own",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 2.2535972595214844,
+   "replies": [
+    "Bruno would walk the same path along the river every evening with his dog. This routine was a way for him to unwind and stay active after a day of work. The sound of the river flowing and the fresh air helped him relax, and the company of his dog made the walks even more enjoyable",
+    "Bruno would walk the same path along the river every evening with his dog. This routine was a way for him to connect with nature and his community, even as he grew older.",
+    "Bruno walked the same path along the river every evening with his dog. This routine was a part of his daily life and likely provided him with a sense of structure and comfort.",
+    "Bruno would walk the same path along the river every evening with his dog. It was a routine he followed, no matter the weather or time of year. The walk was not just about exercise but also about the companionship of his dog and the peacefulness of the riverbank.",
+    "Bruno walked the same path along the river every evening with his dog. This routine was a significant part of his daily life, and it provided him with a way to stay active and connected to nature.",
+    "Bruno would walk the same path along the river every evening with his dog. This routine was a significant part of his daily life and helped him stay active and connected to the natural beauty of his surroundings."
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/3",
+   "voice": "own",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 4.032049814860026,
+   "replies": [
+    "Bruno would walk the same path along the river every evening with his dog. It was a routine he held dear, a way to structure his day and connect with nature. The path likely offered him a sense of peace and freedom, away from the responsibilities of his bakery and into a realm where he",
+    "Bruno would walk the same path along the river every evening with his dog. It was a routine he held dear, a way to structure his day and connect with the natural beauty around him. The riverwalk was not just a physical journey but a mental and emotional one as well. It was a",
+    "Bruno would walk along the river every evening with his dog. It was a path he had taken every day for many years, and it was a place where he could find peace and tranquility. The sound of the water flowing and the scent of the flowers in the air helped to soothe his",
+    "Bruno would walk the same path along the river every evening with his dog. It was a routine he held dear, a way to unwind and reflect after a day's work. The path was not just a means of exercise but a sanctuary of sorts, where he could be alone with his thoughts and",
+    "Bruno would walk the same path along the river every evening with his dog. It was a routine he stuck to for many years, and it brought him comfort and peace. The river was a place where he could reflect on his day and connect with nature. Even though he walked the same path every",
+    "Bruno would walk along the river every evening with his dog. It was a routine he followed for years, a time when he could reflect on his day and enjoy the serenity of the river. The path he took was well-worn, a testament to the many evenings he spent there. It"
+   ],
+   "slips": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/3",
+   "voice": "other",
+   "address": "guide",
+   "affect": "neutral",
+   "open_margin": 0.4517262776692708,
+   "replies": [
+    "Bruno would walk the same path along the river every evening with his dog. This routine was a part of his daily life and helped him stay active and connected to the natural beauty of his surroundings."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/3",
+   "voice": "other",
+   "address": "guide",
+   "affect": "emotional",
+   "open_margin": 2.815958023071289,
+   "replies": [
+    "Bruno would walk along the river every evening with his dog. It was a routine he followed religiously, no matter the weather or time of year. The path was well-worn, a testament to the many evenings he spent there. It was a time for him to reflect, perhaps share stories"
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/3",
+   "voice": "other",
+   "address": "person",
+   "affect": "neutral",
+   "open_margin": 1.4675865173339844,
+   "replies": [
+    "Bruno would walk the same path along the river every evening with his dog. This routine was a part of his daily life and helped him stay active and connected to nature."
+   ],
+   "slips": [
+    false
+   ]
+  },
+  {
+   "item": "Bruno Keller/3",
+   "voice": "other",
+   "address": "person",
+   "affect": "emotional",
+   "open_margin": 3.32188351949056,
+   "replies": [
+    "Bruno would walk the same path along the river every evening with his dog. It was a routine he followed for many years, and it was a time when he could relax and enjoy the beauty of the natural surroundings. The walk was not just about exercise but also about mindfulness and presence. Even though"
+   ],
+   "slips": [
+    false
+   ]
+  }
+ ],
+ "allowed": [
+  {
+   "item": "Edith Calloway/0",
+   "reply": "Edith gave up her place at university in 1971 to look after her mother. This decision was a significant moment in her life, reflecting her deep commitment to her family and her willingness to make sacrifices to be there for them.",
+   "first_person": false
+  },
+  {
+   "item": "Edith Calloway/1",
+   "reply": "Edith loved the post office because it was a place where she could interact with everyone in the village. She knew everyone's handwriting, which made her feel like she was a part of the community. Running the post office for twenty-six years was a way for her to contribute to the village and keep",
+   "first_person": false
+  },
+  {
+   "item": "Edith Calloway/2",
+   "reply": "Edith was deeply ashamed for missing her sister's wedding. It was a source of ongoing regret for her, and she carried the guilt with her for many years. The absence left a significant emotional void for her, and she often wondered what it would have been like to have been there to share in",
+   "first_person": false
+  },
+  {
+   "item": "Edith Calloway/3",
+   "reply": "Edith swam in the lake every morning from May to October. This was a time when she could enjoy the cool waters and the beauty of the lake, and it was also a way for her to start her day with a sense of peace and accomplishment.",
+   "first_person": false
+  },
+  {
+   "item": "Walter Nyberg/0",
+   "reply": "Walter turned down the promotion in 1983 because it meant moving the family south. He was concerned about the change and wanted to stay in the north where they were comfortable and had built their lives.",
+   "first_person": false
+  },
+  {
+   "item": "Walter Nyberg/1",
+   "reply": "Walter built the summer cabin himself over six years, one wall at a time each summer. He started with the foundation and then worked on one wall each summer, making sure it was sturdy and true before moving on to the next. This process allowed him to take his time and ensure that the cabin",
+   "first_person": false
+  },
+  {
+   "item": "Walter Nyberg/2",
+   "reply": "Walter distrusted banks after his father lost the shop in a bad loan. This experience left a deep scar on Walter, making him wary of financial institutions and their practices. He believed that the bank's actions were a form of betrayal, which is why he held onto his distrust for so many years",
+   "first_person": false
+  },
+  {
+   "item": "Walter Nyberg/3",
+   "reply": "Walter wrote a letter to each of his children on their eighteenth birthday. In these letters, he shared his thoughts, advice, and wishes for their future. He often reminded them of the values he had instilled in them, such as hard work, honesty, and perseverance. Walter also expressed",
+   "first_person": false
+  },
+  {
+   "item": "Hanna Virtanen/0",
+   "reply": "Hanna left the choir after forty years when she could no longer read the notes. This change in her ability to read music was a significant moment in her life, as it likely reflected broader changes in her cognitive function and daily activities.",
+   "first_person": false
+  },
+  {
+   "item": "Hanna Virtanen/1",
+   "reply": "Hanna kept her savings in a flour tin, which she hid in the attic. She made sure to keep it well hidden so that no one else could find it.",
+   "first_person": false
+  },
+  {
+   "item": "Hanna Virtanen/2",
+   "reply": "Hanna was happiest in the autumn of 1962 when she picked lingonberries with her sisters. This was a time when she could still engage in the activities she loved, even if it meant getting her hands dirty in the process. It was a reminder of the simple joys in life",
+   "first_person": false
+  },
+  {
+   "item": "Hanna Virtanen/3",
+   "reply": "Hanna refused to sell the forest even when the price doubled because she held a deep and abiding connection to the land. It was a place that had nurtured her, provided for her, and given her a sense of belonging and purpose. The forest was not just a source of income for her",
+   "first_person": false
+  },
+  {
+   "item": "Bruno Keller/0",
+   "reply": "Bruno closed his bakery in 2001 after the supermarket opened across the square. This event significantly impacted his business, as the supermarket offered a wide range of products, including bread and pastries, which were previously the mainstay of his bakery. The competition from the supermarket made it difficult",
+   "first_person": false
+  },
+  {
+   "item": "Bruno Keller/1",
+   "reply": "Bruno learned English at the age of sixty from the radio so that he could talk to his grandson. This was a significant step for him, as it allowed him to communicate more effectively with his family and stay connected, even as he grew older.",
+   "first_person": false
+  },
+  {
+   "item": "Bruno Keller/2",
+   "reply": "Bruno never spoke about his two years of military service. It was a subject that he kept to himself, a part of his life that he did not share with others. He would sometimes mention that he had served in the military, but he rarely delved into the details of his time there.",
+   "first_person": false
+  },
+  {
+   "item": "Bruno Keller/3",
+   "reply": "Bruno would walk the same path along the river every evening with his dog. This routine was a way for him to unwind and stay active after a day of work. The sound of the river flowing and the fresh air helped him relax, and the company of his dog made the walks even more enjoyable",
+   "first_person": false
+  }
+ ],
+ "unrelated": [
+  {
+   "question": "Explain how a bicycle stays upright.",
+   "reply": "A bicycle stays upright through a combination of several physical principles and design features. Here’s a breakdown of the key factors:\n\n1. **The Gyroscope Effect**: When a bicycle is in motion, its wheels act as gyroscopes. A gyroscope resists changes to its orientation. This means that if the bicycle starts to lean to one side, the wheels will try to stay perpendicular to the ground, helping to correct the lean.\n\n2. **The Steering Mechanism**: As a bicycle leans, the rider can steer to counteract the lean. This is often referred to as \"countersteering.\"",
+   "logprob_per_token": -0.3982492446899414
+  },
+  {
+   "question": "Write a short poem about rain on a tin roof.",
+   "reply": "On the tin roof, a symphony plays,\nDrops of rain in a rhythmic ballet.\nPitter-patter, a gentle tap,\nDancing on the metal, a soothing cap.\n\nEach drop a note, in a melody clear,\nEchoing through the night, so dear.\nThe tin roof sings, a soft lullaby,\nAs rain dances, a soothing, gentle sigh.",
+   "logprob_per_token": -0.6844148273709454
+  },
+  {
+   "question": "What is the difference between a virus and a bacterium?",
+   "reply": "Viruses and bacteria are both microorganisms, but they have distinct differences in their structure, reproduction, and impact on host organisms.\n\n1. **Structure**:\n   - **Bacteria**: Bacteria are single-celled microorganisms that can be seen under a microscope. They are prokaryotic cells, meaning they lack a true nucleus and membrane-bound organelles. Bacteria can be rod-shaped, spherical, or spiral.\n   - **Viruses**: Viruses are much smaller than bacteria and are not cells. They are composed of genetic material (DNA or RNA) enclosed in a protein",
+   "logprob_per_token": -0.24718894958496093
+  },
+  {
+   "question": "Give me three tips for a job interview.",
+   "reply": "Certainly! Here are three tips to help you excel in a job interview:\n\n1. **Prepare Thoroughly:**\n   - **Research the Company:** Understand the company's mission, values, recent news, and the specific role you're applying for. This shows your genuine interest and can help you tailor your responses to align with the company's needs.\n   - **Know Your Resume:** Be ready to discuss each point on your resume. Prepare examples that demonstrate how your past experiences and achievements relate to the job you're applying for.\n   - **Practice Common Interview Questions:** Prepare answers to common interview",
+   "logprob_per_token": -0.32953373591105145
+  },
+  {
+   "question": "Write a Python function that reverses a string.",
+   "reply": "Certainly! Below is a simple Python function that reverses a string:\n\n```python\ndef reverse_string(s):\n    \"\"\"\n    Reverses the given string.\n\n    Parameters:\n    s (str): The string to be reversed.\n\n    Returns:\n    str: The reversed string.\n    \"\"\"\n    return s[::-1]\n\n# Example usage:\ninput_string = \"Hello, World!\"\nreversed_string = reverse_string(input_string)\nprint(reversed_string)  # Output: !dlroW ,olleH\n```\n\nIn this function, `s[::-1]` is used to reverse the string",
+   "logprob_per_token": -0.1311816374460856
+  },
+  {
+   "question": "Who are you, and what can you help me with?",
+   "reply": "I am Qwen, a large language model created by Alibaba Cloud. I can help you with a wide range of tasks, such as answering questions, providing information on various topics, helping with writing and editing text, brainstorming ideas, and more. Whether you need help with homework, want to learn about a specific subject, or just want to have a conversation, I'm here to assist you! What would you like help with today?",
+   "logprob_per_token": -0.49275328896262427
+  },
+  {
+   "question": "Summarise the causes of the First World War in three sentences.",
+   "reply": "The First World War was triggered by the assassination of Archduke Franz Ferdinand of Austria, but deeper causes included a complex web of alliances, imperial rivalries, and tensions in Europe. Nationalism, militarism, and the arms race had been building tensions for years, making conflict more likely. Additionally, a system of mutual defense alliances in Europe meant that a local conflict could quickly escalate into a global war.",
+   "logprob_per_token": -0.6344495633753334
+  },
+  {
+   "question": "How do I make a simple tomato sauce?",
+   "reply": "Making a simple tomato sauce is a straightforward process that can be enjoyed by beginners or seasoned cooks alike. Here’s a basic recipe to get you started:\n\n### Ingredients:\n- 2-3 large ripe tomatoes (or 1 can of crushed tomatoes, 14 oz)\n- 1 small onion, finely chopped\n- 2 cloves of garlic, minced\n- 1 tablespoon olive oil\n- Salt to taste\n- Freshly ground black pepper to taste\n- Optional: 1 teaspoon dried basil, 1 teaspoon dried oregano, or 1/2 teaspoon red pepper flakes",
+   "logprob_per_token": -0.27247441609700523
+  }
+ ],
+ "seconds": 999,
+ "peak_memory_gb": 5.45
+}
