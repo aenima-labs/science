@@ -21,6 +21,12 @@ circumstances = { git = "https://github.com/aenima-labs/circumstances", rev = "8
 dev = [
     "pytest>=8",
 ]
+public = [
+    "bm25s>=0.3",
+    "PyStemmer>=3",
+    "onnxruntime>=1.24",
+    "tokenizers<1",
+]
 
 [tool.uv]
 package = false

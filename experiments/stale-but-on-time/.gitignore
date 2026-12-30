@@ -3,6 +3,7 @@ __pycache__/
 .DS_Store
 data/cache/
 data/locomo/locomo10.json
+data/mtrag/
 paper/*.aux
 paper/*.log
 paper/*.out
