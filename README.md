@@ -8,7 +8,7 @@ results and paper, so that anyone can check and rerun them.
 | [Stale but on Time](experiments/stale-but-on-time/) | What does it cost a voice agent to never wait for slow memory recall? | Draft; the spoken experiment of [its design](experiments/stale-but-on-time/design/spoken-experiment.md) is being built |
 | [Search ablation](experiments/search-ablation/) | Which parts of a memory search earn their place, for Kodama and similar tools? | Engineering evaluation; revised 30 December to run on LoCoMo and LongMemEval-S first, nothing has run ([design](experiments/search-ablation/design/search-ablation.md)) |
 | [Persona steering](experiments/persona-steering/) | Can persona vectors and adapters keep Kodama itself while it portrays a donor whose personality changes across a life? | Design approved; phase 1 runs locally ([design](experiments/persona-steering/DESIGN.md)) |
-| [Decision readout](experiments/decision-readout/) | Can an unchanged local model give usable decision probabilities? | Engineering trial, no paper; planned, nothing has run |
+| [Decision readout](experiments/decision-readout/) | Can an unchanged local model give usable decision probabilities? | Engineering trial, no paper; run on 30 December 2026: usable for decisions with Gemma 4 E4B, not for a personality questionnaire |
 
 [Datasets that recent LLM and agent research is built on](surveys/datasets/): a survey of 66 datasets, for choosing
 the next question.
