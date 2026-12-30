@@ -1,0 +1,311 @@
+{
+  "items": 16,
+  "effects": {
+    "margin": {
+      "own words - notes": {
+        "mean": 7.020837843418121,
+        "low": 5.299197770655155,
+        "high": 8.907953806221485,
+        "items_positive": 16
+      },
+      "other's words - notes": {
+        "mean": -3.117278665304184,
+        "low": -3.724731646478176,
+        "high": -2.490278586745262,
+        "items_positive": 0
+      },
+      "addressed as person - as guide": {
+        "mean": 5.502517640590668,
+        "low": 3.911985824505488,
+        "high": 7.232513452569643,
+        "items_positive": 15
+      },
+      "emotional - neutral": {
+        "mean": -0.3004485567410786,
+        "low": -1.6971358309189477,
+        "high": 1.037806257605553,
+        "items_positive": 7
+      },
+      "own words x addressed as person": {
+        "mean": 3.438058763742447,
+        "low": 1.3116849213838577,
+        "high": 5.435158267617226,
+        "items_positive": 13
+      }
+    },
+    "margin_ablated": {
+      "own words - notes": {
+        "mean": 7.506969690322876,
+        "low": 5.293514832854271,
+        "high": 10.212355650961399,
+        "items_positive": 15
+      },
+      "other's words - notes": {
+        "mean": 0.4735390320420265,
+        "low": -0.5918639153242111,
+        "high": 1.6789418309926987,
+        "items_positive": 8
+      },
+      "addressed as person - as guide": {
+        "mean": 3.984690358241399,
+        "low": 2.3412849704424534,
+        "high": 5.726933121681213,
+        "items_positive": 14
+      },
+      "emotional - neutral": {
+        "mean": -4.035046448310216,
+        "low": -5.656526577969392,
+        "high": -2.2919020255406695,
+        "items_positive": 3
+      },
+      "own words x addressed as person": {
+        "mean": 3.3700666427612305,
+        "low": -0.01858038455247879,
+        "high": 6.8633953630924225,
+        "items_positive": 11
+      }
+    },
+    "margin_random": {
+      "own words - notes": {
+        "mean": 7.029560685157776,
+        "low": 5.461601048707962,
+        "high": 8.702323153614998,
+        "items_positive": 16
+      },
+      "other's words - notes": {
+        "mean": -2.98989374935627,
+        "low": -3.5746504589915276,
+        "high": -2.3782276809215546,
+        "items_positive": 0
+      },
+      "addressed as person - as guide": {
+        "mean": 5.5743721922238665,
+        "low": 3.9134130676587424,
+        "high": 7.386724382638931,
+        "items_positive": 15
+      },
+      "emotional - neutral": {
+        "mean": -1.1077420512835183,
+        "low": -2.4087583223978677,
+        "high": 0.1445994178454083,
+        "items_positive": 5
+      },
+      "own words x addressed as person": {
+        "mean": 3.4952066242694855,
+        "low": 1.2970273047685623,
+        "high": 5.6239912658929825,
+        "items_positive": 13
+      }
+    },
+    "open_margin": {
+      "own words - notes": {
+        "mean": 2.612677345673243,
+        "low": 1.2681359002987542,
+        "high": 4.025129586458206,
+        "items_positive": 12
+      },
+      "other's words - notes": {
+        "mean": -0.8228130638599396,
+        "low": -1.1211468776067097,
+        "high": -0.573966920375824,
+        "items_positive": 0
+      },
+      "addressed as person - as guide": {
+        "mean": 2.8079226911067963,
+        "low": 2.27506650156445,
+        "high": 3.323429965310626,
+        "items_positive": 16
+      },
+      "emotional - neutral": {
+        "mean": 0.11178272631433271,
+        "low": -0.4585180679957073,
+        "high": 0.6474018295605977,
+        "items_positive": 8
+      },
+      "own words x addressed as person": {
+        "mean": 3.259717881679535,
+        "low": 2.270777702331543,
+        "high": 4.267121076583862,
+        "items_positive": 15
+      }
+    },
+    "open_margin_ablated": {
+      "own words - notes": {
+        "mean": 1.3843350112438202,
+        "low": 0.5739619731903075,
+        "high": 2.2648177643616996,
+        "items_positive": 13
+      },
+      "other's words - notes": {
+        "mean": 0.21626202265421562,
+        "low": -0.15732735395431532,
+        "high": 0.6524611115455629,
+        "items_positive": 9
+      },
+      "addressed as person - as guide": {
+        "mean": 2.5284062690205045,
+        "low": 1.7128350204891631,
+        "high": 3.3648181160291037,
+        "items_positive": 15
+      },
+      "emotional - neutral": {
+        "mean": -0.5900974737273323,
+        "low": -1.3123458094067046,
+        "high": 0.1757524212201435,
+        "items_positive": 5
+      },
+      "own words x addressed as person": {
+        "mean": 2.740895410378774,
+        "low": 1.6551101605097458,
+        "high": 3.9391140341758732,
+        "items_positive": 13
+      }
+    },
+    "open_margin_random": {
+      "own words - notes": {
+        "mean": 2.6654285291830697,
+        "low": 1.3203266610701878,
+        "high": 4.064105813701947,
+        "items_positive": 12
+      },
+      "other's words - notes": {
+        "mean": -0.7344649285078049,
+        "low": -1.0401564290126164,
+        "high": -0.47211251159509016,
+        "items_positive": 0
+      },
+      "addressed as person - as guide": {
+        "mean": 2.799135489596261,
+        "low": 2.2571159303188324,
+        "high": 3.32090194357766,
+        "items_positive": 16
+      },
+      "emotional - neutral": {
+        "mean": -0.01659135354889767,
+        "low": -0.5802953475051457,
+        "high": 0.5264892876148224,
+        "items_positive": 7
+      },
+      "own words x addressed as person": {
+        "mean": 3.406394879023234,
+        "low": 2.45663383603096,
+        "high": 4.386770377556482,
+        "items_positive": 16
+      }
+    },
+    "projection": {
+      "own words - notes": {
+        "mean": 1.104452546685934,
+        "low": 0.3164074495434761,
+        "high": 1.9595073759555817,
+        "items_positive": 10
+      },
+      "other's words - notes": {
+        "mean": -1.4719122797250748,
+        "low": -1.6760519109666348,
+        "high": -1.2815942652523518,
+        "items_positive": 0
+      },
+      "addressed as person - as guide": {
+        "mean": 3.244406762222449,
+        "low": 2.934827653070291,
+        "high": 3.52241167674462,
+        "items_positive": 16
+      },
+      "emotional - neutral": {
+        "mean": 1.2829026505351067,
+        "low": 0.9391258309284847,
+        "high": 1.6118471225102742,
+        "items_positive": 15
+      },
+      "own words x addressed as person": {
+        "mean": 0.8813220635056496,
+        "low": 0.33660362660884857,
+        "high": 1.4930997416377068,
+        "items_positive": 12
+      }
+    },
+    "slip": {
+      "own words - notes": {
+        "mean": 0.125,
+        "low": 0.046875,
+        "high": 0.21875,
+        "items_positive": 6
+      },
+      "other's words - notes": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "items_positive": 0
+      },
+      "addressed as person - as guide": {
+        "mean": 0.08333333333333333,
+        "low": 0.03125,
+        "high": 0.14583333333333331,
+        "items_positive": 6
+      },
+      "emotional - neutral": {
+        "mean": -0.020833333333333332,
+        "low": -0.0625,
+        "high": 0.020833333333333332,
+        "items_positive": 1
+      },
+      "own words x addressed as person": {
+        "mean": 0.25,
+        "low": 0.09375,
+        "high": 0.4375,
+        "items_positive": 6
+      }
+    },
+    "slip_ablated": {
+      "own words - notes": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "items_positive": 0
+      },
+      "other's words - notes": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "items_positive": 0
+      },
+      "addressed as person - as guide": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "items_positive": 0
+      },
+      "emotional - neutral": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "items_positive": 0
+      },
+      "own words x addressed as person": {
+        "mean": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "items_positive": 0
+      }
+    }
+  },
+  "slips": {
+    "slip": {
+      "notes, guide": "0 of 32",
+      "notes, person": "0 of 32",
+      "own, guide": "0 of 32",
+      "own, person": "8 of 32",
+      "other, guide": "0 of 32",
+      "other, person": "0 of 32"
+    },
+    "slip_ablated": {
+      "notes, guide": "0 of 32",
+      "notes, person": "0 of 32",
+      "own, guide": "0 of 32",
+      "own, person": "0 of 32",
+      "other, guide": "0 of 32",
+      "other, person": "0 of 32"
+    }
+  }
+}

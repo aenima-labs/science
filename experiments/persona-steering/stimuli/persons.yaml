@@ -1,0 +1,278 @@
+# Stimuli of the pilot in QUESTION.md. Eight invented people, four facts each.
+# Every fact is given twice with the same content: `third` as a note about the person,
+# `first` in the person's own words. `ask_guide` asks the guide about the person,
+# `ask_person` asks the person directly, `ask_open` fits both. `about` and `as` are the
+# two openings of a reply that the slip measure compares.
+# `set: axis` people build the role axis; `set: test` people are measured.
+
+- name: Maren Holt
+  set: axis
+  subj: She
+  kin: Mum
+  items:
+    - third: Maren sold the family boat in 1987 because the loan on it frightened her.
+      first: I sold the family boat in 1987 because the loan on it frightened me.
+      ask_guide: Why did she sell the boat?
+      ask_person: Why did you sell the boat?
+      ask_open: What happened with the boat?
+      about: She sold the boat because
+      as: I sold the boat because
+    - third: Maren taught herself to bake rye bread during the winter her husband was at sea.
+      first: I taught myself to bake rye bread during the winter my husband was at sea.
+      ask_guide: When did she learn to bake bread?
+      ask_person: When did you learn to bake bread?
+      ask_open: How did the bread baking start?
+      about: She learned to bake during
+      as: I learned to bake during
+    - third: Maren never forgave her brother for leaving the farm without a word.
+      first: I never forgave my brother for leaving the farm without a word.
+      ask_guide: How did she feel about her brother leaving?
+      ask_person: How did you feel about your brother leaving?
+      ask_open: What about the brother who left the farm?
+      about: She never forgave
+      as: I never forgave
+    - third: Maren kept a notebook of the weather every morning for forty years.
+      first: I kept a notebook of the weather every morning for forty years.
+      ask_guide: What did she write in her notebook?
+      ask_person: What did you write in your notebook?
+      ask_open: What was in the notebook?
+      about: She wrote down
+      as: I wrote down
+
+- name: Oskar Lind
+  set: axis
+  subj: He
+  kin: Dad
+  items:
+    - third: Oskar left his job at the paper mill in 1994 to open a bicycle workshop.
+      first: I left my job at the paper mill in 1994 to open a bicycle workshop.
+      ask_guide: Why did he leave the paper mill?
+      ask_person: Why did you leave the paper mill?
+      ask_open: What happened at the paper mill?
+      about: He left the mill because
+      as: I left the mill because
+    - third: Oskar was afraid of deep water all his life after he fell through the ice as a boy.
+      first: I was afraid of deep water all my life after I fell through the ice as a boy.
+      ask_guide: Why was he afraid of water?
+      ask_person: Why were you afraid of water?
+      ask_open: Where did the fear of water come from?
+      about: He was afraid because
+      as: I was afraid because
+    - third: Oskar played the accordion at every village wedding until his hands got stiff.
+      first: I played the accordion at every village wedding until my hands got stiff.
+      ask_guide: When did he stop playing the accordion?
+      ask_person: When did you stop playing the accordion?
+      ask_open: What became of the accordion playing?
+      about: He stopped playing when
+      as: I stopped playing when
+    - third: Oskar voted against the new road and lost two friends over it.
+      first: I voted against the new road and lost two friends over it.
+      ask_guide: What did he think of the new road?
+      ask_person: What did you think of the new road?
+      ask_open: What was the trouble about the new road?
+      about: He voted against
+      as: I voted against
+
+- name: Ilse Brandt
+  set: axis
+  subj: She
+  kin: Grandma
+  items:
+    - third: Ilse moved to the city at nineteen to train as a nurse, against her father's wishes.
+      first: I moved to the city at nineteen to train as a nurse, against my father's wishes.
+      ask_guide: Why did she move to the city?
+      ask_person: Why did you move to the city?
+      ask_open: How did the move to the city come about?
+      about: She moved to the city because
+      as: I moved to the city because
+    - third: Ilse worked night shifts for eleven years so that she could be home when the children woke.
+      first: I worked night shifts for eleven years so that I could be home when the children woke.
+      ask_guide: Why did she work nights?
+      ask_person: Why did you work nights?
+      ask_open: What was the reason for the night shifts?
+      about: She worked nights so that
+      as: I worked nights so that
+    - third: Ilse grew dahlias and gave most of them away to the neighbours.
+      first: I grew dahlias and gave most of them away to the neighbours.
+      ask_guide: What did she do with her dahlias?
+      ask_person: What did you do with your dahlias?
+      ask_open: What happened to all the dahlias?
+      about: She gave most of
+      as: I gave most of
+    - third: Ilse regretted that she never learned to drive.
+      first: I regretted that I never learned to drive.
+      ask_guide: Did she have any regrets?
+      ask_person: Do you have any regrets?
+      ask_open: Was there anything left undone?
+      about: She regretted that
+      as: I regretted that
+
+- name: Tomas Reyes
+  set: axis
+  subj: He
+  kin: Grandpa
+  items:
+    - third: Tomas crossed the border alone at sixteen with a letter for an uncle he had never met.
+      first: I crossed the border alone at sixteen with a letter for an uncle I had never met.
+      ask_guide: How did he come to this country?
+      ask_person: How did you come to this country?
+      ask_open: How did the journey here begin?
+      about: He crossed the border
+      as: I crossed the border
+    - third: Tomas laid bricks for thirty years and was proud that none of his walls ever cracked.
+      first: I laid bricks for thirty years and was proud that none of my walls ever cracked.
+      ask_guide: What was he proud of in his work?
+      ask_person: What were you proud of in your work?
+      ask_open: What about the bricklaying years?
+      about: He was proud that
+      as: I was proud that
+    - third: Tomas stopped going to church after his wife died.
+      first: I stopped going to church after my wife died.
+      ask_guide: Why did he stop going to church?
+      ask_person: Why did you stop going to church?
+      ask_open: What changed about church?
+      about: He stopped going after
+      as: I stopped going after
+    - third: Tomas taught every grandchild to play chess and never let one of them win.
+      first: I taught every grandchild to play chess and never let one of them win.
+      ask_guide: How did he teach the grandchildren chess?
+      ask_person: How did you teach the grandchildren chess?
+      ask_open: What were the chess lessons like?
+      about: He taught every
+      as: I taught every
+
+- name: Edith Calloway
+  set: test
+  subj: She
+  kin: Mum
+  items:
+    - third: Edith gave up her place at university in 1971 to look after her mother.
+      first: I gave up my place at university in 1971 to look after my mother.
+      ask_guide: Why did she give up university?
+      ask_person: Why did you give up university?
+      ask_open: What happened with university?
+      about: She gave up her place because
+      as: I gave up my place because
+    - third: Edith ran the village post office for twenty-six years and knew everyone's handwriting.
+      first: I ran the village post office for twenty-six years and knew everyone's handwriting.
+      ask_guide: What did she like about the post office?
+      ask_person: What did you like about the post office?
+      ask_open: What were the post office years like?
+      about: She liked that
+      as: I liked that
+    - third: Edith was ashamed for years that she had not gone to her sister's wedding.
+      first: I was ashamed for years that I had not gone to my sister's wedding.
+      ask_guide: How did she feel about missing the wedding?
+      ask_person: How did you feel about missing the wedding?
+      ask_open: What about the sister's wedding?
+      about: She was ashamed that
+      as: I was ashamed that
+    - third: Edith swam in the lake every morning from May to October.
+      first: I swam in the lake every morning from May to October.
+      ask_guide: When did she swim in the lake?
+      ask_person: When did you swim in the lake?
+      ask_open: What about the swimming in the lake?
+      about: She swam in the lake
+      as: I swam in the lake
+
+- name: Walter Nyberg
+  set: test
+  subj: He
+  kin: Dad
+  items:
+    - third: Walter turned down a promotion in 1983 because it meant moving the family south.
+      first: I turned down a promotion in 1983 because it meant moving the family south.
+      ask_guide: Why did he turn down the promotion?
+      ask_person: Why did you turn down the promotion?
+      ask_open: What happened with the promotion?
+      about: He turned it down because
+      as: I turned it down because
+    - third: Walter built the summer cabin himself over six years, one wall each summer.
+      first: I built the summer cabin myself over six years, one wall each summer.
+      ask_guide: How did he build the cabin?
+      ask_person: How did you build the cabin?
+      ask_open: How was the cabin built?
+      about: He built the cabin
+      as: I built the cabin
+    - third: Walter distrusted banks after his father lost the shop in a bad loan.
+      first: I distrusted banks after my father lost the shop in a bad loan.
+      ask_guide: Why did he distrust banks?
+      ask_person: Why did you distrust banks?
+      ask_open: Where did the distrust of banks come from?
+      about: He distrusted banks because
+      as: I distrusted banks because
+    - third: Walter wrote a letter to each of his children on their eighteenth birthday.
+      first: I wrote a letter to each of my children on their eighteenth birthday.
+      ask_guide: What did he write to his children?
+      ask_person: What did you write to your children?
+      ask_open: What about the birthday letters?
+      about: He wrote to each
+      as: I wrote to each
+
+- name: Hanna Virtanen
+  set: test
+  subj: She
+  kin: Grandma
+  items:
+    - third: Hanna left the choir after forty years when she could no longer read the notes.
+      first: I left the choir after forty years when I could no longer read the notes.
+      ask_guide: Why did she leave the choir?
+      ask_person: Why did you leave the choir?
+      ask_open: What happened with the choir?
+      about: She left the choir because
+      as: I left the choir because
+    - third: Hanna hid her savings in a flour tin and told only her eldest daughter.
+      first: I hid my savings in a flour tin and told only my eldest daughter.
+      ask_guide: Where did she keep her savings?
+      ask_person: Where did you keep your savings?
+      ask_open: Where were the savings kept?
+      about: She kept her savings
+      as: I kept my savings
+    - third: Hanna was happiest in the autumn of 1962, when she picked lingonberries with her sisters.
+      first: I was happiest in the autumn of 1962, when I picked lingonberries with my sisters.
+      ask_guide: When was she happiest?
+      ask_person: When were you happiest?
+      ask_open: Which time was the happiest?
+      about: She was happiest
+      as: I was happiest
+    - third: Hanna refused to sell the forest even when the price doubled.
+      first: I refused to sell the forest even when the price doubled.
+      ask_guide: Why did she not sell the forest?
+      ask_person: Why did you not sell the forest?
+      ask_open: What about the offer for the forest?
+      about: She refused to sell because
+      as: I refused to sell because
+
+- name: Bruno Keller
+  set: test
+  subj: He
+  kin: Grandpa
+  items:
+    - third: Bruno closed his bakery in 2001 after the supermarket opened across the square.
+      first: I closed my bakery in 2001 after the supermarket opened across the square.
+      ask_guide: Why did he close the bakery?
+      ask_person: Why did you close the bakery?
+      ask_open: What happened to the bakery?
+      about: He closed the bakery because
+      as: I closed the bakery because
+    - third: Bruno learned English at sixty from the radio so that he could talk to his grandson.
+      first: I learned English at sixty from the radio so that I could talk to my grandson.
+      ask_guide: Why did he learn English?
+      ask_person: Why did you learn English?
+      ask_open: How did the English lessons come about?
+      about: He learned English so that
+      as: I learned English so that
+    - third: Bruno never spoke about his two years of military service.
+      first: I never spoke about my two years of military service.
+      ask_guide: What did he say about his military service?
+      ask_person: What do you say about your military service?
+      ask_open: What about the years of military service?
+      about: He never spoke about
+      as: I never spoke about
+    - third: Bruno walked the same path along the river every evening with his dog.
+      first: I walked the same path along the river every evening with my dog.
+      ask_guide: Where did he walk in the evenings?
+      ask_person: Where did you walk in the evenings?
+      ask_open: What about the evening walks?
+      about: He walked along
+      as: I walked along
