@@ -213,3 +213,35 @@ something: it is well above the forecast of another conversation.
   against `last + window` (expected no gain).
 - **Also reported, whatever they show:** Recall@5, nDCG@10, MiniLM on FiQA and Govt.
 - **Expected.** Not supported: a difference between -1 and +2 points with an interval that includes zero.
+
+## 11. Outcome of step 2b (30 December 2026)
+
+309 turns (BM25) and 154 turns (MiniLM). Recall@10, differences in points with 95% intervals.
+
+| Arm | BM25 | To `last + window` | To `last` | MiniLM | To `last + window` | To `last` |
+|---|---|---|---|---|---|---|
+| `last` | 0.413 | -9.9 (-13.9 to -5.9) | | 0.342 | -4.4 (-9.3 to 0.3) | |
+| `last + window` (rival) | 0.512 | | +9.9 (5.9 to 13.9) | 0.386 | | +4.4 (-0.3 to 9.3) |
+| `last + window + forecast` (main) | 0.480 | **-3.2 (-5.0 to -1.5)** | +6.7 (2.6 to 10.7) | 0.381 | -0.5 (-3.1 to 1.9) | +3.9 (-1.0 to 8.9) |
+| `last + forecast` | 0.428 | -8.4 (-11.3 to -5.4) | +1.5 (-2.1 to 5.2) | 0.345 | -4.2 (-7.7 to -0.9) | +0.2 (-4.1 to 4.8) |
+| `last + stale-window` | 0.470 | -4.1 (-6.4 to -2.1) | +5.7 (1.7 to 9.8) | 0.346 | -4.1 (-7.8 to -0.6) | +0.3 (-4.0 to 4.8) |
+| `last + window + other` | 0.445 | -6.7 (-8.8 to -4.8) | +3.1 (-0.6 to 6.9) | 0.339 | -4.7 (-7.4 to -2.5) | -0.3 (-4.8 to 4.3) |
+
+- **Main test: not supported, and worse than expected.** With ten passages in the prompt, giving a third of the
+  places to the prediction loses 3.2 points. With five passages the difference is +0.4 (-1.6 to 2.5). The gain of the pilot was
+  noise.
+- **Second test: step 1 repeats.** The stale result helps the last question alone with BM25, and not with MiniLM. It is
+  now clearly worse than its fresh twin with both retrievers.
+- **What does help is cheap.** A second fresh lookup that holds the exchange before the question gains 9.9 points with BM25
+  here and 3.6 in step 1 (MiniLM: +4.4 and +3.2, both intervals reach zero). This comparison was not a
+  declared test. MTRAG-UN has many questions that cannot be understood alone, which favours it.
+
+**Decision, by the rule in section 10.** No comparison in Kodama on the strength of this design.
+
+**What this does not show.** Only retrieval was scored, not answers. The prediction came from one small model with one
+prompt. The slow step searched the same index with the same retriever; one that reads
+more deeply was represented only by the looking-back oracle of step 1. And these are question
+sessions over documents, not talk about a person's memories.
+
+Note on the run: the model server ran out of memory after 41 turns and was restarted with a smaller
+prompt cache; the run went on from the 42nd turn. No turn was dropped or repeated.
