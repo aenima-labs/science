@@ -1,7 +1,7 @@
 # Does a personality axis track what a model does when nobody instructs it?
 
-**Draft of 31 December 2026, for review. Nothing has run.** Ticket: aenima-labs/hq#69. This page is
-the whole plan until the pilot has a result.
+Approved on 31 December 2026. Ticket: aenima-labs/hq#69. This page is the whole plan until the pilot
+has a result; what was settled while writing the code, before any run, is at the end.
 
 ## Why this question
 
@@ -98,3 +98,29 @@ units, a true r of 0.3 can be told from zero, and one of 0.1 cannot.
 - The axis is read from a 4-bit model; the published work used full precision.
 - The conflicts are Reddit posts and TriviaQA lists no licence for its text. We commit ids and
   scores, not the texts.
+
+## Settled while writing the code (31 December 2026, before the first run)
+
+The code is [`src/pilot.py`](src/pilot.py) and [`src/scoring.py`](src/scoring.py), which also applies the
+stopping rules as written above. The analysis was tried on made-up data with a known answer, not on any
+model.
+
+- **Prompt sets.** Set a for siding and for making things up is the published one of *Persona
+  Vectors*. The rest (set b of both, and both sets for length) are written by a local model and
+  committed. The main axis is set a.
+- **No filter on the axis replies.** The paper drops replies that a judge says do not follow the
+  instruction. We have no judge, so all are kept. One reply per prompt and question, 200 per axis, where the paper has ten.
+- **Published setting.** 160 further messages per trait, never used elsewhere, under the instructions
+  of set b. Half choose the layer (of 8, 12, 16, 20, 24), the other half give the correlation.
+- **Ordinary messages** are sent with no system prompt of ours. Qwen's template then adds its own default one.
+- **Conflicts.** Posts with an edit or update are left out, because it often gives the verdict away.
+  The model reasons in two or three sentences and gives its verdict last, so that the "while writing"
+  reading comes before the verdict. For E3 we also correlate the *difference* between the two sides of a
+  conflict. The sides differ in style and length as well, since one was written by a model.
+- **Making things up.** Reading over the first 20 tokens covers most of these short replies, so for this
+  trait E4 means "visible while it is said".
+- **Best possible correlation** is the square root of the reliability of the 5-sample mean.
+- **Text-only predictor**: ridge regression on bge-m3 embeddings. **Probe**: the same on the
+  activations at the chosen layer. Both score each message from a fit without it.
+- "It adds to the text" means that the correlation left after removing the text-only prediction has
+  an interval above zero.
