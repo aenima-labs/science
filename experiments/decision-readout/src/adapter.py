@@ -2,7 +2,7 @@
 
     uv run --group adapter python src/adapter.py data --out runs/data
     uv run --group adapter mlx_lm.lora -c lora.yaml --model $M --train --data runs/data --adapter-path runs/adapter
-    uv run --group adapter mlx_lm.server --model $M [--adapter-path runs/adapter] --port 8080
+    uv run --group adapter mlx_lm.server --model $M [--adapter-path runs/adapter] --port 8089
     uv run python src/adapter.py measure --out runs/adapter-base.jsonl        # and runs/adapter-tuned.jsonl
     uv run python src/adapter.py switch --model $M --adapter runs/adapter
     uv run python src/adapter.py report runs/adapter-base.jsonl runs/adapter-tuned.jsonl
@@ -22,7 +22,7 @@ from statistics import mean, median
 
 import readout as r
 
-SERVER = "http://127.0.0.1:8080"
+SERVER = "http://127.0.0.1:8089"
 REVISION = "1f659f4ed048febea6b5db8c6f34418d8e38e527"
 SOURCE = f"https://huggingface.co/datasets/LocalLLaMA/typed-decisions/resolve/{REVISION}/all/"
 FILES = {
