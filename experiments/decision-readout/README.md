@@ -101,3 +101,55 @@ Nimble was reached through another endpoint, so these are not a speed comparison
 Reading an unchanged local model works for decisions, with orders averaged and a temperature fitted on examples of the
 task. A self-report questionnaire is not a usable measure of these models' personality; a next attempt should score
 what the model does in situations, not what it says about itself.
+
+## Second round: speed, and an adapter
+
+Asked for in review on 31 December 2026: the first round recorded call times but compared them with nothing, and did not
+say whether the readout can be given a fine-tuned adapter. Plan written before the runs.
+
+### Speed (`src/speed.py`)
+
+The same 231 items, five ways. Every timed call starts with a text the server has not seen, so no arm gains from
+another's cached prompt; the ways of asking the ordinary model come in random order per item.
+
+| Way | What happens |
+|---|---|
+| letter | One token's probabilities from `gemma4:e4b`: the readout |
+| letter, all orders | The same for every rotation of the options; the calls after the first reuse the text |
+| written | A normal call: `gemma4:e4b` writes a short JSON answer |
+| written, thinking | The same, and the model may think first (up to 4,096 tokens) |
+| trained | `nimble` through `/v1/systemone` |
+
+Then 1, 5 and 20 yes/no questions about each of 20 texts: the readout one question after another, a normal call that
+writes all answers at once, and one request to Nimble.
+
+*Marks.* The readout is a fast path if its median time is at most half that of the written answer for one question, and
+at most a fifth for twenty. We also report what the written and the thinking answers gain in accuracy.
+
+### An adapter (`src/adapter.py`)
+
+A small adapter (LoRA, rank 16) on the 4-bit Qwen2.5 7B of the [fine-tuning trial](../local-finetuning/), trained on 800
+questions from [typed-decisions](https://huggingface.co/datasets/LocalLLaMA/typed-decisions) (Apache-2.0) with shuffled
+options. The target letter is drawn from the dataset's probabilities, so that the model learns those and not only the
+winner. `mlx_lm.server` serves the base with the adapter beside it, and we read the same letter probabilities.
+
+Tested on 500 unseen questions of the trained kind and on the 231 JevBench items, which are of other kinds. The labels of
+typed-decisions come from a small teacher model, so a gain there means "learned this labelling", not "more correct".
+
+*Marks.* The adapter works if accuracy on the trained kind rises with the 95% interval above zero. It is safe to leave
+on for other questions if accuracy on JevBench drops by less than 3 points. We also time turning the adapter on and off
+within one server.
+
+```bash
+uv run python src/speed.py one --model gemma4:e4b --out runs/speed-gemma4-e4b.jsonl
+uv run python src/speed.py one --model nimble --trained --out runs/speed-nimble.jsonl
+uv run python src/speed.py many --model gemma4:e4b --out runs/many-gemma4-e4b.jsonl
+uv run python src/speed.py many --model nimble --trained --out runs/many-nimble.jsonl
+uv run python src/speed.py report runs/speed-*.jsonl runs/many-*.jsonl
+```
+
+The adapter's commands are at the top of `src/adapter.py`.
+
+### Results of the second round
+
+Not run yet.

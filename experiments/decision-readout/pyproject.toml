@@ -7,6 +7,11 @@ dependencies = []
 
 [dependency-groups]
 dev = ["pytest>=8"]
+# Training and serving the adapter, on Apple silicon.
+adapter = [
+    "pyarrow>=18",
+    "mlx-lm[train]>=0.32.2; sys_platform == 'darwin'",
+]
 
 [tool.uv]
 package = false
