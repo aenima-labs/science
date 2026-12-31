@@ -1,0 +1,49 @@
+Loading configuration file lora.yaml
+Loading pretrained model
+Loading datasets
+Warning: Validation set not found or empty. Training will proceed without validation.
+Training
+╭─ mlx_lm.lora ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           mlx-community/Qwen2.5-7B-Instruct-4bit                                                            │
+│    type            lora · -1 layers · rank 16                                                                        │
+│    dataset         runs/data                                                                                         │
+│    optimizer       adam · lr 1.0e-04                                                                                 │
+│    batch · iters   2 · 200                                                                                           │
+│    max seq         1,024                                                                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.530% (40.370M/7615.617M)
+  iter   train_loss     tok/s     tokens
+    20    0.799 ▼       59      3.2k
+    40    0.637 ▼       56      6.5k
+    60    0.563 ▼       58      9.8k
+    80    0.342 ▼       56     12.9k
+   100    0.381 ▲       57     16.1k
+   120    0.194 ▼       56     19.4k
+   140    0.157 ▼       58     22.6k
+   160    0.145 ▼       63     26.1k
+   180    0.134 ▼       61     29.5k
+   200    0.056 ▼       63     32.7k
+  save  0000200_adapters.safetensors
+train ██████████████████████████████ 100% ·   200/200
+      560.19 real        11.05 user        15.81 sys
+          4834541568  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              304480  page reclaims
+                 325  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   1  messages sent
+                   1  messages received
+                   1  signals received
+                4518  voluntary context switches
+              305582  involuntary context switches
+           130122434  instructions retired
+            50594593  cycles elapsed
+            10502696  peak memory footprint
+
+real	9m20,200s
+user	0m11,054s
+sys	0m15,815s
