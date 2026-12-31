@@ -9,6 +9,7 @@ results and paper, so that anyone can check and rerun them.
 | [Search ablation](experiments/search-ablation/) | Which parts of a memory search earn their place, for Kodama and similar tools? | Engineering evaluation; revised 30 December to run on LoCoMo and LongMemEval-S first, nothing has run ([design](experiments/search-ablation/design/search-ablation.md)) |
 | [Persona steering](experiments/persona-steering/) | Can persona vectors and adapters keep Kodama itself while it portrays a donor whose personality changes across a life? | Design approved; phase 1 runs locally ([design](experiments/persona-steering/DESIGN.md)) |
 | [Decision readout](experiments/decision-readout/) | Can an unchanged local model give usable decision probabilities? | Engineering trial, no paper; run on 30 December 2026: usable for decisions with Gemma 4 E4B, not for a personality questionnaire |
+| [Local fine-tuning](experiments/local-finetuning/) | Can we fine-tune local models, quantized ones included? | Feasibility note with one small trial |
 
 [Datasets that recent LLM and agent research is built on](surveys/datasets/): a survey of 66 datasets, for choosing
 the next question.

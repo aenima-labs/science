@@ -12,7 +12,7 @@
 
 from invoke import Collection, task
 
-from . import data, e1, e2, gcp, paper
+from . import data, e1, e2, gcp, paper, public
 
 
 @task(pre=[e1.analyze, e2.analyze, e2.analyze_product, e2.analyze_slow, paper.figures, paper.numbers, paper.build])
@@ -36,3 +36,4 @@ ns.add_collection(Collection.from_module(e1), name="e1")
 ns.add_collection(Collection.from_module(e2), name="e2")
 ns.add_collection(Collection.from_module(paper), name="paper")
 ns.add_collection(Collection.from_module(gcp), name="gcp")
+ns.add_collection(Collection.from_module(public), name="public")

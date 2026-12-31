@@ -1,0 +1,31 @@
+Loading configuration file lora.yaml
+Loading pretrained model
+Loading datasets
+Warning: Validation set not found or empty. Training will proceed without validation.
+Training
+╭─ mlx_lm.lora ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           mlx-community/Qwen2.5-7B-Instruct-4bit                                                            │
+│    type            lora · -1 layers · rank 16                                                                        │
+│    dataset         runs/data                                                                                         │
+│    optimizer       adam · lr 1.0e-04                                                                                 │
+│    batch · iters   2 · 200                                                                                           │
+│    max seq         1,024                                                                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.530% (40.370M/7615.617M)
+  iter   train_loss     tok/s     tokens
+    20    0.786 ▼       52      3.2k
+    40    0.755 ▼       58      6.4k
+    60    0.477 ▼       57      9.5k
+    80    0.516 ▲       65     13.0k
+   100    0.298 ▼       60     16.3k
+   120    0.220 ▼       57     19.7k
+   140    0.119 ▼       59     23.2k
+   160    0.111 ▼       58     26.4k
+   180    0.095 ▼       54     29.4k
+   200    0.057 ▼       61     32.6k
+  save  0000200_adapters.safetensors
+train ██████████████████████████████ 100% ·   200/200
+
+real	9m25,524s
+user	0m11,167s
+sys	0m16,374s

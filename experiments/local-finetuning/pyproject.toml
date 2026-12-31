@@ -1,0 +1,19 @@
+[project]
+name = "local-finetuning"
+version = "0.1.0"
+description = "A trial: fine-tuning a model that is already quantized, on a laptop"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "pyyaml>=6.0",
+    "mlx-lm[train]>=0.32.2",
+    "mlx[cpu]>=0.33.0; sys_platform == 'linux'",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
