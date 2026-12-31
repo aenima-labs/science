@@ -9,6 +9,7 @@ results and paper, so that anyone can check and rerun them.
 | [Search ablation](experiments/search-ablation/) | Which parts of a memory search earn their place, for Kodama and similar tools? | Engineering evaluation; revised 30 December to run on LoCoMo and LongMemEval-S first, nothing has run ([design](experiments/search-ablation/design/search-ablation.md)) |
 | [Persona steering](experiments/persona-steering/) | Can persona vectors and adapters keep Kodama itself while it portrays a donor whose personality changes across a life? | Design approved; phase 1 runs locally ([design](experiments/persona-steering/DESIGN.md)) |
 | [Local fine-tuning](experiments/local-finetuning/) | Can we fine-tune local models, quantized ones included? | Feasibility note with one small trial |
+| [Personality axis](experiments/personality-axis/) | Does a personality axis track what a model does when nobody instructs it? | Plan for review; nothing has run ([question](experiments/personality-axis/QUESTION.md)) |
 
 [Datasets that recent LLM and agent research is built on](surveys/datasets/): a survey of 66 datasets, for choosing
 the next question.

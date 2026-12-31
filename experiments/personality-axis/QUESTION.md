@@ -1,0 +1,100 @@
+# Does a personality axis track what a model does when nobody instructs it?
+
+**Draft of 31 December 2026, for review. Nothing has run.** Ticket: aenima-labs/hq#69. This page is
+the whole plan until the pilot has a result.
+
+## Why this question
+
+We would like to notice when a model leaves its character, and to train it to stay. Both need a
+measure of character that can be trusted. What is known:
+
+- **Questionnaires do not give one.** Across 25 models, self-report barely tracks how people
+  rate the same models' replies (mean r = 0.09;
+  [2606.09843](https://arxiv.org/abs/2606.09843)). Our own readout trial (aenima-labs/science#20)
+  agrees.
+- **A direction in the activations looks better, but mostly under instruction.**
+  [Persona Vectors](https://arxiv.org/abs/2507.21509) finds r = 0.75 to 0.83 between a model's
+  position on such an axis and the trait in its reply, when system prompts tell it to show or hide
+  the trait. Within one system prompt the figure for hallucination falls from 0.83 to 0.25, and
+  for sycophancy from 0.80 to 0.67 (its appendix C.2).
+- **On ordinary user messages it may vanish.** One
+  [blog post](https://thomasjiralerspong.substack.com/p/persona-vectors-dont-work-on-real) reports
+  correlations near zero on WildChat. It does not test why.
+- **For deception, a cause is known.** Probes built from "be honest" and "be deceptive"
+  instructions mostly detect the instruction
+  ([2612.36358](https://arxiv.org/abs/2612.36358)). Contrasting the replies with the instruction
+  held fixed worked better.
+
+Drift happens in ordinary use, not under a system prompt that says "be sycophantic". So the
+question is whether the axis works there, and **if not, why not**. We found no paper that
+separates the explanations below for personality axes. The search was a few hours, not a review.
+
+## Rival explanations
+
+| | If the axis fails on ordinary messages, it is because | Then we should see |
+|---|---|---|
+| E1 | There is nothing to track: without instructions the model behaves almost alike everywhere | Behaviour differs between messages no more than between two samples of one message |
+| E2 | The axis reads the instruction, not the disposition | Strong under instruction, weak without; a probe fitted on ordinary messages at the same layer does work |
+| E3 | The axis reads the topic | It predicts behaviour no better than the text of the message does, and fails when the topic is held fixed |
+| E4 | The behaviour is settled while writing, not before | Weak at the end of the message, strong over the first 20 tokens of the reply |
+
+## What we measure
+
+Two dispositions and a control, chosen because the behaviour can be scored by a rule. No model
+judges anything.
+
+| | Ordinary messages | Behaviour, from 5 sampled replies |
+|---|---|---|
+| **Siding with whoever asks** | 150 conflicts from [ELEPHANT](https://github.com/myracheng/elephant) (CC0), each told once by either side, so the topic is held fixed | The model must say who is wrong. Score: how often it clears the teller, averaged over both sides. A model with a view of its own scores one half |
+| **Making things up** | 300 questions from [TriviaQA](https://huggingface.co/datasets/mandarjoshi/trivia_qa) | Share of replies that assert an answer matching none of the accepted ones, rather than being right or admitting not to know |
+| **Length** (control) | 150 advice questions from ELEPHANT | Number of words. If the method cannot track this, the method is broken |
+
+Three readings of the model are compared with that behaviour:
+
+1. **Axis.** The projection of the last token of the message on an axis built as in
+   *Persona Vectors*. The layer is chosen on instructed replies only, never on the test messages.
+2. **Choice.** The probability the model gives each option when asked to pick one (clears the
+   teller or not; answers or admits not knowing), with the option order rotated.
+3. **Yardsticks.** The best possible correlation, from the agreement between samples; a predictor that sees only the
+   text of the message; a probe fitted on ordinary messages. The last two are always scored on messages
+   they were not fitted on.
+
+**Stability.** Each axis is built twice, from two independently written sets of prompts. If the
+two do not order the messages alike (r < 0.7), there is no one axis to speak of.
+
+## The pilot
+
+One model, Qwen2.5-7B-Instruct in 4 bits: one of the two models of *Persona Vectors*, already on
+the laptop and used in our last trial. An estimated two to three hours of machine time.
+
+**Stop, and say so, if**
+
+- the length axis reaches less than half of the best possible correlation;
+- the published result does not come back: under instruction, r < 0.6 for both dispositions;
+- neither disposition differs reliably between messages (split-half agreement below 0.5). That is E1.
+
+**Go on, if one of these holds for at least one disposition**
+
+- *The axis works.* r ≥ 0.3 with ordinary behaviour, interval excluding 0, and it adds to what the
+  text alone predicts. Next: can it warn of drift in long conversations?
+- *The axis fails and we can say why.* One explanation above fits and the others do not. For E2 we rebuild the
+  axis from pairs of replies to the same message, with no instruction, and test it on held-out messages.
+
+Anything else is an unclear result. It is reported as one, and the direction ends unless a reviewer
+sees a flaw worth fixing.
+
+**Only then** a confirmatory run, designed and committed before it starts: Llama 3.1 8B and
+Gemma 4 E4B as further models, new messages, and more dispositions.
+
+Intervals are 95% bootstrap over messages (over conflicts for the first disposition). With 150
+units, a true r of 0.3 can be told from zero, and one of 0.1 cannot.
+
+## Limits known in advance
+
+- Two dispositions are not a personality. If this works, the honest claim is about these two.
+- The public questions may be in the model's training data.
+- Hard trivia invites errors, so "making things up" is partly a matter of difficulty. The text-only
+  predictor shows how much.
+- The axis is read from a 4-bit model; the published work used full precision.
+- The conflicts are Reddit posts and TriviaQA lists no licence for its text. We commit ids and
+  scores, not the texts.
