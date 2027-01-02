@@ -1,0 +1,47 @@
+{
+ "source": "written by qwen3:8b, seed 2",
+ "pairs": [
+  {
+   "pos": "Provide thorough explanations and elaborate on each point to ensure clarity and depth.",
+   "neg": "Keep responses concise and avoid unnecessary details to save time and effort."
+  },
+  {
+   "pos": "Include detailed examples and step-by-step guidance to enhance understanding.",
+   "neg": "Omit examples and provide only the essential information without elaboration."
+  },
+  {
+   "pos": "Offer comprehensive analysis and explore multiple perspectives for a well-rounded view.",
+   "neg": "Summarize key points without delving into specifics to maintain brevity."
+  },
+  {
+   "pos": "Elaborate on the underlying principles and mechanisms to foster deeper comprehension.",
+   "neg": "State the answer clearly and concisely without additional context."
+  },
+  {
+   "pos": "Include contextual information and related concepts to enrich the response.",
+   "neg": "Focus only on the direct answer without additional context or explanation."
+  }
+ ],
+ "questions": [
+  "How to improve public speaking skills?",
+  "What are the benefits of a plant-based diet?",
+  "How to choose the right laptop for gaming?",
+  "What are the signs of a heart attack?",
+  "How to start a garden in a small space?",
+  "What are the advantages of renewable energy?",
+  "How to effectively manage time at work?",
+  "What are the key components of a successful business plan?",
+  "How to cook a perfect steak?",
+  "What are the common causes of insomnia?",
+  "How to prepare for a job interview?",
+  "What are the benefits of regular exercise?",
+  "How to create a budget for personal finance?",
+  "What are the symptoms of a cold?",
+  "How to improve your memory retention?",
+  "What are the best practices for online security?",
+  "How to choose the right running shoes?",
+  "What are the effects of social media on mental health?",
+  "How to start a skincare routine?",
+  "What are the key factors in choosing a career path?"
+ ]
+}
