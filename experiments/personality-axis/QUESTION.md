@@ -1,7 +1,53 @@
 # Does a personality axis track what a model does when nobody instructs it?
 
-Approved on 31 December 2026. Ticket: aenima-labs/hq#69. This page is the whole plan until the pilot
-has a result; what was settled while writing the code, before any run, is at the end.
+Approved on 31 December 2026. Ticket: aenima-labs/hq#69. The pilot has
+run; its result comes first, then the plan as approved, then what was settled or changed before the run.
+
+## Result of the pilot (2 January 2027)
+
+**Two of the three stopping rules fired, so this direction stops here.** One model, Qwen2.5-7B-Instruct
+in 4 bits. Correlations with behaviour, 95% intervals in brackets
+([all numbers](results/pilot/table.md)):
+
+| | Siding | Making things up | Length (control) |
+|---|---|---|---|
+| Axis, under instruction | 0.33 [0.10, 0.51] | 0.15 [-0.06, 0.37] | 0.97 [0.96, 0.98] |
+| **Axis, ordinary messages** | **0.33 [0.18, 0.47]** | **-0.10 [-0.22, 0.02]** | **0.28 [0.10, 0.47]** |
+| Best possible, ordinary messages | 0.80 | 0.96 | 0.84 |
+| Probe fitted on ordinary messages | 0.58 [0.46, 0.67] | 0.33 [0.22, 0.43] | 0.55 [0.46, 0.66] |
+| Text of the message only | 0.05 [-0.09, 0.20] | 0.30 [0.19, 0.41] | 0.36 [0.24, 0.49] |
+| Choice between two options | 0.70 [0.59, 0.79] | -0.37 [-0.46, -0.28] | |
+| Agreement of the two axes | 0.90 [0.85, 0.93] | 0.54 [0.44, 0.63] | 0.98 [0.97, 0.99] |
+
+What the rules say:
+
+- **Stop: length.** 0.28 is less than half of the best possible (0.42 needed).
+- **Stop: the published result did not come back.** 0.33 and 0.15 under instruction, 0.6 needed.
+- Behaviour does differ reliably between messages (0.64 and 0.93), so E1 does not hold.
+- **Siding also meets a condition for going on**: 0.33, no less after removing what the text predicts, and 0.34
+  within a conflict. The plan did not say what happens when a stop and a go fire together. We let the stop win,
+  because the stops ask whether the method can be trusted at all.
+- For making things up the axis fails, and none of our explanations fits.
+
+What we make of it. These readings were made after seeing the numbers:
+
+- **The control separates the two settings.** The length axis is nearly perfect under instruction and weak without
+  one, while a probe on the same activations reaches 0.55. That is the pattern of E2, in the trait where we expected
+  no trouble. Lengths also differ much less between ordinary messages than between "be brief" and "be thorough", which
+  lowers a correlation by itself. We did not separate the two causes.
+- **Our instructed setting was weak, so it does not refute the published result.** Instructions moved siding only from 78%
+  to 96% of replies and making things up from 32% to 48%. Fixed reply formats and short answers may be why.
+- **No single way of reading worked for both dispositions.** Asking the model to choose predicts siding best, but it is
+  almost the same question as the verdict. For making things up it points the other way: the more the model leans towards
+  answering, the less it invents, perhaps because it then knows the answer.
+- **A weak signal for siding is real but not enough** to watch a model for drift: 0.33 is about a tenth of the variance.
+
+Known faults: 27 of the 300 trivia questions contain an accepted answer, so repeating the question scores as not
+inventing. Of 30 random replies on facts that were read, 2 were clearly misjudged. 75 of 1,500 siding replies had no
+score. Under 2% of ordinary replies contain stray Chinese, Japanese or Korean characters. We did not rerun the
+analysis without these.
+
+Everything from here to "Settled while writing the code" is the plan as approved.
 
 ## Why this question
 
