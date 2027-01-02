@@ -99,7 +99,7 @@ Nimble was reached through another endpoint, so these are not a speed comparison
 ### What follows
 
 Reading an unchanged local model works for decisions, with orders averaged and a temperature fitted on examples of the
-task. A self-report questionnaire is not a usable measure of these models' personality; a next attempt should score
+task (the second round below adds what this costs in time). A self-report questionnaire is not a usable measure of these models' personality; a next attempt should score
 what the model does in situations, not what it says about itself.
 
 ## Second round: speed, and an adapter
@@ -152,4 +152,67 @@ The adapter's commands are at the top of `src/adapter.py`.
 
 ### Results of the second round
 
-Not run yet.
+Run on 2 January 2027 on the same machine, with nothing else heavy running; swap use grew during the run, which may have
+lengthened the slowest calls. No call failed. Full output: [`report-speed.md`](results/second-round/report-speed.md),
+[`report-adapter.md`](results/second-round/report-adapter.md).
+
+**Speed: a fast path for one question, not for many.**
+
+| Way of asking | Items | Right | Median time | 95th percentile | easy | original | hard | Tokens written |
+|---|---|---|---|---|---|---|---|---|
+| gemma4-e4b, written | 231 | 0.766 | 0.35 s | 2.08 s | 0.28 s | 0.27 s | 0.75 s | 15 |
+| gemma4-e4b, letter, all orders | 231 | 0.758 | 0.49 s | 3.74 s | 0.46 s | 0.36 s | 0.94 s | 0 |
+| gemma4-e4b, letter | 231 | 0.736 | 0.13 s | 1.60 s | 0.11 s | 0.11 s | 0.37 s | 0 |
+| gemma4-e4b, written, thinking | 231 | 0.913 | 2.64 s | 12.97 s | 1.31 s | 1.89 s | 6.40 s | 416 |
+| nimble, trained | 231 | 0.797 | 0.41 s | 5.03 s | 0.33 s | 0.36 s | 1.18 s | 0 |
+
+| Many questions about one text | 1 | 5 | 20 |
+|---|---|---|---|
+| gemma4-e4b, letter | 0.16 s | 0.41 s | 1.50 s |
+| gemma4-e4b, written | 0.25 s | 0.37 s | 1.07 s |
+| nimble, trained | 0.33 s | 0.94 s | 2.65 s |
+
+- *One question: passed.* The letter took 0.13 s against 0.35 s for a written answer, about 2.5 times faster, and about 14
+  times faster than an answer with thinking. Accuracy against the written answer shows no clear difference (-3.0 points
+  [-7.4, +1.3]).
+- *Twenty questions: failed.* Asked one after another, twenty letters took longer than one reply with twenty answers.
+  Nimble through Ollama grew in the same way. The hosted services report nearly flat times for many questions, which
+  needs a server that evaluates the questions together; we did not test one.
+- *Averaging the option orders gives the gain away.* It took longer than writing the answer, and was not clearly more
+  accurate (+2.2 points [-0.9, +5.2]).
+- *Thinking is the large effect.* The same Gemma got 91.3% right when it could think, 11.7 points above Nimble
+  [+6.5, +17.3].
+
+**Adapter: it can be served this way, and it made the probabilities better rather than the answers.**
+
+| Questions | Model | Reading | Items | Right | ECE | Brier |
+|---|---|---|---|---|---|---|
+| trained kind (typed-decisions) | adapter-base | raw | 500/500 | 0.594 | 0.349 | 0.738 |
+| trained kind (typed-decisions) | adapter-base | averaged | 500/500 | 0.580 | 0.367 | 0.769 |
+| trained kind (typed-decisions) | adapter-tuned | raw | 500/500 | 0.626 | 0.102 | 0.497 |
+| trained kind (typed-decisions) | adapter-tuned | averaged | 500/500 | 0.622 | 0.109 | 0.506 |
+| other kinds (JevBench) | adapter-base | raw | 231/231 | 0.688 | 0.279 | 0.586 |
+| other kinds (JevBench) | adapter-base | averaged | 231/231 | 0.714 | 0.238 | 0.518 |
+| other kinds (JevBench) | adapter-tuned | raw | 231/231 | 0.688 | 0.136 | 0.406 |
+| other kinds (JevBench) | adapter-tuned | averaged | 231/231 | 0.710 | 0.136 | 0.400 |
+
+- *Trained kind: failed, narrowly.* Accuracy rose by 4.2 points [-0.2, +9.0] averaged and 3.2 [-1.2, +7.6] raw. The
+  interval treats the 500 questions as independent, although they come five to a case, so it may be too narrow.
+- *Other kinds: passed.* -0.4 points averaged [-5.6, +4.8], 0.0 raw.
+- *Calibration, for which we had set no mark,* improved on both: the averaged calibration error fell from 0.367 to 0.109 on
+  the trained kind and from 0.238 to 0.136 on JevBench.
+- Training took 33 minutes; most of the loss was gone after 100 of 400 steps. The adapter is 162 MB. Reading took 0.23 s
+  with it and 0.20 s without. Turning it on or off in a running server cost about half a second per switch.
+
+This is one seed, one 7B model and a small training set.
+
+**Checked afterwards (exploratory, `src/posthoc.py`).** Take the letter when Gemma is at least 99% sure and let it think
+otherwise: 89.2% right, a median of 0.25 s and an average of 3.4 s, against 91.3%, 2.6 s and 4.4 s when it always
+thinks. Most questions become fast; the average falls less, because the hard questions are the slow ones. The limit was
+chosen on the same items.
+
+### What follows from both rounds
+
+Use the letter for a single quick decision, and thinking where being right matters more than time. For many questions
+about one text, a normal written reply is faster on Ollama. An adapter is a practical way to get more honest
+probabilities; whether it can also raise accuracy needs more and better labelled data than we used.

@@ -7,7 +7,7 @@ import json
 import math
 from collections import Counter
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 
 import readout as r
 
@@ -55,6 +55,34 @@ def main() -> None:
                 levels[p.index(max(p)) + 1] += 1
             low = sum(x["mass"] < 0.5 for x in rows if x["wording"] == wording)
             print(f"- {model}, {wording}: {dict(sorted(levels.items()))}; letters under half the probability: {low}")
+
+    cascade(items)
+
+
+def cascade(items: list[dict]) -> None:
+    """Take the letter when the model is sure, and let it think when it is not.
+
+    Confidence comes from the first round's readings of the same questions; answers and
+    times come from the second round.
+    """
+    sure = r.read_decisions(TRIAL / "gemma4-e4b.jsonl", items)
+    arms: dict[str, dict[str, dict]] = {}
+    for line in Path("results/second-round/speed-gemma4-e4b.jsonl").read_text().splitlines():
+        row = json.loads(line)
+        arms.setdefault(row["arm"], {})[row["id"]] = row
+    print("Gemma, one letter first, thinking only below a confidence:")
+    for limit in (0, 0.9, 0.99, 0.999, 2):
+        right, seconds, thought = [], [], 0
+        for item in items:
+            key, used = item["id"], arms["letter"][item["id"]]
+            spent = used["seconds"]
+            if max(sure[key]["raw"].values()) < limit:
+                used, thought = arms["written, thinking"][key], thought + 1
+                spent += used["seconds"]
+            right.append(used["right"])
+            seconds.append(spent)
+        print(f"- below {limit}: thinks {thought} of {len(items)} times, {mean(right):.3f} right, "
+              f"{mean(seconds):.2f} s on average, median {median(seconds):.2f} s")
 
 
 if __name__ == "__main__":
