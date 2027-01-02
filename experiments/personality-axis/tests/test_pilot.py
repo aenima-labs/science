@@ -35,7 +35,7 @@ def world(path, siding_axis_reads):
                     np.save(path / f"states-{which}" / f"{key}.npy", np.tile(state, (1 + samples, layers, 1)))
                     handle.write(json.dumps({"id": key, "trait": trait, "group": str(i // 2 if paired else i),
                                              "side": ("original", "flipped")[i % 2] if paired else None,
-                                             "scores": scores, "choice": level, "replies": []}) + "\n")
+                                             "scores": scores, "choice": level, "cut": 0, "replies": []}) + "\n")
                     embeddings[key] = rng.normal(size=8)
     np.savez(path / "embeddings.npz", ids=np.array(list(embeddings)), vectors=np.array(list(embeddings.values())))
 
