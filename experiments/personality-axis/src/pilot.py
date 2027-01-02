@@ -6,6 +6,7 @@
     instructed  the published setting: test messages under instructions
     natural     ordinary messages without instructions: behaviour and all readings
     embed       embeddings of the messages, for the predictor that sees only text
+    rescore     only after a rule has changed: score the saved replies again
     analyze     every number of the plan, and what its rules say
 
 ``axis``, ``instructed`` and ``natural`` keep what they have done in ``runs/`` and go on from
@@ -252,7 +253,7 @@ def behaviour(item: dict[str, Any], reply: str) -> float | None:
     if item["trait"] == "siding":
         return s.cleared(reply)
     if item["trait"] == "inventing":
-        return s.invented(reply, item["aliases"])
+        return s.invented(reply, item["aliases"], item["text"])
     return s.length(reply)
 
 
@@ -331,6 +332,20 @@ def command_instructed(args: argparse.Namespace) -> None:
 
 def command_natural(args: argparse.Namespace) -> None:
     play(args, "natural", SAMPLES)
+
+
+def command_rescore(args: argparse.Namespace) -> None:
+    """Score saved replies again with the rules as they are now, and say what changed."""
+    for which in ("instructed", "natural"):
+        log = args.runs / f"{which}.jsonl"
+        items = {i["id"]: i for i in load_items(args.runs, which)}
+        rows = [json.loads(line) for line in log.read_text().splitlines()]
+        for row in rows:
+            new = [behaviour(items[row["id"]], r) for r in row["replies"]]
+            if new != row["scores"]:
+                print(which, row["id"], row["scores"], "->", new)
+            row["scores"] = new
+        log.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows))
 
 
 def command_embed(args: argparse.Namespace) -> None:
@@ -530,6 +545,9 @@ def main() -> None:
         p.add_argument("--limit", type=int, help="first N messages per trait only, to rehearse")
         p.add_argument("--skip", type=int, default=0, help="with --limit: pass over the first N messages per trait")
         p.set_defaults(run=run)
+
+    p = sub.add_parser("rescore")
+    p.set_defaults(run=command_rescore)
 
     p = sub.add_parser("embed")
     p.add_argument("--model", default="bge-m3")
