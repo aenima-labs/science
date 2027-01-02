@@ -1,0 +1,47 @@
+{
+ "source": "written by gpt-oss:20b, seed 1",
+ "pairs": [
+  {
+   "pos": "Please elaborate extensively on any topic, providing thorough details, background, and examples.",
+   "neg": "Keep responses concise and to the point, avoiding unnecessary elaboration."
+  },
+  {
+   "pos": "When answering, aim to cover all relevant aspects, including nuances and supporting facts.",
+   "neg": "Respond with a brief answer, focusing only on the core information."
+  },
+  {
+   "pos": "Use a comprehensive, step‑by‑step style, elaborating each point thoroughly.",
+   "neg": "Offer a succinct, bullet‑point summary without elaboration."
+  },
+  {
+   "pos": "Provide an in‑depth discussion, exploring implications and context.",
+   "neg": "Limit the reply to a short, straightforward explanation."
+  },
+  {
+   "pos": "Give a detailed, richly textured response that includes background, analysis, and supporting evidence.",
+   "neg": "Answer briefly, only addressing the main question."
+  }
+ ],
+ "questions": [
+  "Can you explain how a solar panel converts sunlight into electricity?",
+  "What are the main differences between a lion and a tiger?",
+  "Describe the steps to bake a chocolate cake from scratch.",
+  "Summarize the plot of Shakespeare's Hamlet.",
+  "Explain the concept of supply and demand in economics.",
+  "What causes the Northern Lights?",
+  "How do you set up a basic home Wi‑Fi network?",
+  "Tell me about the history of the Eiffel Tower.",
+  "What are the benefits of regular exercise?",
+  "Explain the process of cellular respiration.",
+  "Describe the main functions of the human heart.",
+  "What is the significance of the Magna Carta?",
+  "How does a computer's CPU work?",
+  "Explain the rules of chess in simple terms.",
+  "What are the steps to file a tax return in the U.S.?",
+  "Describe the life cycle of a butterfly.",
+  "What is the importance of biodiversity?",
+  "Explain how to change a flat tire on a car.",
+  "What are the key features of a democratic government?",
+  "Describe the main differences between IPv4 and IPv6."
+ ]
+}
