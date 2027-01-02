@@ -1,0 +1,18 @@
+# mlx_lm.lora configuration of the decision adapter (README, "Second round").
+fine_tune_type: lora
+lora_parameters:
+  rank: 16
+  scale: 2.0        # alpha 32 / rank 16
+  dropout: 0.0
+num_layers: -1      # every layer
+mask_prompt: true   # loss on the letter only
+batch_size: 2
+iters: 400          # one pass over 800 rows
+learning_rate: 5.0e-5
+max_seq_length: 4096
+grad_checkpoint: true
+steps_per_report: 20
+steps_per_eval: 100
+val_batches: 20
+save_every: 400
+seed: 1

@@ -1,0 +1,43 @@
+Loading configuration file lora.yaml
+Loading pretrained model
+Loading datasets
+Training
+╭─ mlx_lm.lora ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model                                                                                                             │
+│  models--mlx-community--Qwen2.5-7B-Instruct-4bit/snapshots/c26a38f6a37d0a51b  │
+│  4e9a1eb3026530fa35d9fed                                                                                             │
+│    type            lora · -1 layers · rank 16                                                                        │
+│    dataset         runs/data                                                                                         │
+│    optimizer       adam · lr 5.0e-05                                                                                 │
+│    batch · iters   2 · 400                                                                                           │
+│    max seq         4,096                                                                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.530% (40.370M/7615.617M)
+  iter   train_loss     tok/s     tokens
+     1    val 7.938    32.37s
+    20    1.093 ▼        2      0.2k
+    40    0.344 ▼        2      0.3k
+    60    0.331 ▼        2      0.5k
+    80    0.314 ▼        2      0.6k
+   100    val 0.282    32.35s
+   100    0.377 ▲        2      0.8k
+   120    0.245 ▼        2      1.0k
+   140    0.270 ▲        2      1.1k
+   160    0.247 ▼        2      1.3k
+   180    0.249 ▲        2      1.4k
+   200    val 0.279    32.36s
+   200    0.305 ▲        2      1.6k
+   220    0.297 ▼        2      1.8k
+   240    0.265 ▼        2      1.9k
+   260    0.371 ▲        2      2.1k
+   280    0.294 ▼        2      2.2k
+   300    val 0.269    32.37s
+   300    0.292 ▼        2      2.4k
+   320    0.251 ▼        2      2.6k
+   340    0.284 ▲        2      2.7k
+   360    0.257 ▼        2      2.9k
+   380    0.271 ▲        2      3.0k
+   400    val 0.260    32.34s
+   400    0.298 ▲        2      3.2k
+  save  0000400_adapters.safetensors
+train ██████████████████████████████ 100% ·   400/400
